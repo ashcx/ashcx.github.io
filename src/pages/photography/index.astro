@@ -10,7 +10,7 @@ import { photographyTypeName, published } from "@lib/content";
 import { entrySlug } from "@lib/content";
 import { getGalleryCover } from "@lib/gallery-images";
 import { rankPhotographyForAll, rankPhotographyForCategory } from "@lib/content";
-import { getWhatsAppUrl } from "@lib/enquiries";
+import { getBriefUrl } from "@lib/enquiries";
 import { pricing } from "@lib/site";
 
 const photographyRows = [
@@ -130,6 +130,6 @@ const photographySections = [
   <section class="page-cta" aria-labelledby="photo-contact-title">
     <h2 id="photo-contact-title">Got an event worth capturing well?</h2>
     <p>Conferences, workshops, networking sessions, or a milestone that matters to you. I'd love to help you cover it.</p>
-    <a class="button button-dark" href={getWhatsAppUrl("photography")} target="_blank" rel="noreferrer">Let's talk</a>
+    <a class="button button-dark" href={getBriefUrl("photography")}>Let's talk</a>
   </section>
 </BaseLayout>
