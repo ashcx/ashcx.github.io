@@ -1,5 +1,4 @@
 ---
-import { getWhatsAppUrl } from "@lib/enquiries";
 import { getCollection } from "astro:content";
 import { published } from "@lib/content";
 
@@ -58,7 +57,7 @@ const testimonials = published(await getCollection("testimonials"))
       {showCta && (
         <div class="testimonials-cta">
           <p>Planning an event or content shoot? Let’s create something worth remembering.</p>
-          <a class="button button-accent" href={getWhatsAppUrl()} target="_blank" rel="noreferrer">Work with me</a>
+          <a class="button button-accent" href="/contact/">Work with me</a>
         </div>
       )}
     </section>

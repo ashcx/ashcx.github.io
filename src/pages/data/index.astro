@@ -1,5 +1,4 @@
 ---
-import { getWhatsAppUrl } from "@lib/enquiries";
 import { getCollection } from "astro:content";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import ProjectGrid from "@components/ProjectGrid.astro";
@@ -27,6 +26,6 @@ const projects = published(await getCollection("data-projects"));
   <section class="page-cta" aria-labelledby="data-contact-title">
     <h2 id="data-contact-title">Interested in the technical side?</h2>
     <p>Contact me for analytics, automation, or portfolio-related collaborations.</p>
-    <a class="button button-dark" href={getWhatsAppUrl()} target="_blank" rel="noreferrer">Contact me</a>
+    <a class="button button-dark" href="/contact/">Contact me</a>
   </section>
 </BaseLayout>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
+import WhatsAppIcon from "@components/WhatsAppIcon.astro";
 import { getWhatsAppUrl } from "@lib/enquiries";
 ---
 
@@ -9,8 +10,8 @@ import { getWhatsAppUrl } from "@lib/enquiries";
       <h1 id="contact-title">Let’s work together</h1>
       <p class="contact-lede">Message me about photography, video, or social media content.</p>
       <div class="contact-whatsapp">
-        <a class="button whatsapp-cta" href={getWhatsAppUrl()} target="_blank" rel="noreferrer">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a9 9 0 0 1-13.4 7.8L3 21l1.6-4.7A9 9 0 1 1 21 11.5Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8 7.5c0 4 2.5 6.5 6.5 7l1-2-2-.8-.8 1c-1.7-.7-2.7-1.7-3.4-3.4l1-.8-.8-2-1.5 1Z"/></svg>
+        <a class="button whatsapp-cta" href={getWhatsAppUrl()} data-contact-whatsapp data-photography-href={getWhatsAppUrl("photography")} data-video-href={getWhatsAppUrl("video")} target="_blank" rel="noreferrer">
+          <WhatsAppIcon />
           Chat on WhatsApp <span aria-hidden="true">↗</span>
         </a>
       </div>
@@ -22,6 +23,17 @@ import { getWhatsAppUrl } from "@lib/enquiries";
   </section>
 </BaseLayout>
 
+<script>
+  const whatsappLink = document.querySelector<HTMLAnchorElement>("[data-contact-whatsapp]");
+  const requestedService = new URLSearchParams(window.location.search).get("service");
+
+  if (whatsappLink && requestedService === "photography" && whatsappLink.dataset.photographyHref) {
+    whatsappLink.href = whatsappLink.dataset.photographyHref;
+  } else if (whatsappLink && requestedService === "video" && whatsappLink.dataset.videoHref) {
+    whatsappLink.href = whatsappLink.dataset.videoHref;
+  }
+</script>
+
 <style>
   .contact-page { max-width: 1040px; padding: clamp(74px, 11vw, 140px) 0 96px; text-align: left; }
   .contact-intro { margin: 0 auto; text-align: center; }
@@ -30,7 +42,7 @@ import { getWhatsAppUrl } from "@lib/enquiries";
   .contact-whatsapp { margin-top: 32px; }
   .whatsapp-cta { gap: 12px; padding: 18px 28px; min-height: 58px; background: #25d366; color: #08210f; border: 1px solid #1ea952; font-size: 1.05rem; box-shadow: 0 8px 24px rgba(18, 71, 36, .12); }
   .whatsapp-cta:hover { background: #20c35d; border-color: #16893f; }
-  .whatsapp-cta svg { width: 24px; height: 24px; flex-shrink: 0; }
+  .whatsapp-cta :global(svg) { width: 24px; height: 24px; flex-shrink: 0; }
   .contact-page a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   .contact-qr { display: none; }
   @media (min-width: 621px) {
