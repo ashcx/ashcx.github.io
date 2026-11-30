@@ -14,6 +14,10 @@ import { getWhatsAppUrl } from "@lib/enquiries";
           Chat on WhatsApp <span aria-hidden="true">↗</span>
         </a>
       </div>
+      <figure class="contact-qr">
+        <img src="/media/contact/whatsapp-qr.svg" alt="QR code that opens a WhatsApp chat with Ash" width="222" height="222" loading="lazy" />
+        <figcaption>Or scan with your phone camera to chat</figcaption>
+      </figure>
     </header>
   </section>
 </BaseLayout>
@@ -28,6 +32,12 @@ import { getWhatsAppUrl } from "@lib/enquiries";
   .whatsapp-cta:hover { background: #20c35d; border-color: #16893f; }
   .whatsapp-cta svg { width: 24px; height: 24px; flex-shrink: 0; }
   .contact-page a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .contact-qr { display: none; }
+  @media (min-width: 621px) {
+    .contact-qr { display: grid; justify-items: center; gap: 14px; margin: 36px 0 0; }
+    .contact-qr img { border-radius: 16px; box-shadow: 0 0 0 1px var(--hairline), 0 12px 32px rgba(40, 33, 25, .08); }
+    .contact-qr figcaption { color: var(--muted); font-size: 1rem; }
+  }
   @media (max-width: 620px) {
     .contact-page { padding-top: 64px; padding-bottom: 64px; }
     .contact-page h1 { font-size: 44px; }
