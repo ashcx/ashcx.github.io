@@ -1,5 +1,6 @@
 ---
 import { navItems, site } from "@lib/site";
+import { getWhatsAppUrl } from "@lib/enquiries";
 ---
 
 <footer class="site-footer" aria-labelledby="footer-title">
@@ -17,7 +18,7 @@ import { navItems, site } from "@lib/site";
 
     <div class="footer-links">
       <p class="footer-label">Get in touch</p>
-      <a href="/contact/">Contact me</a>
+      <a href={getWhatsAppUrl()} target="_blank" rel="noreferrer">Contact me</a>
     </div>
 
     <div class="footer-bottom">

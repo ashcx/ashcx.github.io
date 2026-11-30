@@ -56,10 +56,13 @@ const embedUrl = youtubeEmbedUrl(videoId);
   </div>
 
   <div class="event-film-footer">
-    <a class="button event-film-link" href={linkedinUrl} target="_blank" rel="noreferrer">
-      View LinkedIn post
-    </a>
-    {exploreUrl && <a class="button event-film-link" href={exploreUrl}>Explore event video</a>}
+    {exploreUrl ? (
+      <a class="button event-film-link" href={exploreUrl}>Explore event video</a>
+    ) : (
+      <a class="button event-film-link" href={linkedinUrl} target="_blank" rel="noreferrer">
+        View LinkedIn post
+      </a>
+    )}
   </div>
 </article>
 

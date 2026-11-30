@@ -1,4 +1,6 @@
 ---
+import { getWhatsAppUrl } from "@lib/enquiries";
+
 interface Props {
   variant: "photography" | "photoshoot" | "video";
 }
@@ -18,13 +20,13 @@ const copy = variant === "photoshoot"
       heading: "Planning event video coverage?",
       paragraph: "Tell me your date, venue, and what you want the finished video to cover."
     };
-const contactUrl = `/contact/?service=${variant === "video" ? "video" : "photography"}`;
+const contactUrl = getWhatsAppUrl(variant === "video" ? "video" : "photography");
 ---
 
 <section class:list={["booking-prompt", { "booking-prompt-video": variant === "video" }]} aria-labelledby={`booking-prompt-${variant}-title`}>
   <h2 id={`booking-prompt-${variant}-title`}>{copy.heading}</h2>
   <p>{copy.paragraph}</p>
-  <a class="button button-dark" href={contactUrl}>Contact me</a>
+  <a class="button button-dark" href={contactUrl} target="_blank" rel="noreferrer">Contact me</a>
 </section>
 
 <style>

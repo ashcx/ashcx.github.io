@@ -14,6 +14,3 @@ export const getWhatsAppUrl = (service?: EnquiryService): string => {
   const text = encodeURIComponent(serviceMessages[service]);
   return `https://api.whatsapp.com/send/?phone=${phone}&text=${text}&type=phone_number&app_absent=0`;
 };
-
-export const getBriefUrl = (service?: EnquiryService): string =>
-  service ? `/contact/?service=${service}` : "/contact/";

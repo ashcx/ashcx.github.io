@@ -292,8 +292,7 @@ p {
 }
 
 .hero-lede,
-.page-hero p,
-.contact-page > p {
+.page-hero p {
   max-width: 700px;
   margin-right: auto;
   margin-bottom: 34px;
@@ -530,18 +529,43 @@ p {
     transform 180ms ease,
     background 180ms ease,
     box-shadow 180ms ease;
-  animation: floating-contact-pulse 7s ease-in-out 1.5s infinite;
+  animation: floating-contact-enter 700ms cubic-bezier(0.22, 1, 0.36, 1) 900ms backwards;
 }
 
-@keyframes floating-contact-pulse {
-  0%,
-  78%,
-  100% {
-    box-shadow: 0 14px 32px rgba(18, 71, 36, 0.32);
+.floating-contact-button::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  animation: floating-contact-glow 6s ease-out 2.4s infinite;
+}
+
+@keyframes floating-contact-enter {
+  from {
+    opacity: 0;
+    translate: calc(100% + 48px) 0;
   }
 
-  86% {
-    box-shadow: 0 17px 38px rgba(18, 71, 36, 0.4);
+  70% {
+    opacity: 1;
+    translate: -8px 0;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes floating-contact-glow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6);
+  }
+
+  22%,
+  100% {
+    box-shadow: 0 0 0 14px rgba(37, 211, 102, 0);
   }
 }
 
@@ -551,12 +575,29 @@ p {
   flex-shrink: 0;
 }
 
+.floating-contact-button:hover::after,
+.floating-contact-button:focus-visible::after {
+  animation: none;
+}
+
 .floating-contact-button:hover,
 .floating-contact-button:focus-visible {
-  animation-play-state: paused;
   transform: translateY(-2px);
   background: #1fbd5c;
   box-shadow: 0 18px 38px rgba(18, 71, 36, 0.4);
+}
+
+@media (min-width: 621px) {
+  .floating-contact-button {
+    gap: 10px;
+    padding: 16px 25px 16px 21px;
+    font-size: 1.125rem;
+  }
+
+  .floating-contact-button svg {
+    width: 26px;
+    height: 26px;
+  }
 }
 
 @media (min-width: 621px) and (max-width: 810px) {
@@ -581,7 +622,8 @@ p {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .floating-contact-button {
+  .floating-contact-button,
+  .floating-contact-button::after {
     animation: none;
   }
 }
@@ -1835,8 +1877,7 @@ p {
   text-align: center;
 }
 
-.contact-page h1,
-.contact-page > p {
+.contact-page h1 {
   margin-right: auto;
   margin-left: auto;
 }
@@ -2104,8 +2145,7 @@ p {
   .page-hero p,
   .page-hero h1,
   .gallery-heading,
-  .gallery-heading > p,
-  .contact-page > p {
+  .gallery-heading > p {
     margin-right: auto;
     margin-left: auto;
   }
