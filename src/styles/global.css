@@ -292,8 +292,7 @@ p {
 }
 
 .hero-lede,
-.page-hero p,
-.contact-page > p {
+.page-hero p {
   max-width: 700px;
   margin-right: auto;
   margin-bottom: 34px;
@@ -1835,8 +1834,7 @@ p {
   text-align: center;
 }
 
-.contact-page h1,
-.contact-page > p {
+.contact-page h1 {
   margin-right: auto;
   margin-left: auto;
 }
@@ -2104,8 +2102,7 @@ p {
   .page-hero p,
   .page-hero h1,
   .gallery-heading,
-  .gallery-heading > p,
-  .contact-page > p {
+  .gallery-heading > p {
     margin-right: auto;
     margin-left: auto;
   }

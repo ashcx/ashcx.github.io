@@ -12,6 +12,7 @@ import { getGalleryCover, getGalleryImages, getHomePortraitCover, getMediumPortr
 import type { GalleryImage } from "@lib/gallery-images";
 import EventFilmFeature from "@components/EventFilmFeature.astro";
 import { featuredEventFilm, sections } from "@lib/site";
+import { getWhatsAppUrl } from "@lib/enquiries";
 
 const photos = published(await getCollection("photography"));
 const contentItems = published(await getCollection("content-work"));
@@ -103,7 +104,7 @@ const ogImage = carouselSlides[0]?.portrait || pageCover;
         <p class="hero-lede">I’m a photographer and videographer based in Singapore, covering corporate events, private celebrations, and social content shoots.</p>
         <div class="hero-actions">
           <a class="button button-dark" href="#corporate-work">Explore my work</a>
-          <a class="button button-accent" href="/contact/">Contact me</a>
+          <a class="button button-accent" href={getWhatsAppUrl()} target="_blank" rel="noreferrer">Contact me</a>
         </div>
       </div>
       {

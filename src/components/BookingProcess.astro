@@ -1,9 +1,11 @@
 ---
+import { getWhatsAppUrl } from "@lib/enquiries";
+
 const steps = [
   {
     title: "Share your plans",
     description: "Tell me your date, venue, and the coverage you need.",
-    href: "/contact/"
+    href: getWhatsAppUrl()
   },
   {
     title: "Confirm the details",
@@ -26,13 +28,13 @@ const steps = [
   <ol>
     {steps.map((step) => (
       <li>
-        <h3>{step.href ? <a href={step.href}>{step.title}</a> : step.title}</h3>
+        <h3>{step.href ? <a href={step.href} target="_blank" rel="noreferrer">{step.title}</a> : step.title}</h3>
         <p>{step.description}</p>
       </li>
     ))}
   </ol>
   <div class="booking-process-cta">
-    <a class="button button-dark" href="/contact/">Contact me</a>
+    <a class="button button-dark" href={getWhatsAppUrl()} target="_blank" rel="noreferrer">Contact me</a>
   </div>
 </section>
 
