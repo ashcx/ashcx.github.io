@@ -560,16 +560,16 @@ p {
 
 @keyframes floating-contact-glow {
   0% {
-    box-shadow: 0 0 0 0 rgb(255, 170, 0);
+    box-shadow: 0 0 0 0 rgb(37, 211, 102);
   }
 
   18% {
-    box-shadow: 0 0 0 7px rgba(255, 170, 0, 0.85);
+    box-shadow: 0 0 0 7px rgba(37, 211, 102, 0.85);
   }
 
   42%,
   100% {
-    box-shadow: 0 0 0 18px rgba(255, 170, 0, 0);
+    box-shadow: 0 0 0 18px rgba(37, 211, 102, 0);
   }
 }
 
