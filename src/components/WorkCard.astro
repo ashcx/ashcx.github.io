@@ -9,8 +9,7 @@ interface Props {
 }
 
 const { item, large = false } = Astro.props;
-const slug = item.id;
-const cover = getGalleryCover(slug, item.data.coverImageIndex, "medium");
+const cover = getGalleryCover(item, "medium");
 const title = displayTitle(item);
 const category = photographyTypeLabel(item);
 ---

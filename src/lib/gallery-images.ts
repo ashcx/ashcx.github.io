@@ -1,5 +1,5 @@
-import { existsSync, readFileSync } from "node:fs";
-import path from "node:path";
+import type { PhotographyEntry } from "./content";
+import { manifestImages, readManifest, resolveCoverIndex } from "./gallery-manifest.mjs";
 
 const root = process.cwd();
 
@@ -13,60 +13,22 @@ export interface GalleryImage {
   alt?: string;
 }
 
-interface ManifestSourceFile {
-  name?: string;
-  outputThumb?: string;
-  outputMedium?: string;
-  outputLarge?: string;
-  width?: number;
-  height?: number;
-  aspectRatio?: number;
-}
-
 // The home "portrait card" is a tall frame (~0.59 width:height at its largest
 // size). Natural 2:3 (0.667) and 3:4 (0.75) photos crop well in it, so prefer
 // portrait images closest to that range and never land a landscape in the frame.
 const homePortraitTargetRatio = 0.7;
 
-function publicPath(slug: string, filename?: string) {
-  return filename ? `/images/galleries/${slug}/${filename}` : "";
+const galleryImages = new Map<string, GalleryImage[]>();
+
+export function getGalleryImages(slug: string): GalleryImage[] {
+  if (!galleryImages.has(slug)) galleryImages.set(slug, manifestImages(slug, readManifest(root, slug)));
+  return galleryImages.get(slug)!;
 }
 
-function fromManifest(slug: string): GalleryImage[] {
-  const manifestPath = path.join(root, "public", "images", "galleries", slug, "manifest.json");
-  if (!existsSync(manifestPath)) return [];
-
-  try {
-    const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
-    return (manifest.sourceFiles || [])
-      .map((file: ManifestSourceFile) => ({
-        thumb: publicPath(slug, file.outputThumb),
-        medium: file.outputMedium ? publicPath(slug, file.outputMedium) : undefined,
-        large: publicPath(slug, file.outputLarge),
-        width: file.width,
-        height: file.height,
-        aspectRatio: file.aspectRatio || (file.width && file.height ? file.width / file.height : undefined),
-        alt: ""
-      }))
-      .filter((image: GalleryImage) => image.thumb || image.large);
-  } catch {
-    return [];
-  }
-}
-
-export function getGalleryImages(slug: string) {
-  return fromManifest(slug);
-}
-
-export function getGalleryCover(
-  slug: string,
-  coverImageIndex?: number,
-  preferredSize: "large" | "medium" = "large"
-) {
-  const images = getGalleryImages(slug);
-  const selectedImage = Number.isInteger(coverImageIndex) && coverImageIndex !== 0 && coverImageIndex !== undefined
-    ? images[coverImageIndex < 0 ? images.length + coverImageIndex : coverImageIndex - 1]
-    : undefined;
+export function getGalleryCover(entry: PhotographyEntry, preferredSize: "large" | "medium" = "large") {
+  const images = getGalleryImages(entry.id);
+  const position = resolveCoverIndex(entry.data.coverImageIndex, images.length);
+  const selectedImage = position === undefined ? undefined : images[position];
   if (selectedImage) return selectedImage[preferredSize] || selectedImage.large || selectedImage.thumb || "";
   return images[0]?.large || images[0]?.thumb || "";
 }

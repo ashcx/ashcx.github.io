@@ -8,6 +8,7 @@ import matter from "gray-matter";
 import sharp from "sharp";
 import YAML from "yaml";
 import { defaultPhotographyType, defaultPublishStatus, defaultRank } from "../src/lib/content-values.mjs";
+import { galleriesDir, manifestPath as galleryManifestPath, readManifest, resolveCoverIndex } from "../src/lib/gallery-manifest.mjs";
 
 // Must be set before the first threadpool-consuming call (any fs/sharp async op below).
 // One thread per image, and let libuv run as many images at once as there are cores,
@@ -19,7 +20,7 @@ sharp.concurrency(1);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const inboxRoot = path.join(root, "inbox", "galleries");
 const contentRoot = path.join(root, "src", "content", "photography");
-const outputRoot = path.join(root, "public", "images", "galleries");
+const outputRoot = galleriesDir(root);
 const supportedExtensions = new Set([".jpg", ".jpeg", ".png", ".webp"]);
 let promptInterface;
 
@@ -204,21 +205,17 @@ async function promptForCoverImageIndex(folderPath, defaultIndex) {
   const imageCount = images.length;
   console.log("Cover images are numbered in natural filename order:");
   images.forEach((name, index) => console.log(`  ${index + 1}: ${name}`));
-  const range = imageCount ? `1-${imageCount}` : "1 or higher";
-  const defaultCoverIndex =
-    Number.isInteger(defaultIndex) && defaultIndex !== 0 && (!imageCount || Math.abs(defaultIndex) <= imageCount)
-      ? defaultIndex
-      : 1;
+  const defaultCoverIndex = resolveCoverIndex(defaultIndex, imageCount) === undefined ? 1 : defaultIndex;
   const prompt = getPromptInterface();
 
   while (true) {
-    const answer = (await prompt.question(`Cover image index (1-based or negative from end, ${range}; press Enter for ${defaultCoverIndex}): `)).trim();
+    const answer = (await prompt.question(`Cover image index (1-based or negative from end, 1-${imageCount}; press Enter for ${defaultCoverIndex}): `)).trim();
     if (!answer) return defaultCoverIndex;
 
     const index = Number(answer);
-    if (Number.isInteger(index) && index !== 0 && (!imageCount || Math.abs(index) <= imageCount)) return index;
+    if (resolveCoverIndex(index, imageCount) !== undefined) return index;
 
-    console.log(`Enter a nonzero whole number within ${imageCount || "the number of source images"}, or press Enter for ${defaultCoverIndex}.`);
+    console.log(`Enter a nonzero whole number within ${imageCount}, or press Enter for ${defaultCoverIndex}.`);
   }
 }
 
@@ -248,14 +245,6 @@ async function promptForRank(label, existingValue) {
 
   console.log(`Invalid rank "${answer}". Using ${defaultRank} as the lowest-priority default.`);
   return defaultRank;
-}
-
-async function readManifest(manifestPath) {
-  try {
-    return JSON.parse(await readFile(manifestPath, "utf8"));
-  } catch {
-    return { sourceFiles: [] };
-  }
 }
 
 async function encodeWebp(inputPath, longEdge, quality, forThumb = false, options = {}) {
@@ -311,8 +300,7 @@ async function processGallery({ folderName, folderPath }) {
   }
 
   const outputDir = path.join(outputRoot, slug);
-  const manifestPath = path.join(outputDir, "manifest.json");
-  const oldManifest = await readManifest(manifestPath);
+  const oldManifest = readManifest(root, slug);
   const oldByName = new Map((oldManifest.sourceFiles || []).map((file) => [file.name, file]));
   const newManifest = {
     generatedAt: new Date().toISOString(),
@@ -330,8 +318,9 @@ async function processGallery({ folderName, folderPath }) {
   const existingContent = await readExistingContent(path.join(contentRoot, `${slug}.md`));
   const coverIndex = Number(galleryData.coverImageIndex ?? existingContent.data.coverImageIndex ?? 1);
   const mediumImages = Array.isArray(galleryData.mediumImages) ? galleryData.mediumImages.map(Number) : [];
-  const resolvedCoverIndex = coverIndex < 0 ? sourceImages.length + coverIndex + 1 : coverIndex;
-  const mediumSet = new Set([resolvedCoverIndex, ...mediumImages].filter((n) => Number.isInteger(n) && n >= 1));
+  const mediumSet = new Set(
+    [resolveCoverIndex(coverIndex, sourceImages.length), ...mediumImages.map((n) => n - 1)].filter((i) => Number.isInteger(i) && i >= 0)
+  );
 
   // Pass 1: cheap sequential fs/cache-identity checks only, no encoding yet.
   const records = [];
@@ -341,7 +330,7 @@ async function processGallery({ folderName, folderPath }) {
     const number = String(index + 1).padStart(3, "0");
     const outputThumb = `image-${number}-thumb.webp`;
     const outputLarge = `image-${number}-large.webp`;
-    const outputMedium = mediumSet.has(index + 1) ? `image-${number}-medium.webp` : undefined;
+    const outputMedium = mediumSet.has(index) ? `image-${number}-medium.webp` : undefined;
     const thumbPath = path.join(outputDir, outputThumb);
     const largePath = path.join(outputDir, outputLarge);
     const mediumPath = outputMedium ? path.join(outputDir, outputMedium) : undefined;
@@ -407,7 +396,7 @@ async function processGallery({ folderName, folderPath }) {
   }
 
   await removeStaleOutputs(outputDir, newManifest);
-  await writeFile(manifestPath, `${JSON.stringify(newManifest, null, 2)}\n`);
+  await writeFile(galleryManifestPath(root, slug), `${JSON.stringify(newManifest, null, 2)}\n`);
   await writeGalleryContent({ folderPath, slug, manifest: newManifest });
   console.log(`Imported ${sourceImages.length} image(s): ${slug}`);
 }
@@ -439,10 +428,7 @@ async function writeGalleryContent({ folderPath, slug, manifest }) {
     ? existing.data.date.toISOString().slice(0, 10)
     : existing.data.date;
   const coverImageIndex = Number(data.coverImageIndex ?? existing.data.coverImageIndex);
-  const coverBySelectedIndex =
-    Number.isInteger(coverImageIndex) && coverImageIndex !== 0 && Math.abs(coverImageIndex) <= manifest.sourceFiles.length
-      ? manifest.sourceFiles[coverImageIndex < 0 ? manifest.sourceFiles.length + coverImageIndex : coverImageIndex - 1]
-      : undefined;
+  const hasValidCover = resolveCoverIndex(coverImageIndex, manifest.sourceFiles.length) !== undefined;
 
   const frontmatter = cleanFrontmatter({
     title: data.title || undefined,
@@ -453,7 +439,7 @@ async function writeGalleryContent({ folderPath, slug, manifest }) {
     featuredRank: hasRank(data.featuredRank) ? Number(data.featuredRank) : defaultRank,
     categoryRank: hasRank(data.categoryRank) ? Number(data.categoryRank) : defaultRank,
     publishStatus: data.publishStatus || defaultPublishStatus,
-    coverImageIndex: coverBySelectedIndex ? coverImageIndex : undefined,
+    coverImageIndex: hasValidCover ? coverImageIndex : undefined,
     summary: data.summary || existing.data.summary || undefined,
     cardSummary: data.cardSummary || existing.data.cardSummary || undefined,
     guidedContext: data.guidedContext || undefined,

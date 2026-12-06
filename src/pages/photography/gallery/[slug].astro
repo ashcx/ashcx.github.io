@@ -21,8 +21,8 @@ const related = [...sameType, ...otherTypes].slice(0, 2);
 const slug = item.id;
 const title = displayTitle(item);
 const galleryImages = getGalleryImages(slug);
-const coverImage = getGalleryCover(slug, item.data.coverImageIndex);
-const heroCover = getGalleryCover(slug, item.data.coverImageIndex, "medium");
+const coverImage = getGalleryCover(item);
+const heroCover = getGalleryCover(item, "medium");
 ---
 
 <BaseLayout title={`${title} / Photography`} description={item.data.summary || "A photography gallery from Ash Chong."} active="photography" image={coverImage}>

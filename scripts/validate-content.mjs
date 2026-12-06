@@ -1,9 +1,9 @@
-import { readFileSync } from "node:fs";
 import { access, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
 import { aiWordLimits } from "../src/lib/content-values.mjs";
+import { manifestImages, readManifest, resolveCoverIndex } from "../src/lib/gallery-manifest.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const publicDir = path.join(root, "public");
@@ -47,21 +47,6 @@ async function readContentFiles(collection, extensions) {
   );
 }
 
-function imageCandidatesFromManifest(slug) {
-  try {
-    const manifestPath = path.join(publicDir, "images", "galleries", slug, "manifest.json");
-    const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
-    return (manifest.sourceFiles || [])
-      .map((file) => ({
-        thumb: file.outputThumb ? `/images/galleries/${slug}/${file.outputThumb}` : "",
-        large: file.outputLarge ? `/images/galleries/${slug}/${file.outputLarge}` : ""
-      }))
-      .filter((image) => image.thumb || image.large);
-  } catch {
-    return [];
-  }
-}
-
 async function validatePhotography() {
   const galleries = await readContentFiles("photography", [".md", ".mdx"]);
 
@@ -71,10 +56,15 @@ async function validatePhotography() {
       warn(`Photography gallery "${gallery.file}" has a cardSummary outside the ${aiWordLimits.cardSummary.min}-${aiWordLimits.cardSummary.max} word or title-distinctness limits.`);
     }
 
-    const images = imageCandidatesFromManifest(gallery.slugFromFile);
+    const images = manifestImages(gallery.slugFromFile, readManifest(root, gallery.slugFromFile));
     if (images.length === 0) {
       fail(`Photography gallery "${gallery.file}" has no usable images in its manifest.json. Run npm run import:magic.`);
       continue;
+    }
+
+    const coverImageIndex = gallery.data.coverImageIndex;
+    if (coverImageIndex !== undefined && resolveCoverIndex(coverImageIndex, images.length) === undefined) {
+      fail(`Photography gallery "${gallery.file}" has coverImageIndex ${coverImageIndex}, outside its ${images.length} images (use 1-${images.length}, or negative from the end).`);
     }
 
     for (const [index, image] of images.entries()) {
