@@ -10,6 +10,7 @@ await run("npm", ["run", "validate"]);
 await run("npm", ["exec", "astro", "--", "build"], {
   ASTRO_TELEMETRY_DISABLED: "1"
 });
+await run("node", ["scripts/check-dist.mjs"]);
 
 function run(command, args, env = {}) {
   return new Promise((resolve, reject) => {
