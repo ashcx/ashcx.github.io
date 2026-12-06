@@ -53,7 +53,6 @@ const photography = defineCollection({
     generatedTitle: optionalString,
     date: looseDate.default(new Date(0)),
     photographyType,
-    venue: optionalString,
     client: optionalString,
     featuredRank: rankNumber,
     categoryRank: rankNumber,
@@ -62,12 +61,8 @@ const photography = defineCollection({
     googlePhotosUrl: optionalString,
     summary: optionalString,
     cardSummary: optionalString,
-    description: optionalString,
     guidedContext: optionalString,
-    platformCaption: optionalString,
-    autoSummary: looseBoolean.default(true),
-    services: stringArray.default([]),
-    tags: stringArray.default([])
+    autoSummary: looseBoolean.default(true)
   })
 });
 
@@ -98,7 +93,6 @@ const contentWork = defineCollection({
     autoSummary: looseBoolean.default(true),
     playback: z.enum(["embed", "local"]).default("embed"),
     videoSrc: optionalString,
-    videoAspectRatio: z.number().positive().optional(),
     embedHtml: optionalString,
     externalUrl: optionalString,
     coverImage: optionalString,

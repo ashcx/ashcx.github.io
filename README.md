@@ -57,7 +57,7 @@ copy, validates the content, and creates the production site in `dist/`.
 
    Supported photography types are `corporate-private-events`, `stage-work`,
    `photoshoot`, and `wedding-rom`. Lower rank numbers appear first. Optional
-   fields include `client`, `date`, `googlePhotosUrl`, `services`, and `tags`.
+   fields include `client`, `date`, and `googlePhotosUrl`.
 
 3. Run the importer or the full build:
 
@@ -141,8 +141,7 @@ Place a web-ready H.264/AAC MP4 and its poster together in
 `public/media/social/<slug>/`, named `video.mp4` and `poster.webp`. Local clips
 intentionally use a uniform 4:5 frame with
 `object-fit: contain`, preserving the full video with letterboxing as needed.
-The optional `videoAspectRatio` field is currently unused by the player and
-does not change this frame. Local clips use `preload="none"`, inline playback, and
+Local clips use `preload="none"`, inline playback, and
 one accessible play/pause button. Native controls, fullscreen, picture-in-picture,
 and remote playback are not exposed by the player. The original-post link remains
 available for viewing on the social platform. Browsers or operating systems may

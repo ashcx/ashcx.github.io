@@ -455,12 +455,8 @@ async function writeGalleryContent({ folderPath, slug, manifest }) {
     coverImageIndex: coverBySelectedIndex ? coverImageIndex : undefined,
     summary: data.summary || existing.data.summary || undefined,
     cardSummary: data.cardSummary || existing.data.cardSummary || undefined,
-    description: data.description || undefined,
     guidedContext: data.guidedContext || undefined,
-    platformCaption: data.platformCaption || undefined,
     autoSummary: data.autoSummary === false || data.autoSummary === "false" ? false : undefined,
-    services: Array.isArray(data.services) ? data.services : undefined,
-    tags: Array.isArray(data.tags) ? data.tags : undefined,
     googlePhotosUrl: data.googlePhotosUrl || undefined
   });
 

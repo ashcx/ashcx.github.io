@@ -111,7 +111,7 @@ use `OPENAI_MODEL` (default `gpt-6.1-terra`) and
 It skips `autoSummary: false` and drafts. It does not separately skip
 archived entries. It generates a title only when there is no non-placeholder
 human `title`; a human title is never replaced. It uses `guidedContext` as the
-primary source, with relevant frontmatter (client, type/platform, services/tags,
+primary source, with relevant frontmatter (client, type/platform, services,
 captions, metrics, and existing text) as context.
 For photography it writes 2–3 sentences (30–55 words) to frontmatter `summary`.
 For social embed entries it writes the same style of portfolio copy between

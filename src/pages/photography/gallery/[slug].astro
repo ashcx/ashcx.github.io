@@ -25,7 +25,7 @@ const coverImage = getGalleryCover(slug, item.data.coverImageIndex);
 const heroCover = getGalleryCover(slug, item.data.coverImageIndex, "medium");
 ---
 
-<BaseLayout title={`${title} / Photography`} description={item.data.summary || item.data.description || "A photography gallery from Ash Chong."} active="photography" image={coverImage}>
+<BaseLayout title={`${title} / Photography`} description={item.data.summary || "A photography gallery from Ash Chong."} active="photography" image={coverImage}>
   <section class="page-hero photography-page-hero gallery-hero" aria-labelledby="gallery-title">
     {
       coverImage && (
@@ -36,21 +36,13 @@ const heroCover = getGalleryCover(slug, item.data.coverImageIndex, "medium");
     }
     <div class="gallery-hero-copy">
       <h1 id="gallery-title">{title}</h1>
-      <p>{item.data.description || item.data.summary || "A set of highlights from this event."}</p>
+      <p>{item.data.summary || "A set of highlights from this event."}</p>
     </div>
   </section>
 
   <section class="gallery-section">
     {galleryImages.length > 0 ? <JustifiedGallery title={title} images={galleryImages} /> : <p class="empty-gallery-note">No images found for this gallery yet.</p>}
     <div class="detail-body">
-      {
-        item.data.services.length > 0 && (
-          <>
-            <h2>What I delivered</h2>
-            <ul>{item.data.services.map((service) => <li>{service}</li>)}</ul>
-          </>
-        )
-      }
       {item.data.googlePhotosUrl && <a class="button button-dark" href={item.data.googlePhotosUrl}>View full gallery</a>}
     </div>
   </section>
