@@ -1,14 +1,13 @@
 ---
-import { getCollection } from "astro:content";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import TestimonialsSection from "@components/TestimonialsSection.astro";
 import WhatToExpectSection from "@components/WhatToExpectSection.astro";
 import BookingProcess from "@components/BookingProcess.astro";
 import WorkGrid from "@components/WorkGrid.astro";
 import ProgressiveList from "@components/ProgressiveList.astro";
-import { published } from "@lib/content";
+import { getPublishedPhotos } from "@lib/content";
 import { photographyTypeLabels, photographyTypes } from "@lib/content-values.mjs";
-import { getGalleryCover } from "@lib/gallery-images";
+import { getFirstCover } from "@lib/gallery-images";
 import { rankPhotographyForAll, rankPhotographyForCategory } from "@lib/content";
 import { getBriefUrl } from "@lib/enquiries";
 import { pricing } from "@lib/site";
@@ -23,12 +22,9 @@ const photographyRows = [
   { label: "Usage", value: "Images are yours to use for marketing, recaps, and future promotion." }
 ];
 
-const photos = published(await getCollection("photography"));
+const photos = await getPublishedPhotos();
 const allPhotos = rankPhotographyForAll(photos);
-const coverPhoto = allPhotos[0];
-const pageCover = coverPhoto
-  ? getGalleryCover(coverPhoto, "medium")
-  : "";
+const pageCover = getFirstCover(allPhotos);
 const defaultPhotographyType = "all";
 const photographySections = [
   {

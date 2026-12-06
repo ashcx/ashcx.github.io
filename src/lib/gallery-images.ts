@@ -33,6 +33,13 @@ export function getGalleryCover(entry: PhotographyEntry, preferredSize: "large" 
   return images[0]?.large || images[0]?.thumb || "";
 }
 
+export function getFirstCover(
+  photos: PhotographyEntry[],
+  cover: (photo: PhotographyEntry) => string = (photo) => getGalleryCover(photo, "medium")
+) {
+  return photos[0] ? cover(photos[0]) : "";
+}
+
 function imageAspectRatio(image: GalleryImage): number | undefined {
   if (typeof image.aspectRatio === "number" && image.aspectRatio > 0) return image.aspectRatio;
   if (typeof image.width === "number" && typeof image.height === "number" && image.height > 0) {

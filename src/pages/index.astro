@@ -6,14 +6,14 @@ import HomeServiceLinks from "@components/HomeServiceLinks.astro";
 import HomeSocialHighlights from "@components/HomeSocialHighlights.astro";
 import TestimonialsSection from "@components/TestimonialsSection.astro";
 import WorkGrid from "@components/WorkGrid.astro";
-import { published, rankContentWork, rankPhotographyForAll } from "@lib/content";
+import { findBySlug, getPublishedPhotos, rankContentWork, rankPhotographyForAll } from "@lib/content";
 import type { PhotographyEntry } from "@lib/content";
-import { getGalleryCover, getGalleryImages, getHomePortraitCover, getMediumPortraitImages } from "@lib/gallery-images";
+import { getFirstCover, getGalleryCover, getGalleryImages, getHomePortraitCover, getMediumPortraitImages } from "@lib/gallery-images";
 import type { GalleryImage } from "@lib/gallery-images";
 import EventFilmFeature from "@components/EventFilmFeature.astro";
 import { featuredEventFilm, sections } from "@lib/site";
 
-const photos = published(await getCollection("photography"));
+const photos = await getPublishedPhotos();
 const socialHighlights = rankContentWork(await getCollection("content-work"));
 const allRankedPhotos = rankPhotographyForAll(photos);
 const homepageWorkItems = allRankedPhotos.slice(0, 2);
@@ -31,7 +31,7 @@ const landscapeCoverSlugs = [
 ];
 const corporateCovers = landscapeCoverSlugs
   .map((slug) => {
-    const photo = photos.find((candidate) => candidate.id === slug);
+    const photo = findBySlug(photos, slug);
     return photo ? corporateCoverUrl(photo) : "";
   })
   .filter(Boolean);
@@ -44,11 +44,11 @@ const portraitSourceSlugs = [
   "eat-the-world-corporate-networking-food-tasting-experience"
 ];
 const walkingTourSlug = "exclusive-private-singapore-walking-tour-by-hello-singapore";
-const walkingTourEntry = photos.find((candidate) => candidate.id === walkingTourSlug);
+const walkingTourEntry = findBySlug(photos, walkingTourSlug);
 
 const portraitsBySource = new Map<string, GalleryImage[]>();
 for (const slug of portraitSourceSlugs) {
-  const entry = photos.find((candidate) => candidate.id === slug);
+  const entry = findBySlug(photos, slug);
   portraitsBySource.set(slug, entry ? getMediumPortraitImages(slug, 5) : []);
 }
 const portraitImages: GalleryImage[] = [];
@@ -74,10 +74,7 @@ const carouselSlides = portraitImages.slice(0, 5).map((image, index) => ({
   alt: "Featured portfolio image"
 }));
 
-const coverPhoto = allRankedPhotos[0];
-const pageCover = coverPhoto
-  ? getHomePortraitCover(coverPhoto.id)
-  : "";
+const pageCover = getFirstCover(allRankedPhotos, (photo) => getHomePortraitCover(photo.id));
 const ogImage = carouselSlides[0]?.portrait || pageCover;
 ---
 

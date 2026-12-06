@@ -1,4 +1,4 @@
-import type { CollectionEntry } from "astro:content";
+import { getCollection, type CollectionEntry } from "astro:content";
 import { isLive, photographyTypeLabels } from "./content-values.mjs";
 
 export type PhotographyEntry = CollectionEntry<"photography">;
@@ -8,6 +8,17 @@ export function published<T extends { id: string; data: { publishStatus?: string
   return isPublished(items).sort(
     (a, b) => safeDate(b.data.date).getTime() - safeDate(a.data.date).getTime() || a.id.localeCompare(b.id)
   );
+}
+
+let publishedPhotos: Promise<PhotographyEntry[]> | undefined;
+
+export function getPublishedPhotos() {
+  publishedPhotos ??= getCollection("photography").then(published);
+  return publishedPhotos;
+}
+
+export function findBySlug<T extends { id: string }>(items: T[], id: string) {
+  return items.find((item) => item.id === id);
 }
 
 // Social content is ordered by its `rank` (lower first), like the photography galleries.

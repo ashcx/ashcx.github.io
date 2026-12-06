@@ -1,10 +1,9 @@
-import { getCollection } from "astro:content";
 import type { APIRoute } from "astro";
-import { galleryUrl, published } from "@lib/content";
+import { galleryUrl, getPublishedPhotos } from "@lib/content";
 import { sections } from "@lib/site";
 
 export const GET: APIRoute = async ({ site }) => {
-  const photos = published(await getCollection("photography"));
+  const photos = await getPublishedPhotos();
   const routes = [
     "/",
     ...(sections.photography ? ["/photography/", ...photos.map(galleryUrl)] : []),
