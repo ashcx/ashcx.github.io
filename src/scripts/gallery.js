@@ -1,15 +1,13 @@
 import justifiedLayout from "justified-layout";
 
-const galleryShell = document.querySelector("[data-gallery-shell]");
-const gallery = galleryShell?.querySelector("[data-gallery]");
-const imageDataScript = galleryShell?.querySelector("[data-gallery-images]");
-const lightbox = document.querySelector(".lightbox");
-const lightboxStage = lightbox?.querySelector(".lightbox-stage");
-const lightboxCounter = lightbox?.querySelector(".lightbox-counter");
-const lightboxLoading = lightbox?.querySelector(".lightbox-loading");
-const closeButton = lightbox?.querySelector(".lightbox-close");
-const prevButton = lightbox?.querySelector(".lightbox-prev");
-const nextButton = lightbox?.querySelector(".lightbox-next");
+const gallery = document.querySelector("[data-gallery]");
+const lightbox = document.querySelector("[data-lightbox]");
+const stage = lightbox?.querySelector(".lightbox-stage");
+const preview = lightbox?.querySelector(".lightbox-preview");
+const full = lightbox?.querySelector(".lightbox-full");
+const counter = lightbox?.querySelector(".lightbox-counter");
+const spinner = lightbox?.querySelector(".lightbox-loading");
+const thumbs = lightbox ? [...lightbox.querySelectorAll(".lightbox-thumb")] : [];
 
 const desktopLayout = {
   boxSpacing: 10,
@@ -19,20 +17,7 @@ const mobileLayout = {
   boxSpacing: 8,
   targetRowHeight: 168
 };
-const images = imageDataScript ? JSON.parse(imageDataScript.textContent || "[]") : [];
-const shots = gallery ? [...gallery.querySelectorAll(".shot")] : [];
-const shotImages = shots.map((shot) => shot.querySelector("img"));
-let activeIndex = -1;
-let imageRequestId = 0;
-let activePreview = null;
-let pendingFullImage = null;
-let loadingTimer = 0;
 let resizeFrame = 0;
-
-function numericRatio(image) {
-  const ratio = Number(image?.aspectRatio);
-  return Number.isFinite(ratio) && ratio > 0 ? ratio : 1.5;
-}
 
 function layoutConfig(containerWidth) {
   const responsive = window.innerWidth <= 620 ? mobileLayout : desktopLayout;
@@ -108,222 +93,104 @@ function scheduleLayout() {
   });
 }
 
-function restoreActivePreview() {
-  if (!activePreview) return;
+// Large images for the active photo and its neighbours. Kept to three because each
+// decoded 2550px photo holds roughly 25 MB of bitmap memory.
+const decoded = new Map();
+let activeIndex = -1;
+let spinnerTimer = 0;
 
-  const { element, parent, nextSibling, className, alt, loading } = activePreview;
-  activePreview = null;
-  element.className = className;
-  element.alt = alt;
-  delete element.dataset.lightboxIndex;
-  element.removeAttribute("data-lightbox-preview");
+function wrap(index) {
+  return (index + thumbs.length) % thumbs.length;
+}
 
-  if (loading === null) element.removeAttribute("loading");
-  else element.setAttribute("loading", loading);
+function neighbourhood(index) {
+  return new Set([index, wrap(index - 1), wrap(index + 1)]);
+}
 
-  if (parent?.isConnected) {
-    if (nextSibling?.parentNode === parent) parent.insertBefore(element, nextSibling);
-    else parent.append(element);
-  } else {
-    element.remove();
-    element.removeAttribute("src");
+function evictExcept(keep) {
+  for (const [index, entry] of decoded) {
+    if (keep.has(index)) continue;
+    entry.image.removeAttribute("src");
+    decoded.delete(index);
   }
 }
 
-function clearPendingFullImage() {
-  if (!pendingFullImage) return;
-
-  pendingFullImage.removeAttribute("src");
-  pendingFullImage = null;
-}
-
-function removeFullImages() {
-  lightboxStage?.querySelectorAll(".lightbox-full").forEach((image) => image.remove());
-}
-
-function showLoadingIndicator(requestId) {
-  if (!lightboxLoading) return;
-
-  window.clearTimeout(loadingTimer);
-  lightboxLoading.hidden = true;
-  loadingTimer = window.setTimeout(() => {
-    if (requestId === imageRequestId && pendingFullImage) lightboxLoading.hidden = false;
-  }, 120);
-}
-
-function hideLoadingIndicator(requestId) {
-  if (requestId !== undefined && requestId !== imageRequestId) return;
-
-  window.clearTimeout(loadingTimer);
-  loadingTimer = 0;
-  if (lightboxLoading) lightboxLoading.hidden = true;
-}
-
-function waitForImage(image) {
-  if (typeof image.decode === "function") return image.decode();
-  if (image.complete) {
-    return image.naturalWidth > 0 ? Promise.resolve() : Promise.reject(new Error("Image failed to load"));
+function decodeLarge(index) {
+  if (!decoded.has(index)) {
+    const image = new Image();
+    image.decoding = "async";
+    image.src = thumbs[index].dataset.large;
+    const entry = { image, ready: image.decode() };
+    entry.ready.catch(() => decoded.get(index) === entry && decoded.delete(index));
+    decoded.set(index, entry);
   }
-  return new Promise((resolve, reject) => {
-    image.addEventListener("load", resolve, { once: true });
-    image.addEventListener("error", reject, { once: true });
-  });
+  return decoded.get(index).ready;
 }
 
-function decodeImage(image, source) {
-  image.src = source;
-  return waitForImage(image);
+function settle(index, decodedOk) {
+  if (index !== activeIndex) return;
+  clearTimeout(spinnerTimer);
+  spinner.hidden = true;
+  if (!decodedOk) return;
+  full.src = thumbs[index].dataset.large;
+  full.hidden = false;
 }
 
-function showThumbnailPreview(index, image, requestId) {
-  if (!lightboxStage) return;
+function show(index, scrollBehavior = "smooth") {
+  const shown = wrap(index);
+  const thumb = thumbs[shown];
+  activeIndex = shown;
+  thumbs.forEach((button, i) => (i === shown ? button.setAttribute("aria-current", "true") : button.removeAttribute("aria-current")));
+  thumb.scrollIntoView({ block: "nearest", inline: "center", behavior: scrollBehavior });
+  counter.textContent = `${shown + 1} / ${thumbs.length}`;
+  stage.style.setProperty("--ratio", thumb.style.getPropertyValue("--ratio"));
+  stage.setAttribute("aria-label", thumb.dataset.alt);
+  full.hidden = true;
+  preview.src = thumb.querySelector("img").src;
+  clearTimeout(spinnerTimer);
+  spinnerTimer = setTimeout(() => (spinner.hidden = false), 120);
 
-  restoreActivePreview();
-
-  const galleryImage = shotImages[index];
-  const previewImage = galleryImage || new Image();
-  const parent = galleryImage?.parentNode || null;
-  const state = {
-    element: previewImage,
-    parent,
-    nextSibling: parent ? previewImage.nextSibling : null,
-    className: previewImage.className,
-    alt: previewImage.alt,
-    loading: previewImage.getAttribute("loading")
-  };
-
-  previewImage.classList.add("lightbox-preview");
-  previewImage.dataset.lightboxIndex = String(index);
-  previewImage.setAttribute("data-lightbox-preview", "true");
-  previewImage.alt = image.alt || "Selected gallery image";
-  previewImage.loading = "eager";
-  lightboxStage.append(previewImage);
-  activePreview = state;
-
-  const markPreviewReady = () => {
-    if (requestId !== imageRequestId || !lightbox?.classList.contains("is-open")) return;
-    if (!previewImage.complete || previewImage.naturalWidth === 0) return;
-
-    const fullImageIndex = Number(lightboxStage.querySelector(".lightbox-full")?.dataset.lightboxIndex);
-    if (fullImageIndex === index) {
-      restoreActivePreview();
-      return;
-    }
-
-    removeFullImages();
-  };
-
-  if (previewImage.complete && previewImage.naturalWidth > 0) {
-    markPreviewReady();
-  } else {
-    const source = image.thumb || image.large;
-    if (!galleryImage && source) {
-      decodeImage(previewImage, source).then(markPreviewReady).catch(() => {});
-    } else waitForImage(previewImage).then(markPreviewReady).catch(() => {});
-  }
+  evictExcept(neighbourhood(shown));
+  decodeLarge(shown)
+    .then(() => settle(shown, true), () => settle(shown, false))
+    .then(() => shown === activeIndex && neighbourhood(shown).forEach(decodeLarge));
 }
 
-function loadFullImage(index, image, requestId) {
-  if (!lightboxStage || !image.large) {
-    hideLoadingIndicator(requestId);
-    return;
-  }
-
-  const fullImage = new Image();
-  fullImage.className = "lightbox-full";
-  fullImage.alt = image.alt || "Selected gallery image";
-  fullImage.decoding = "async";
-  fullImage.fetchPriority = "high";
-  fullImage.dataset.lightboxIndex = String(index);
-  pendingFullImage = fullImage;
-
-  decodeImage(fullImage, image.large).then(() => {
-    if (requestId !== imageRequestId || !lightbox?.classList.contains("is-open")) return;
-
-    pendingFullImage = null;
-    hideLoadingIndicator(requestId);
-    removeFullImages();
-    restoreActivePreview();
-    lightboxStage.append(fullImage);
-  }).catch(() => {
-    if (requestId === imageRequestId) {
-      pendingFullImage = null;
-      hideLoadingIndicator(requestId);
-    }
-  });
+function step(delta) {
+  if (thumbs.length > 1) show(activeIndex + delta);
 }
 
-function setLightboxImage(index) {
-  if (!lightbox || !lightboxStage || images.length === 0) return;
-
-  activeIndex = (index + images.length) % images.length;
-  const requestId = ++imageRequestId;
-  const image = images[activeIndex];
-
-  clearPendingFullImage();
-  if (lightboxCounter) {
-    lightboxCounter.textContent = `${activeIndex + 1} / ${images.length}`;
-    lightboxCounter.setAttribute("aria-label", `Image ${activeIndex + 1} of ${images.length}`);
-  }
-  showLoadingIndicator(requestId);
-  showThumbnailPreview(activeIndex, image, requestId);
-  loadFullImage(activeIndex, image, requestId);
-}
-
-function openLightbox(index) {
-  if (!lightbox || !lightboxStage || images.length === 0) return;
-
-  setLightboxImage(index);
-  lightbox.classList.add("is-open");
-  lightbox.setAttribute("aria-hidden", "false");
-  closeButton?.focus();
-}
-
-function closeLightbox() {
-  if (!lightbox || !lightboxStage) return;
-
-  imageRequestId += 1;
-  clearPendingFullImage();
-  hideLoadingIndicator();
-  restoreActivePreview();
-  removeFullImages();
-  lightbox.classList.remove("is-open");
-  lightbox.setAttribute("aria-hidden", "true");
+lightbox?.addEventListener("close", () => {
   activeIndex = -1;
-}
-
-function showPreviousImage() {
-  if (activeIndex === -1 || images.length < 2) return;
-  setLightboxImage(activeIndex - 1);
-}
-
-function showNextImage() {
-  if (activeIndex === -1 || images.length < 2) return;
-  setLightboxImage(activeIndex + 1);
-}
-
-shots.forEach((shot) => {
-  const index = Number(shot.dataset.index || 0);
-  const image = images[index] || {};
-  shot.dataset.ratio = String(numericRatio(image));
-  shot.style.setProperty("--ratio", String(numericRatio(image)));
-  shot.addEventListener("click", () => openLightbox(index));
+  clearTimeout(spinnerTimer);
+  spinner.hidden = true;
+  evictExcept(new Set());
+  full.removeAttribute("src");
+  preview.removeAttribute("src");
 });
-
-closeButton?.addEventListener("click", closeLightbox);
-prevButton?.addEventListener("click", showPreviousImage);
-nextButton?.addEventListener("click", showNextImage);
 
 lightbox?.addEventListener("click", (event) => {
-  if (event.target === lightbox) closeLightbox();
+  const target = event.target;
+  const thumb = target.closest(".lightbox-thumb");
+  if (target === lightbox || target === stage || target.classList.contains("lightbox-viewer")) lightbox.close();
+  else if (target.closest(".lightbox-close")) lightbox.close();
+  else if (target.closest(".lightbox-prev")) step(-1);
+  else if (target.closest(".lightbox-next")) step(1);
+  else if (thumb) show(thumbs.indexOf(thumb));
 });
 
-window.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeLightbox();
-  if (!lightbox?.classList.contains("is-open")) return;
+lightbox?.addEventListener("keydown", (event) => {
+  const delta = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+  if (!delta || event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  event.preventDefault();
+  step(delta);
+});
 
-  if (event.key === "ArrowLeft") showPreviousImage();
-  if (event.key === "ArrowRight") showNextImage();
+gallery?.querySelectorAll(".shot").forEach((shot) => {
+  shot.addEventListener("click", () => {
+    lightbox.showModal();
+    show(Number(shot.dataset.index), "instant");
+  });
 });
 
 window.addEventListener("resize", scheduleLayout);
