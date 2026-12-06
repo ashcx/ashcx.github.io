@@ -2,9 +2,8 @@
 
 ## Overview
 
-This is an Astro 5 static portfolio site for photography, social-content work,
-and data projects. It uses MDX and deploys to GitHub Pages; there is no backend
-or database. Content, images, and generated gallery metadata are file-based.
+This is an Astro 5 static portfolio site for photography and social-content work.
+It uses MDX and deploys to GitHub Pages; there is no backend or database. Content, images, and generated gallery metadata are file-based.
 
 ## Where changes belong
 
@@ -15,7 +14,7 @@ or database. Content, images, and generated gallery metadata are file-based.
   and section visibility in `src/lib/site.ts`.
 - `src/content.config.ts` — Astro content collection schemas and allowed values.
 - `src/content/photography/` — gallery metadata; filename determines its slug.
-- `src/content/content-work/`, `data-projects/`, `testimonials/` — MD/MDX content
+- `src/content/content-work/`, `testimonials/` — MD/MDX content
   for the corresponding sections.
 - `scripts/` — gallery import, AI copy generation, and content validation.
 - `public/images/` — served image assets. Gallery derivatives live in

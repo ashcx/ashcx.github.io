@@ -87,21 +87,6 @@ const photography = defineCollection({
   })
 });
 
-const dataProjects = defineCollection({
-  type: "content",
-  schema: z.object({
-    title: stringOrDefault("Untitled project"),
-    date: looseDate.default(new Date(0)),
-    publishStatus,
-    summary: optionalString,
-    tools: stringArray.default([]),
-    githubUrl: optionalString,
-    demoUrl: optionalString,
-    coverImage: optionalString,
-    metrics: z.array(z.object({ value: z.string(), label: z.string() })).default([])
-  })
-});
-
 const testimonials = defineCollection({
   type: "content",
   schema: z.object({
@@ -140,7 +125,6 @@ const contentWork = defineCollection({
 
 export const collections = {
   photography,
-  "data-projects": dataProjects,
   "content-work": contentWork,
   testimonials
 };

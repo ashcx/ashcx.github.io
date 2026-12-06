@@ -176,16 +176,6 @@ const cardSummaryStopWords = new Set([
   "a", "an", "and", "at", "by", "for", "from", "in", "of", "on", "or", "the", "to", "with"
 ]);
 
-async function validateDataProjects() {
-  const projects = await readContentFiles("data-projects", [".md", ".mdx"]);
-  for (const project of projects) {
-    if (!project.data.title) warn(`Data project "${project.file}" has no title; filename fallback will be used.`);
-    if (project.data.coverImage && !(await existsPublic(project.data.coverImage))) {
-      warn(`Data project "${project.file}" coverImage was not found: ${project.data.coverImage}`);
-    }
-  }
-}
-
 async function validateContentWork() {
   const items = await readContentFiles("content-work", [".md", ".mdx"]);
   const seenRanks = new Map();
@@ -247,7 +237,6 @@ async function validateYouTubeEmbeds() {
 
 await validateYouTubeEmbeds();
 await validatePhotography();
-await validateDataProjects();
 await validateContentWork();
 
 for (const warning of warnings) console.warn(`Warning: ${warning}`);

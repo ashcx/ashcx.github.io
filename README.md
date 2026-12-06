@@ -1,6 +1,6 @@
 # Portfolio Site
 
-A static portfolio site for photography, social-content work, and data projects.
+A static portfolio site for photography, social-content work.
 It is built with [Astro](https://astro.build), stores content in Markdown/MDX,
 and deploys to GitHub Pages.
 
@@ -84,7 +84,6 @@ image with an external URL.
 
 ## Add other content
 
-- Data projects live in `src/content/data-projects/`.
 - Testimonials live in `src/content/testimonials/`.
 - Site-wide settings, pricing, contact details, and section visibility live in
   `src/lib/site.ts`.

@@ -1,7 +1,6 @@
 import type { CollectionEntry } from "astro:content";
 
 export type PhotographyEntry = CollectionEntry<"photography">;
-export type DataProjectEntry = CollectionEntry<"data-projects">;
 export type ContentWorkEntry = CollectionEntry<"content-work">;
 type PhotographyType = PhotographyEntry["data"]["photographyType"];
 
@@ -54,11 +53,7 @@ export function photographyTypeName(type: PhotographyType) {
   return labels[type] || "Photography";
 }
 
-export function projectUrl(item: DataProjectEntry) {
-  return `/data/project/${entrySlug(item)}/`;
-}
-
-export function entrySlug(item: PhotographyEntry | DataProjectEntry | ContentWorkEntry) {
+export function entrySlug(item: PhotographyEntry | ContentWorkEntry) {
   return item.id.replace(/\.(md|mdx)$/, "");
 }
 
