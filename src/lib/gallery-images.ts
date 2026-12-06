@@ -1,5 +1,6 @@
-import type { PhotographyEntry } from "./content";
+import { findBySlug, type PhotographyEntry } from "./content";
 import { manifestImages, readManifest, resolveCoverIndex } from "./gallery-manifest.mjs";
+import { homepage } from "./site";
 
 const root = process.cwd();
 
@@ -95,4 +96,45 @@ export function getMediumPortraitImages(slug: string, limit = 5): GalleryImage[]
   const withMedium = portraits.filter((image) => image.medium);
   const pool = withMedium.length > 0 ? withMedium : portraits;
   return pool.slice(0, limit);
+}
+
+export interface HomeCarouselSlide {
+  portrait: string;
+  landscape: string;
+}
+
+// Hero carousel slides: portraits alternate between the curated galleries, the walking
+// tour's second-to-last photo comes last, and landscape sources are the curated covers.
+export function getHomeCarouselSlides(photos: PhotographyEntry[]): HomeCarouselSlide[] {
+  const { carouselLandscapeSlugs, carouselPortraitSlugs, walkingTourSlug } = homepage;
+
+  const landscapes = carouselLandscapeSlugs
+    .map((slug) => {
+      const photo = findBySlug(photos, slug);
+      return photo ? getGalleryCover(photo, "medium") : "";
+    })
+    .filter(Boolean);
+
+  const portraitsBySource = carouselPortraitSlugs.map((slug) => (findBySlug(photos, slug) ? getMediumPortraitImages(slug, 5) : []));
+  const hasWalkingTour = Boolean(findBySlug(photos, walkingTourSlug));
+  const portraitTarget = hasWalkingTour ? 4 : 5;
+  const portraits: GalleryImage[] = [];
+  const rounds = Math.max(0, ...portraitsBySource.map((images) => images.length));
+  for (let round = 0; round < rounds && portraits.length < portraitTarget; round += 1) {
+    for (const images of portraitsBySource) {
+      if (images[round]) portraits.push(images[round]);
+      if (portraits.length >= portraitTarget) break;
+    }
+  }
+
+  if (hasWalkingTour) {
+    const walkingTourImages = getGalleryImages(walkingTourSlug);
+    const secondLast = walkingTourImages[walkingTourImages.length - 2];
+    if (secondLast) portraits.push(secondLast);
+  }
+
+  return portraits.slice(0, 5).map((image, index) => {
+    const portrait = image.medium || image.large || image.thumb || "";
+    return { portrait, landscape: landscapes[index % landscapes.length] || portrait };
+  });
 }

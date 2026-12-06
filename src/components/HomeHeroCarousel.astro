@@ -1,0 +1,375 @@
+---
+import { breakpoints } from "@lib/breakpoints";
+import type { HomeCarouselSlide } from "@lib/gallery-images";
+
+interface Props {
+  slides: HomeCarouselSlide[];
+  fallbackCover?: string;
+}
+
+const { slides, fallbackCover } = Astro.props;
+const alt = "Featured portfolio image";
+---
+
+{
+  slides.length > 1 ? (
+    <figure class="home-portrait-card" data-home-carousel>
+      <div class="home-carousel-track">
+        {slides.map((slide, index) => (
+          <picture
+            class:list={["home-carousel-slide", { "is-active": index === 0 }]}
+            data-home-slide
+            aria-hidden={index === 0 ? "false" : "true"}
+          >
+            {index === 0 ? (
+              <>
+                <source media={`(max-width: ${breakpoints.tablet}px)`} srcset={slide.landscape} />
+                <img src={slide.portrait} alt={`${alt} ${index + 1}`} fetchpriority="high" decoding="async" />
+              </>
+            ) : (
+              <>
+                <source media={`(max-width: ${breakpoints.tablet}px)`} data-srcset={slide.landscape} />
+                <img data-src={slide.portrait} alt={`${alt} ${index + 1}`} decoding="async" />
+              </>
+            )}
+          </picture>
+        ))}
+      </div>
+      <div class="home-carousel-dots" role="tablist" aria-label="Featured portfolio images">
+        {slides.map((_, index) => (
+          <button
+            class:list={["home-carousel-dot", { "is-active": index === 0 }]}
+            type="button"
+            role="tab"
+            aria-label={`Featured image ${index + 1}`}
+            aria-selected={index === 0 ? "true" : "false"}
+            data-home-dot
+          />
+        ))}
+      </div>
+      <button class="home-carousel-arrow home-carousel-prev" type="button" aria-label="Previous image" data-home-prev>
+        <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+          <path d="M15 5 8 12l7 7"></path>
+        </svg>
+      </button>
+      <button class="home-carousel-arrow home-carousel-next" type="button" aria-label="Next image" data-home-next>
+        <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+          <path d="m9 5 7 7-7 7"></path>
+        </svg>
+      </button>
+    </figure>
+  ) : slides.length === 1 ? (
+    <figure class="home-portrait-card">
+      <img src={slides[0].portrait} alt={alt} />
+    </figure>
+  ) : fallbackCover ? (
+    <figure class="home-portrait-card">
+      <img src={fallbackCover} alt={alt} />
+    </figure>
+  ) : null
+}
+
+<script>
+  import { afterLoad, runWhenIdle } from "@lib/idle";
+
+  const carousel = document.querySelector<HTMLElement>("[data-home-carousel]");
+
+  if (carousel) {
+    const slides = Array.from(carousel.querySelectorAll<HTMLElement>("[data-home-slide]"));
+    const dots = Array.from(carousel.querySelectorAll<HTMLElement>("[data-home-dot]"));
+    const track = carousel.querySelector<HTMLElement>(".home-carousel-track");
+    const prevButton = carousel.querySelector<HTMLElement>("[data-home-prev]");
+    const nextButton = carousel.querySelector<HTMLElement>("[data-home-next]");
+    let current = 0;
+    let timer: number | undefined;
+    let swipeStartX: number | null = null;
+    let swipeStartY: number | null = null;
+    let wheelDeltaX = 0;
+    let wheelGesture = 0;
+    let wheelNavigated = false;
+
+    // Hidden slides sit inside the viewport, so loading="lazy" would fetch them
+    // alongside the first slide and delay it. Give them sources once the page
+    // has loaded and the browser is idle.
+    function hydrate(slide: HTMLElement) {
+      slide.querySelectorAll<HTMLElement>("[data-srcset]").forEach((el) => {
+        el.setAttribute("srcset", el.dataset.srcset!);
+        delete el.dataset.srcset;
+      });
+      slide.querySelectorAll<HTMLElement>("[data-src]").forEach((el) => {
+        el.setAttribute("src", el.dataset.src!);
+        delete el.dataset.src;
+      });
+    }
+    const hydrateAll = () => slides.forEach(hydrate);
+    afterLoad(() => runWhenIdle(hydrateAll, 3000));
+
+    function goTo(index: number) {
+      current = (index + slides.length) % slides.length;
+      hydrate(slides[current]);
+      slides.forEach((slide, i) => {
+        slide.classList.toggle("is-active", i === current);
+        slide.setAttribute("aria-hidden", String(i !== current));
+      });
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("is-active", i === current);
+        dot.setAttribute("aria-selected", String(i === current));
+      });
+    }
+
+    function advance(offset: number) {
+      goTo(current + offset);
+      start();
+    }
+
+    function start() {
+      stop();
+      if (slides.length > 1) timer = window.setInterval(() => goTo(current + 1), 5000);
+    }
+
+    function stop() {
+      if (timer !== undefined) window.clearInterval(timer);
+      timer = undefined;
+    }
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener("click", () => {
+        goTo(i);
+        start();
+      });
+    });
+
+    prevButton?.addEventListener("click", () => advance(-1));
+    nextButton?.addEventListener("click", () => advance(1));
+
+    track?.addEventListener("pointerdown", (event) => {
+      swipeStartX = event.clientX;
+      swipeStartY = event.clientY;
+      track.setPointerCapture(event.pointerId);
+    });
+
+    track?.addEventListener("pointerup", (event) => {
+      if (swipeStartX === null || swipeStartY === null) return;
+      const deltaX = event.clientX - swipeStartX;
+      const deltaY = event.clientY - swipeStartY;
+      swipeStartX = null;
+      swipeStartY = null;
+      if (Math.abs(deltaX) < 40 || Math.abs(deltaX) < Math.abs(deltaY)) return;
+      advance(deltaX < 0 ? 1 : -1);
+    });
+
+    track?.addEventListener("pointercancel", () => {
+      swipeStartX = null;
+      swipeStartY = null;
+    });
+
+    // Touchpad two-finger horizontal swipes arrive as `wheel` events with a
+    // dominant deltaX. Vertical scroll is left untouched so the page scrolls
+    // normally. One swipe gesture navigates exactly one slide: horizontal
+    // events spaced less than 300ms apart belong to the same gesture, and a
+    // gesture navigates at most once.
+    track?.addEventListener(
+      "wheel",
+      (event) => {
+        if (Math.abs(event.deltaY) >= Math.abs(event.deltaX)) {
+          wheelDeltaX = 0;
+          return;
+        }
+        event.preventDefault();
+
+        const now = Date.now();
+        if (now - wheelGesture > 300) {
+          wheelDeltaX = 0;
+          wheelNavigated = false;
+        }
+        wheelGesture = now;
+        wheelDeltaX += event.deltaX;
+
+        if (Math.abs(wheelDeltaX) < 40 || wheelNavigated) return;
+        wheelNavigated = true;
+        advance(wheelDeltaX < 0 ? 1 : -1);
+      },
+      { passive: false }
+    );
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      carousel.addEventListener("mouseenter", stop);
+      carousel.addEventListener("mouseleave", start);
+      carousel.addEventListener("focusin", stop);
+      carousel.addEventListener("focusout", start);
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) stop();
+        else if (!carousel.matches(":hover, :focus-within")) start();
+      });
+      start();
+    }
+  }
+</script>
+
+<style>
+  .home-portrait-card {
+    grid-area: portrait;
+    margin: 0;
+    align-self: start;
+  }
+
+  .home-portrait-card img {
+    width: 100%;
+    height: clamp(420px, 48vw, 610px);
+    border-radius: 28px;
+    object-fit: cover;
+    box-shadow: 0 32px 88px rgba(40, 33, 25, 0.14);
+  }
+
+  .home-portrait-card[data-home-carousel] {
+    position: relative;
+  }
+
+  .home-carousel-track {
+    position: relative;
+    width: 100%;
+    height: clamp(420px, 48vw, 610px);
+    overflow: hidden;
+    border-radius: 28px;
+    box-shadow: 0 32px 88px rgba(40, 33, 25, 0.14);
+    touch-action: pan-y;
+  }
+
+  .home-portrait-card .home-carousel-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 400ms ease, visibility 400ms;
+  }
+
+  .home-portrait-card .home-carousel-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .home-portrait-card .home-carousel-slide img {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    box-shadow: none;
+    object-fit: cover;
+  }
+
+  .home-carousel-dots {
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: rgba(23, 22, 21, 0.42);
+    transform: translateX(-50%);
+  }
+
+  .home-carousel-dot {
+    width: 7px;
+    height: 7px;
+    border: 0;
+    border-radius: 999px;
+    padding: 0;
+    background: rgba(255, 250, 241, 0.5);
+    cursor: pointer;
+    transition: background 180ms ease, transform 180ms ease;
+  }
+
+  .home-carousel-dot.is-active {
+    background: var(--paper-bright);
+    transform: scale(1.35);
+  }
+
+  .home-carousel-dot:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .home-carousel-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 3;
+    display: grid;
+    width: 56px;
+    height: 56px;
+    place-items: center;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    mix-blend-mode: difference;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+    transform: translateY(-50%);
+    transition: opacity 240ms ease, transform 800ms cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+
+  .home-carousel-arrow:hover {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  .home-carousel-arrow:active {
+    transform: translateY(-50%) scale(0.96);
+  }
+
+  .home-carousel-prev:hover {
+    transform: translateY(-50%) translateX(-7px) scale(1.1);
+  }
+
+  .home-carousel-next:hover {
+    transform: translateY(-50%) translateX(7px) scale(1.1);
+  }
+
+  .home-carousel-arrow svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .home-carousel-prev {
+    left: 6px;
+  }
+
+  .home-carousel-next {
+    right: 6px;
+  }
+
+  .home-carousel-arrow:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 810px) {
+    .home-portrait-card {
+      width: min(100%, 520px);
+      justify-self: center;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .home-portrait-card img {
+      aspect-ratio: 3 / 2;
+      height: auto;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .home-carousel-track {
+      aspect-ratio: 3 / 2;
+      height: auto;
+    }
+  }
+</style>
