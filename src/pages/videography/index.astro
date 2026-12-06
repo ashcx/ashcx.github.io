@@ -4,32 +4,8 @@ import BookingProcess from "@components/BookingProcess.astro";
 import BookingPrompt from "@components/BookingPrompt.astro";
 import EventFilmFeature from "@components/EventFilmFeature.astro";
 import ProgressiveList from "@components/ProgressiveList.astro";
-import { featuredEventFilm, terms } from "@lib/site";
+import { eventFilms, featuredEventFilm, terms } from "@lib/site";
 import { youtubeEmbedUrl } from "@lib/youtube";
-
-const eventFilms = [
-  {
-    id: "lsoooJVGEOg",
-    title: "From Vision to Operations",
-    description: "A recap of Resorts World Sentosa and Honeywell Technologies' media showcase on using big data, AI, and intelligent systems to optimize building energy and cooling.",
-    captions: true
-  },
-  {
-    id: "LffdpeBkFVk",
-    title: "Beyond Borders",
-    description: "An event recap featuring voices from Airwallex, SleekFlow, and ReturnHelper, alongside conversations from the e-commerce community."
-  },
-  {
-    id: "BEXo0-zZhT4",
-    title: "7 Years Young: A Birthday Highlight Film",
-    description: "A same-day edit of a KPop Demon Hunters themed birthday party for a 7-year-old, filmed and edited on the day of the celebration. A fast-turnaround example for families and hosts who want the film while the party is still fresh."
-  },
-  {
-    id: "SHuhZGxQrjg",
-    title: "The Retail Growth Playbook",
-    description: "A recap of the Airwallex and Singapore Retailers Association session on retail growth beyond Singapore, combining speaker perspectives with footage from the event."
-  }
-];
 ---
 
 <BaseLayout
@@ -163,15 +139,21 @@ const eventFilms = [
     padding: clamp(66px, 8vw, 104px) max(var(--gutter), calc((100vw - var(--max)) / 2));
   }
 
-  .video-work::before {
+  .video-work::before,
+  .video-other-work::before,
+  .video-scope::before {
     position: absolute;
     inset-block: 0;
     left: 50%;
     z-index: -1;
     width: 100vw;
     transform: translateX(-50%);
-    background: var(--charcoal);
+    background: var(--paper);
     content: "";
+  }
+
+  .video-work::before {
+    background: var(--charcoal);
   }
 
   .video-work-inner {
@@ -218,17 +200,6 @@ const eventFilms = [
     isolation: isolate;
     width: 100%;
     padding: clamp(68px, 8vw, 104px) max(var(--gutter), calc((100vw - var(--max)) / 2));
-  }
-
-  .video-other-work::before {
-    position: absolute;
-    inset-block: 0;
-    left: 50%;
-    z-index: -1;
-    width: 100vw;
-    transform: translateX(-50%);
-    background: var(--paper);
-    content: "";
   }
 
   .video-other-work-inner {
@@ -381,17 +352,6 @@ const eventFilms = [
     isolation: isolate;
     width: 100%;
     padding: 0 max(var(--gutter), calc((100vw - var(--max)) / 2)) clamp(72px, 9vw, 112px);
-  }
-
-  .video-scope::before {
-    position: absolute;
-    inset-block: 0;
-    left: 50%;
-    z-index: -1;
-    width: 100vw;
-    transform: translateX(-50%);
-    background: var(--paper);
-    content: "";
   }
 
   .video-scope-inner {
