@@ -52,7 +52,7 @@ const photographySections = [
       {
         photographySections.map((section) => (
           <button
-            class:list={["photography-tab", { "is-active": section.id === defaultPhotographyType }]}
+            class:list={["filter-tab", { "is-active": section.id === defaultPhotographyType }]}
             type="button"
             aria-pressed={section.id === defaultPhotographyType ? "true" : "false"}
             data-photography-tab={section.id}

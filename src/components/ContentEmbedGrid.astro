@@ -33,7 +33,7 @@ const defaultCategory = "all";
     {
       categories.map((category) => (
         <button
-          class:list={["content-tab", { "is-active": category.id === defaultCategory }]}
+          class:list={["filter-tab", { "is-active": category.id === defaultCategory }]}
           type="button"
           aria-pressed={category.id === defaultCategory ? "true" : "false"}
           data-content-filter={category.id}
