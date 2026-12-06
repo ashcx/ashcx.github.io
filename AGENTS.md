@@ -89,10 +89,11 @@ otherwise adds `1`. Other optional metadata includes `title`,
 
 The importer generates 480px thumbnails and large images up to 2550px on the
 long edge, names them by their natural-sort source order, and records source
-size, modification time, dimensions, and output names in the manifest. Large
-images use WebP quality 75 and a 550 KiB size target, lowering quality in
-5-point steps to a minimum of 40 when needed. Matching unchanged sources are
-reused. `coverImageIndex` is 1-based and selects a cover; otherwise the first
+size, modification time, dimensions, output names, and the encode settings in
+the manifest. Large images use WebP quality 75 and a 550 KiB size target,
+lowering quality in 5-point steps to a minimum of 40 when needed. Outputs are
+reused only when the source and that derivative's encode settings are
+unchanged, so editing the `encoding` table in the importer re-encodes it. `coverImageIndex` is 1-based and selects a cover; otherwise the first
 image is used. If it is missing from an existing `gallery.md`, the interactive
 importer asks for it with the current gallery selection or `1` as the default;
 non-interactive imports add that same default automatically.
