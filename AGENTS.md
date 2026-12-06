@@ -53,7 +53,7 @@ script is configured.
 - File names determine content slugs and routes. Do not rely on a frontmatter
   `slug` override.
 - Published galleries are sorted by `featuredRank` in the **All** tab and by
-  `categoryRank` in their photography-type tab; ties are ordered by filename.
+  `categoryRank` in their photography-type tab; ties show the newest gallery first, then by filename.
 - Social-content cards are ordered by a single frontmatter `rank` (required
   positive integer, lower first; ties are ordered by filename). There is no date sorting. The category filters only hide/show that same
   order. The homepage Social media section shows the entry named in

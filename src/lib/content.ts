@@ -23,7 +23,7 @@ export function findBySlug<T extends { id: string }>(items: T[], id: string) {
 
 // Social content is ordered by its `rank` (lower first), like the photography galleries.
 export function rankContentWork(items: ContentWorkEntry[]) {
-  return sortByRank(isPublished(items), "rank");
+  return sortByRank(isPublished(items).sort((a, b) => a.id.localeCompare(b.id)), "rank");
 }
 
 function isPublished<T extends { data: { publishStatus?: string } }>(items: T[]) {
@@ -60,8 +60,9 @@ function cleanTitle(value: unknown) {
   return typeof value === "string" && value.trim() ? value.trim() : "";
 }
 
-function sortByRank<K extends string, T extends { id: string; data: Record<K, number> }>(items: T[], rankKey: K) {
-  return [...items].sort((a, b) => a.data[rankKey] - b.data[rankKey] || a.id.localeCompare(b.id));
+// Stable sort: equal ranks keep the incoming order (newest first for galleries, via published()).
+function sortByRank<K extends string, T extends { data: Record<K, number> }>(items: T[], rankKey: K) {
+  return [...items].sort((a, b) => a.data[rankKey] - b.data[rankKey]);
 }
 
 function humanizeSlug(slug: string) {
