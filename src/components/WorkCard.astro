@@ -1,6 +1,7 @@
 ---
 import type { PhotographyEntry } from "@lib/content";
-import { displayTitle, galleryUrl, photographyTypeLabel } from "@lib/content";
+import { displayTitle, galleryUrl } from "@lib/content";
+import { photographyTypeLabels } from "@lib/content-values.mjs";
 import { getGalleryCover } from "@lib/gallery-images";
 
 interface Props {
@@ -11,7 +12,7 @@ interface Props {
 const { item, large = false } = Astro.props;
 const cover = getGalleryCover(item, "medium");
 const title = displayTitle(item);
-const category = photographyTypeLabel(item);
+const category = photographyTypeLabels[item.data.photographyType];
 ---
 
 <a class:list={["work-card", { "large-work-card": large }]} href={galleryUrl(item)}>
