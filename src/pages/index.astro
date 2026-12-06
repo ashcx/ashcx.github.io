@@ -308,7 +308,7 @@ const ogImage = carouselSlides[0]?.portrait || pageCover;
         carousel.addEventListener("focusout", start);
         document.addEventListener("visibilitychange", () => {
           if (document.hidden) stop();
-          else start();
+          else if (!carousel.matches(":hover, :focus-within")) start();
         });
         start();
       }
