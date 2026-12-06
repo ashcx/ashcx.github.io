@@ -56,9 +56,12 @@ script is configured.
   `slug` override.
 - Published galleries are sorted by `featuredRank` in the **All** tab and by
   `categoryRank` in their photography-type tab; ties retain collection order.
-- Social-content cards have no manual rank: published entries are shown newest
-  first by frontmatter `date`. The category filters only hide/show that same
-  order. Use `featured: true` only for the optional content case-study block.
+- Social-content cards are ordered by a single frontmatter `rank` (positive
+  number, lower first; unranked entries sort last; ties retain collection
+  order). There is no date sorting. The category filters only hide/show that same
+  order. The homepage Social media section shows the entry named in
+  `leadSlug` first, then the top-liked Corporate and Lifestyle entries. Use
+  `featured: true` only for the optional content case-study block.
 - Use existing helpers (`published`, ranking functions, gallery-image helpers)
   instead of duplicating filtering, sorting, or manifest parsing in pages.
 - Keep client JavaScript minimal and scoped; most rendering is static Astro.

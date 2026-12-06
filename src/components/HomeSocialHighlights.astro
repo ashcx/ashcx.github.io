@@ -1,36 +1,44 @@
 ---
 import type { ContentWorkEntry } from "@lib/content";
 import SocialMediaPlayer from "./SocialMediaPlayer.astro";
-import { displayTitle } from "@lib/content";
+import { displayTitle, entrySlug } from "@lib/content";
 
 interface Props {
   items: ContentWorkEntry[];
 }
 
 const { items } = Astro.props;
-const categories = [
-  { id: "corporate", label: "Corporate", moreLabel: "More corporate work" },
-  { id: "lifestyle", label: "Lifestyle", moreLabel: "More lifestyle work" },
-  { id: "real-estate", label: "Real estate", moreLabel: "More property videos" }
-] as const;
-type Category = (typeof categories)[number];
+type Category = { id: string; label: string; moreLabel: string };
 type SelectedItem = {
   category: Category;
   item: ContentWorkEntry;
 };
 
+// Shown first on the homepage; the cards after it are the top-liked entry per category.
+const leadSlug = "corporate-lit-driven-beyond-a-lifetime-instagram";
+const leadCategory: Category = { id: "corporate", label: "Event recap", moreLabel: "More event recaps" };
+const categories: Category[] = [
+  { id: "corporate", label: "Corporate", moreLabel: "More corporate work" },
+  { id: "lifestyle", label: "Lifestyle", moreLabel: "More lifestyle work" }
+];
 
-const selectedItems: SelectedItem[] = categories
-  .map((category) => {
-    const categoryItems = items.filter((item) => item.data.socialCategory === category.id);
-    if (categoryItems.length === 0) return null;
+const leadItem = items.find((item) => entrySlug(item) === leadSlug);
+const otherItems = items.filter((item) => item !== leadItem);
 
-    return {
-      category,
-      item: pickBestByLikes(categoryItems)
-    };
-  })
-  .filter((entry): entry is SelectedItem => entry !== null);
+const selectedItems: SelectedItem[] = [
+  ...(leadItem ? [{ category: leadCategory, item: leadItem }] : []),
+  ...categories
+    .map((category) => {
+      const categoryItems = otherItems.filter((item) => item.data.socialCategory === category.id);
+      if (categoryItems.length === 0) return null;
+
+      return {
+        category,
+        item: pickBestByLikes(categoryItems)
+      };
+    })
+    .filter((entry): entry is SelectedItem => entry !== null)
+];
 
 function pickBestByLikes(categoryItems: ContentWorkEntry[]) {
   const withLikes = categoryItems

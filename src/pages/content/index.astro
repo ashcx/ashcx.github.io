@@ -6,7 +6,7 @@ import FeaturedCaseStudy from "@components/FeaturedCaseStudy.astro";
 import TestimonialsSection from "@components/TestimonialsSection.astro";
 import WhatToExpectSection from "@components/WhatToExpectSection.astro";
 import ContactSection from "@components/ContactSection.astro";
-import { published } from "@lib/content";
+import { rankContentWork } from "@lib/content";
 import { pricing, sections } from "@lib/site";
 
 const contentRows = [
@@ -23,7 +23,7 @@ const contentRows = [
   { label: "Commitment", value: "Ongoing partnerships run month-to-month, with no lock-in contract." }
 ];
 
-const contentItems = published(await getCollection("content-work"));
+const contentItems = rankContentWork(await getCollection("content-work"));
 const embedItems = contentItems.filter((item) => item.data.contentType === "embed");
 const caseStudies = contentItems.filter((item) => item.data.contentType === "case-study");
 const featuredCaseStudy = sections.caseStudy ? caseStudies.find((item) => item.data.featured) || caseStudies[0] : undefined;

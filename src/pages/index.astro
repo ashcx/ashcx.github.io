@@ -6,7 +6,7 @@ import HomeServiceLinks from "@components/HomeServiceLinks.astro";
 import HomeSocialHighlights from "@components/HomeSocialHighlights.astro";
 import TestimonialsSection from "@components/TestimonialsSection.astro";
 import WorkGrid from "@components/WorkGrid.astro";
-import { entrySlug, published, rankPhotographyForAll, splitHidden } from "@lib/content";
+import { entrySlug, published, rankContentWork, rankPhotographyForAll, splitHidden } from "@lib/content";
 import type { PhotographyEntry } from "@lib/content";
 import { getGalleryCover, getGalleryImages, getHomePortraitCover, getMediumPortraitImages } from "@lib/gallery-images";
 import type { GalleryImage } from "@lib/gallery-images";
@@ -14,7 +14,7 @@ import EventFilmFeature from "@components/EventFilmFeature.astro";
 import { featuredEventFilm, sections } from "@lib/site";
 
 const photos = published(await getCollection("photography"));
-const contentItems = published(await getCollection("content-work"));
+const contentItems = rankContentWork(await getCollection("content-work"));
 const allRankedPhotos = rankPhotographyForAll(photos);
 const homepageWorkItems = splitHidden(allRankedPhotos, 2);
 const socialHighlights = contentItems.filter((item) => item.data.contentType === "embed");
