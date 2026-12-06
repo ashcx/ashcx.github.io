@@ -32,7 +32,8 @@ const renderableImages = images
       renderableImages.map((image, index) => (
         <button
           class="shot"
-          style={`--ratio: ${image.aspectRatio || 1.5}`}
+          style={`--ratio: ${image.aspectRatio}`}
+          data-ratio={image.aspectRatio}
           data-index={index}
           type="button"
         >
@@ -47,10 +48,9 @@ const renderableImages = images
       ))
     }
   </div>
-  <script is:inline type="application/json" data-gallery-images set:html={JSON.stringify(renderableImages)} />
 </div>
 
-<Lightbox />
+<Lightbox title={title} images={renderableImages} />
 <script>
   import "@scripts/gallery.js";
 </script>

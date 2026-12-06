@@ -1,18 +1,57 @@
-<div class="lightbox" aria-hidden="true" role="dialog" aria-label="Image preview">
-  <button class="lightbox-close" type="button" aria-label="Close image preview">Close</button>
-  <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous image">
-    <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
-      <path d="M15 5 8 12l7 7"></path>
-    </svg>
-  </button>
-  <div class="lightbox-stage"></div>
-  <button class="lightbox-nav lightbox-next" type="button" aria-label="Next image">
-    <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
-      <path d="m9 5 7 7-7 7"></path>
-    </svg>
-  </button>
+---
+interface Props {
+  title: string;
+  images: { thumb: string; large: string; aspectRatio: number; alt?: string }[];
+}
+
+const { title, images } = Astro.props;
+const browsable = images.length > 1;
+---
+
+<dialog class="lightbox" aria-label="Image preview" data-lightbox>
+  <button class="lightbox-close" type="button" aria-label="Close image preview" autofocus>Close</button>
   <div class="lightbox-status">
     <span class="lightbox-counter" aria-live="polite"></span>
     <span class="lightbox-loading" aria-hidden="true" hidden></span>
   </div>
-</div>
+  <div class="lightbox-viewer">
+    {
+      browsable && (
+        <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous image">
+          <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+            <path d="M15 5 8 12l7 7"></path>
+          </svg>
+        </button>
+      )
+    }
+    <div class="lightbox-stage" role="img">
+      <img class="lightbox-preview" alt="" />
+      <img class="lightbox-full" alt="" decoding="async" hidden />
+    </div>
+    {
+      browsable && (
+        <button class="lightbox-nav lightbox-next" type="button" aria-label="Next image">
+          <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+            <path d="m9 5 7 7-7 7"></path>
+          </svg>
+        </button>
+      )
+    }
+  </div>
+  <div class="lightbox-strip" hidden={!browsable}>
+    {
+      images.map((image, index) => (
+        <button
+          class="lightbox-thumb"
+          type="button"
+          style={`--ratio: ${image.aspectRatio}`}
+          aria-label={`Show image ${index + 1} of ${images.length}`}
+          data-large={image.large}
+          data-alt={image.alt || title}
+        >
+          <img src={image.thumb} alt="" loading="lazy" />
+        </button>
+      ))
+    }
+  </div>
+</dialog>
