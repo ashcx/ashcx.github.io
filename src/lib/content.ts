@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from "astro:content";
-import { isLive, photographyTypeLabels } from "./content-values.mjs";
+import { isLive } from "./content-values.mjs";
 
 export type PhotographyEntry = CollectionEntry<"photography">;
 export type ContentWorkEntry = CollectionEntry<"content-work">;
@@ -42,13 +42,8 @@ export function galleryUrl(item: PhotographyEntry) {
   return `/photography/gallery/${item.id}/`;
 }
 
-export function photographyTypeLabel(item: PhotographyEntry) {
-  return photographyTypeLabels[item.data.photographyType];
-}
-
 export function displayTitle(item: PhotographyEntry | ContentWorkEntry, fallback = "Untitled") {
-  const data = item.data as { title?: string; generatedTitle?: string };
-  return cleanTitle(data.title) || cleanTitle(data.generatedTitle) || humanizeSlug(item.id) || fallback;
+  return cleanTitle(item.data.title) || cleanTitle(item.data.generatedTitle) || humanizeSlug(item.id) || fallback;
 }
 
 function safeDate(value: unknown) {

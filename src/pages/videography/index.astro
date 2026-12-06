@@ -3,33 +3,10 @@ import BaseLayout from "@layouts/BaseLayout.astro";
 import BookingProcess from "@components/BookingProcess.astro";
 import BookingPrompt from "@components/BookingPrompt.astro";
 import EventFilmFeature from "@components/EventFilmFeature.astro";
+import PageHero from "@components/PageHero.astro";
 import ProgressiveList from "@components/ProgressiveList.astro";
-import { featuredEventFilm, terms } from "@lib/site";
+import { eventFilms, featuredEventFilm, terms } from "@lib/site";
 import { youtubeEmbedUrl } from "@lib/youtube";
-
-const eventFilms = [
-  {
-    id: "lsoooJVGEOg",
-    title: "From Vision to Operations",
-    description: "A recap of Resorts World Sentosa and Honeywell Technologies' media showcase on using big data, AI, and intelligent systems to optimize building energy and cooling.",
-    captions: true
-  },
-  {
-    id: "LffdpeBkFVk",
-    title: "Beyond Borders",
-    description: "An event recap featuring voices from Airwallex, SleekFlow, and ReturnHelper, alongside conversations from the e-commerce community."
-  },
-  {
-    id: "BEXo0-zZhT4",
-    title: "7 Years Young: A Birthday Highlight Film",
-    description: "A same-day edit of a KPop Demon Hunters themed birthday party for a 7-year-old, filmed and edited on the day of the celebration. A fast-turnaround example for families and hosts who want the film while the party is still fresh."
-  },
-  {
-    id: "SHuhZGxQrjg",
-    title: "The Retail Growth Playbook",
-    description: "A recap of the Airwallex and Singapore Retailers Association session on retail growth beyond Singapore, combining speaker perspectives with footage from the event."
-  }
-];
 ---
 
 <BaseLayout
@@ -39,11 +16,9 @@ const eventFilms = [
   fullTitle
   image={featuredEventFilm.posterUrl}
 >
-  <section class="page-hero video-page-hero" aria-labelledby="video-page-title">
-    <p class="eyebrow">Event video</p>
-    <h1 id="video-page-title">Highlight films, interviews, and speeches</h1>
+  <PageHero id="video-page-title" class="video-page-hero" eyebrow="Event video" title="Highlight films, interviews, and speeches">
     <p>Video coverage for conferences, company gatherings, and private celebrations in Singapore.</p>
-  </section>
+  </PageHero>
 
   <section class="video-work" aria-label="Featured event film">
     <div class="video-work-inner">
@@ -111,48 +86,48 @@ const eventFilms = [
 
   <BookingProcess />
   <BookingPrompt variant="video" />
+
+  <script>
+    import { playYouTubeFrame } from "@lib/youtube-player";
+
+    document.querySelectorAll("[data-video-player]").forEach((player) => {
+      const button = player.querySelector("[data-video-play]");
+      const embedUrl = player.getAttribute("data-embed-url");
+
+      if (!button || !embedUrl) return;
+
+      button.addEventListener("click", () => {
+        const frame = document.createElement("iframe");
+        frame.title = button.getAttribute("aria-label")?.replace(/^Play /, "") || "Event film";
+        frame.loading = "lazy";
+        frame.allow = "autoplay; encrypted-media; picture-in-picture";
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = "strict-origin-when-cross-origin";
+        player.replaceChildren(frame);
+        player.setAttribute("data-loaded", "true");
+        playYouTubeFrame(frame, embedUrl);
+      }, { once: true });
+    });
+  </script>
 </BaseLayout>
 
-<script>
-  import { playYouTubeFrame } from "@lib/youtube-player";
-
-  document.querySelectorAll("[data-video-player]").forEach((player) => {
-    const button = player.querySelector("[data-video-play]");
-    const embedUrl = player.getAttribute("data-embed-url");
-
-    if (!button || !embedUrl) return;
-
-    button.addEventListener("click", () => {
-      const frame = document.createElement("iframe");
-      frame.title = button.getAttribute("aria-label")?.replace(/^Play /, "") || "Event film";
-      frame.loading = "lazy";
-      frame.allow = "autoplay; encrypted-media; picture-in-picture";
-      frame.allowFullscreen = true;
-      frame.referrerPolicy = "strict-origin-when-cross-origin";
-      player.replaceChildren(frame);
-      player.setAttribute("data-loaded", "true");
-      playYouTubeFrame(frame, embedUrl);
-    }, { once: true });
-  });
-</script>
-
 <style>
-  .video-page-hero.page-hero {
+  :global(.video-page-hero.page-hero) {
     padding-bottom: clamp(58px, 8vw, 88px);
     text-align: center;
   }
 
-  .video-page-hero.page-hero h1,
-  .video-page-hero.page-hero > .eyebrow,
-  .video-page-hero.page-hero > p:not(.eyebrow) {
+  :global(.video-page-hero.page-hero h1),
+  :global(.video-page-hero.page-hero > .eyebrow),
+  :global(.video-page-hero.page-hero > p:not(.eyebrow)) {
     margin-inline: auto;
   }
 
-  .video-page-hero.page-hero h1 {
+  :global(.video-page-hero.page-hero h1) {
     max-width: 1040px;
   }
 
-  .video-page-hero.page-hero > p:not(.eyebrow) {
+  :global(.video-page-hero.page-hero > p:not(.eyebrow)) {
     max-width: 720px;
   }
 
@@ -163,24 +138,25 @@ const eventFilms = [
     padding: clamp(66px, 8vw, 104px) max(var(--gutter), calc((100vw - var(--max)) / 2));
   }
 
-  .video-work::before {
+  .video-work::before,
+  .video-other-work::before,
+  .video-scope::before {
     position: absolute;
     inset-block: 0;
     left: 50%;
     z-index: -1;
     width: 100vw;
     transform: translateX(-50%);
-    background: var(--charcoal);
+    background: var(--paper);
     content: "";
+  }
+
+  .video-work::before {
+    background: var(--charcoal);
   }
 
   .video-work-inner {
     width: min(100%, var(--max));
-    margin: 0 auto;
-  }
-
-  .video-work-inner :global(.event-film-feature) {
-    max-width: 1180px;
     margin: 0 auto;
   }
 
@@ -218,17 +194,6 @@ const eventFilms = [
     isolation: isolate;
     width: 100%;
     padding: clamp(68px, 8vw, 104px) max(var(--gutter), calc((100vw - var(--max)) / 2));
-  }
-
-  .video-other-work::before {
-    position: absolute;
-    inset-block: 0;
-    left: 50%;
-    z-index: -1;
-    width: 100vw;
-    transform: translateX(-50%);
-    background: var(--paper);
-    content: "";
   }
 
   .video-other-work-inner {
@@ -381,17 +346,6 @@ const eventFilms = [
     isolation: isolate;
     width: 100%;
     padding: 0 max(var(--gutter), calc((100vw - var(--max)) / 2)) clamp(72px, 9vw, 112px);
-  }
-
-  .video-scope::before {
-    position: absolute;
-    inset-block: 0;
-    left: 50%;
-    z-index: -1;
-    width: 100vw;
-    transform: translateX(-50%);
-    background: var(--paper);
-    content: "";
   }
 
   .video-scope-inner {

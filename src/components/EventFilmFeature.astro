@@ -50,6 +50,7 @@ const embedUrl = youtubeEmbedUrl(videoId);
       loading="lazy"
       allow="autoplay; encrypted-media; picture-in-picture"
       allowfullscreen
+      referrerpolicy="strict-origin-when-cross-origin"
     ></iframe>
   </div>
 
@@ -91,6 +92,8 @@ const embedUrl = youtubeEmbedUrl(videoId);
 <style>
   .event-film-feature {
     width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
     color: var(--paper-bright);
   }
 

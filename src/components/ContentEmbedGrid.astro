@@ -29,14 +29,13 @@ const defaultCategory = "all";
 ---
 
 <section class="content-showcase" aria-label="Social media examples" data-content-filter-root data-social-embeds>
-  <div class="content-tabs" role="tablist" aria-label="Social media categories">
+  <div class="content-tabs" role="group" aria-label="Social media categories">
     {
       categories.map((category) => (
         <button
-          class:list={["content-tab", { "is-active": category.id === defaultCategory }]}
+          class:list={["filter-tab", { "is-active": category.id === defaultCategory }]}
           type="button"
-          role="tab"
-          aria-selected={category.id === defaultCategory ? "true" : "false"}
+          aria-pressed={category.id === defaultCategory ? "true" : "false"}
           data-content-filter={category.id}
         >
           {category.label}
@@ -104,7 +103,7 @@ const defaultCategory = "all";
     contentFilterButtons.forEach((button) => {
       const isActive = button.dataset.contentFilter === category;
       button.classList.toggle("is-active", isActive);
-      button.setAttribute("aria-selected", String(isActive));
+      button.setAttribute("aria-pressed", String(isActive));
     });
 
     const grid = contentFilterRoot?.querySelector<HTMLElement>(".content-embed-grid");

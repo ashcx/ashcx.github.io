@@ -1,0 +1,15 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import PageHero from "@components/PageHero.astro";
+import { navItems } from "@lib/site";
+---
+
+<BaseLayout title="Page not found" description="This page could not be found." active="none" noindex>
+  <PageHero id="not-found-title" eyebrow="404" title="Page not found">
+    <p>The page you’re looking for doesn’t exist or may have moved.</p>
+    <div class="hero-actions">
+      <a class="button button-dark" href="/">Home</a>
+      {navItems.map((item) => <a class="button button-quiet" href={item.href}>{item.label}</a>)}
+    </div>
+  </PageHero>
+</BaseLayout>

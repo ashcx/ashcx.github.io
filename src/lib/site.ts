@@ -17,6 +17,30 @@ export const featuredEventFilm = {
     "A highlight film from the Airwallex × Ecom North Singapore Summit, bringing together speaker sessions, conversations, and moments from the event."
 } as const;
 
+export const eventFilms: { id: string; title: string; description: string; captions?: boolean }[] = [
+  {
+    id: "lsoooJVGEOg",
+    title: "From Vision to Operations",
+    description: "A recap of Resorts World Sentosa and Honeywell Technologies' media showcase on using big data, AI, and intelligent systems to optimize building energy and cooling.",
+    captions: true
+  },
+  {
+    id: "LffdpeBkFVk",
+    title: "Beyond Borders",
+    description: "An event recap featuring voices from Airwallex, SleekFlow, and ReturnHelper, alongside conversations from the e-commerce community."
+  },
+  {
+    id: "BEXo0-zZhT4",
+    title: "7 Years Young: A Birthday Highlight Film",
+    description: "A same-day edit of a KPop Demon Hunters themed birthday party for a 7-year-old, filmed and edited on the day of the celebration. A fast-turnaround example for families and hosts who want the film while the party is still fresh."
+  },
+  {
+    id: "SHuhZGxQrjg",
+    title: "The Retail Growth Playbook",
+    description: "A recap of the Airwallex and Singapore Retailers Association session on retail growth beyond Singapore, combining speaker perspectives with footage from the event."
+  }
+];
+
 const walkingTourSlug = "exclusive-private-singapore-walking-tour-by-hello-singapore";
 
 // Hand-picked entries for the home page; the validator fails when one has no published entry.
@@ -73,7 +97,7 @@ export const sections = {
   content: true // Social media page
 } satisfies Record<string, boolean>;
 
-const allNavItems = [
+export const allNavItems = [
   { id: "photography", href: "/photography/", label: "Photography" },
   { id: "video", href: "/videography/", label: "Event video" },
   { id: "content", href: "/content/", label: "Social media" },
