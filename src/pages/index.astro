@@ -116,14 +116,17 @@ const ogImage = carouselSlides[0]?.portrait || pageCover;
                   data-home-slide
                   aria-hidden={index === 0 ? "false" : "true"}
                 >
-                  <source media="(max-width: 810px)" srcset={slide.landscape} />
-                  <img
-                    src={slide.portrait}
-                    alt={`${slide.alt} ${index + 1}`}
-                    loading={index === 0 ? "eager" : "lazy"}
-                    fetchpriority={index === 0 ? "high" : "auto"}
-                    decoding="async"
-                  />
+                  {index === 0 ? (
+                    <>
+                      <source media="(max-width: 810px)" srcset={slide.landscape} />
+                      <img src={slide.portrait} alt={`${slide.alt} ${index + 1}`} fetchpriority="high" decoding="async" />
+                    </>
+                  ) : (
+                    <>
+                      <source media="(max-width: 810px)" data-srcset={slide.landscape} />
+                      <img data-src={slide.portrait} alt={`${slide.alt} ${index + 1}`} decoding="async" />
+                    </>
+                  )}
                 </picture>
               ))}
             </div>
@@ -213,8 +216,28 @@ const ogImage = carouselSlides[0]?.portrait || pageCover;
       let wheelGesture = 0;
       let wheelNavigated = false;
 
+      // Hidden slides sit inside the viewport, so loading="lazy" would fetch them
+      // alongside the first slide and delay it. Give them sources once the page
+      // has loaded and the browser is idle.
+      function hydrate(slide: HTMLElement) {
+        slide.querySelectorAll<HTMLElement>("[data-srcset]").forEach((el) => {
+          el.setAttribute("srcset", el.dataset.srcset!);
+          delete el.dataset.srcset;
+        });
+        slide.querySelectorAll<HTMLElement>("[data-src]").forEach((el) => {
+          el.setAttribute("src", el.dataset.src!);
+          delete el.dataset.src;
+        });
+      }
+      const hydrateAll = () => slides.forEach(hydrate);
+      const hydrateWhenIdle = () =>
+        "requestIdleCallback" in window ? requestIdleCallback(hydrateAll, { timeout: 3000 }) : setTimeout(hydrateAll, 1000);
+      if (document.readyState === "complete") hydrateWhenIdle();
+      else window.addEventListener("load", hydrateWhenIdle, { once: true });
+
       function goTo(index: number) {
         current = (index + slides.length) % slides.length;
+        hydrate(slides[current]);
         slides.forEach((slide, i) => {
           slide.classList.toggle("is-active", i === current);
           slide.setAttribute("aria-hidden", String(i !== current));
