@@ -1,6 +1,6 @@
 ---
 import type { PhotographyEntry } from "@lib/content";
-import { displayTitle, entrySlug, galleryUrl, photographyTypeLabel } from "@lib/content";
+import { displayTitle, galleryUrl, photographyTypeLabel } from "@lib/content";
 import { getGalleryCover } from "@lib/gallery-images";
 
 interface Props {
@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { item, large = false } = Astro.props;
-const slug = entrySlug(item);
+const slug = item.id;
 const cover = getGalleryCover(slug, item.data.coverImageIndex, "medium");
 const title = displayTitle(item);
 const category = photographyTypeLabel(item);

@@ -4,21 +4,21 @@ import BaseLayout from "@layouts/BaseLayout.astro";
 import BookingPrompt from "@components/BookingPrompt.astro";
 import JustifiedGallery from "@components/JustifiedGallery.astro";
 import WorkGrid from "@components/WorkGrid.astro";
-import { displayTitle, entrySlug, published, rankPhotographyForCategory, rankPhotographyForAll } from "@lib/content";
+import { displayTitle, published, rankPhotographyForCategory, rankPhotographyForAll } from "@lib/content";
 import { getGalleryCover, getGalleryImages } from "@lib/gallery-images";
 
 export async function getStaticPaths() {
   const photos = published(await getCollection("photography"));
-  return photos.map((item) => ({ params: { slug: entrySlug(item) }, props: { item } }));
+  return photos.map((item) => ({ params: { slug: item.id }, props: { item } }));
 }
 
 const { item } = Astro.props;
 const photos = published(await getCollection("photography"));
-const others = photos.filter((photo) => entrySlug(photo) !== entrySlug(item));
+const others = photos.filter((photo) => photo.id !== item.id);
 const sameType = rankPhotographyForCategory(others.filter((photo) => photo.data.photographyType === item.data.photographyType));
 const otherTypes = rankPhotographyForAll(others.filter((photo) => photo.data.photographyType !== item.data.photographyType));
 const related = [...sameType, ...otherTypes].slice(0, 2);
-const slug = entrySlug(item);
+const slug = item.id;
 const title = displayTitle(item);
 const galleryImages = getGalleryImages(slug);
 const coverImage = getGalleryCover(slug, item.data.coverImageIndex);

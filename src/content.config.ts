@@ -1,4 +1,5 @@
 import { defineCollection, z } from "astro:content";
+import { glob } from "astro/loaders";
 import { photographyTypes, platforms, playbacks, publishStatuses, socialCategories } from "./lib/content-values.mjs";
 
 const optionalString = z.preprocess((value) => (value === null ? undefined : value), z.string().optional());
@@ -8,7 +9,7 @@ const coverImageIndex = z.number().int().refine((index) => index !== 0).optional
 const stringArray = z.array(z.string()).default([]);
 
 const photography = defineCollection({
-  type: "content",
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/photography" }),
   schema: z.object({
     title: optionalString,
     generatedTitle: optionalString,
@@ -28,7 +29,7 @@ const photography = defineCollection({
 });
 
 const testimonials = defineCollection({
-  type: "content",
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/testimonials" }),
   schema: z.object({
     name: z.string(),
     role: optionalString,
@@ -40,7 +41,7 @@ const testimonials = defineCollection({
 });
 
 const contentWork = defineCollection({
-  type: "content",
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/content-work" }),
   schema: z.object({
     title: optionalString,
     generatedTitle: optionalString,

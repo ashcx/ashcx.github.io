@@ -4,8 +4,10 @@ import { isLive, photographyTypeLabels } from "./content-values.mjs";
 export type PhotographyEntry = CollectionEntry<"photography">;
 export type ContentWorkEntry = CollectionEntry<"content-work">;
 
-export function published<T extends { data: { publishStatus?: string; date?: Date } }>(items: T[]) {
-  return isPublished(items).sort((a, b) => safeDate(b.data.date).getTime() - safeDate(a.data.date).getTime());
+export function published<T extends { id: string; data: { publishStatus?: string; date?: Date } }>(items: T[]) {
+  return isPublished(items).sort(
+    (a, b) => safeDate(b.data.date).getTime() - safeDate(a.data.date).getTime() || a.id.localeCompare(b.id)
+  );
 }
 
 // Social content is ordered by its `rank` (lower first), like the photography galleries.
@@ -26,20 +28,16 @@ export function rankPhotographyForCategory(items: PhotographyEntry[]) {
 }
 
 export function galleryUrl(item: PhotographyEntry) {
-  return `/photography/gallery/${entrySlug(item)}/`;
+  return `/photography/gallery/${item.id}/`;
 }
 
 export function photographyTypeLabel(item: PhotographyEntry) {
   return photographyTypeLabels[item.data.photographyType];
 }
 
-export function entrySlug(item: PhotographyEntry | ContentWorkEntry) {
-  return item.id.replace(/\.(md|mdx)$/, "");
-}
-
 export function displayTitle(item: PhotographyEntry | ContentWorkEntry, fallback = "Untitled") {
   const data = item.data as { title?: string; generatedTitle?: string };
-  return cleanTitle(data.title) || cleanTitle(data.generatedTitle) || humanizeSlug(entrySlug(item)) || fallback;
+  return cleanTitle(data.title) || cleanTitle(data.generatedTitle) || humanizeSlug(item.id) || fallback;
 }
 
 function safeDate(value: unknown) {
@@ -51,19 +49,12 @@ function cleanTitle(value: unknown) {
   return typeof value === "string" && value.trim() ? value.trim() : "";
 }
 
-function sortByRank<K extends string, T extends { data: Record<K, number> }>(items: T[], rankKey: K) {
-  return items
-    .map((item, originalIndex) => ({ item, originalIndex }))
-    .sort((a, b) => {
-      const rankDifference = a.item.data[rankKey] - b.item.data[rankKey];
-      return rankDifference || a.originalIndex - b.originalIndex;
-    })
-    .map(({ item }) => item);
+function sortByRank<K extends string, T extends { id: string; data: Record<K, number> }>(items: T[], rankKey: K) {
+  return [...items].sort((a, b) => a.data[rankKey] - b.data[rankKey] || a.id.localeCompare(b.id));
 }
 
 function humanizeSlug(slug: string) {
   return slug
-    .replace(/\.(md|mdx)$/, "")
     .replace(/[-_]+/g, " ")
     .replace(/\s+/g, " ")
     .trim()

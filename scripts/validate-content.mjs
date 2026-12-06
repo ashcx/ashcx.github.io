@@ -129,7 +129,7 @@ async function validateContentWork() {
   const seenRanks = new Map();
   for (const item of items) {
     if (seenRanks.has(item.data.rank)) {
-      warn(`Content items "${seenRanks.get(item.data.rank)}" and "${item.file}" share rank ${item.data.rank}; ties keep collection order.`);
+      warn(`Content items "${seenRanks.get(item.data.rank)}" and "${item.file}" share rank ${item.data.rank}; ties are ordered by filename.`);
     } else {
       seenRanks.set(item.data.rank, item.file);
     }

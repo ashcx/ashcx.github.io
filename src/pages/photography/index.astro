@@ -8,7 +8,6 @@ import WorkGrid from "@components/WorkGrid.astro";
 import ProgressiveList from "@components/ProgressiveList.astro";
 import { published } from "@lib/content";
 import { photographyTypeLabels, photographyTypes } from "@lib/content-values.mjs";
-import { entrySlug } from "@lib/content";
 import { getGalleryCover } from "@lib/gallery-images";
 import { rankPhotographyForAll, rankPhotographyForCategory } from "@lib/content";
 import { getBriefUrl } from "@lib/enquiries";
@@ -28,7 +27,7 @@ const photos = published(await getCollection("photography"));
 const allPhotos = rankPhotographyForAll(photos);
 const coverPhoto = allPhotos[0];
 const pageCover = coverPhoto
-  ? getGalleryCover(entrySlug(coverPhoto), coverPhoto.data.coverImageIndex, "medium")
+  ? getGalleryCover(coverPhoto.id, coverPhoto.data.coverImageIndex, "medium")
   : "";
 const defaultPhotographyType = "all";
 const photographySections = [

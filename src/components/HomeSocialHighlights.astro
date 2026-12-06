@@ -1,7 +1,7 @@
 ---
 import type { ContentWorkEntry } from "@lib/content";
 import SocialMediaPlayer from "./SocialMediaPlayer.astro";
-import { displayTitle, entrySlug } from "@lib/content";
+import { displayTitle } from "@lib/content";
 import { aiSummaryMarkers } from "@lib/content-values.mjs";
 
 interface Props {
@@ -28,7 +28,7 @@ const categories: Category[] = [
   }
 ];
 
-const leadItem = items.find((item) => entrySlug(item) === leadSlug);
+const leadItem = items.find((item) => item.id === leadSlug);
 const otherItems = items.filter((item) => item !== leadItem);
 
 const selectedItems: SelectedItem[] = [
@@ -40,7 +40,7 @@ const selectedItems: SelectedItem[] = [
 
       return {
         category,
-        item: categoryItems.find((item) => entrySlug(item) === category.slug) ?? pickBestByLikes(categoryItems)
+        item: categoryItems.find((item) => item.id === category.slug) ?? pickBestByLikes(categoryItems)
       };
     })
     .filter((entry): entry is SelectedItem => entry !== null)
