@@ -2,6 +2,7 @@
 import type { ContentWorkEntry } from "@lib/content";
 import SocialMediaPlayer from "./SocialMediaPlayer.astro";
 import { displayTitle, findBySlug } from "@lib/content";
+import { homepage } from "@lib/site";
 import { aiSummaryMarkers } from "@lib/content-values.mjs";
 
 interface Props {
@@ -16,7 +17,6 @@ type SelectedItem = {
 };
 
 // Shown first on the homepage; the cards after it are the entry named by a category's `slug`, else its top-liked entry.
-const leadSlug = "corporate-lit-driven-beyond-a-lifetime-instagram";
 const leadCategory: Category = { id: "corporate", label: "Event recap", moreLabel: "More event recaps" };
 const categories: Category[] = [
   { id: "corporate", label: "Corporate", moreLabel: "More corporate work" },
@@ -24,11 +24,11 @@ const categories: Category[] = [
     id: "lifestyle",
     label: "Lifestyle",
     moreLabel: "More lifestyle work",
-    slug: "lifestyle-grace-soh-s26-gold-progress-instagram"
+    slug: homepage.socialLifestyleSlug
   }
 ];
 
-const leadItem = findBySlug(items, leadSlug);
+const leadItem = findBySlug(items, homepage.socialLeadSlug);
 const otherItems = items.filter((item) => item !== leadItem);
 
 const selectedItems: SelectedItem[] = [

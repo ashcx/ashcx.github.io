@@ -13,7 +13,7 @@ function fixture(callback) {
   try {
     mkdirSync(path.join(directory, "scripts"));
     mkdirSync(path.join(directory, "src/lib"), { recursive: true });
-    for (const file of ["content-values.mjs", "gallery-manifest.mjs"]) {
+    for (const file of ["content-values.mjs", "gallery-manifest.mjs", "site.ts"]) {
       cpSync(path.join(root, "src/lib", file), path.join(directory, "src/lib", file));
     }
     cpSync(path.join(root, "scripts/check-public-assets.mjs"), path.join(directory, "scripts/check-public-assets.mjs"));

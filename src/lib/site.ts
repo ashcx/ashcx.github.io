@@ -27,6 +27,29 @@ export const featuredEventFilm = {
     "A highlight film from the Airwallex × Ecom North Singapore Summit, bringing together speaker sessions, conversations, and moments from the event."
 } as const;
 
+const walkingTourSlug = "exclusive-private-singapore-walking-tour-by-hello-singapore";
+
+// Hand-picked entries for the home page; the validator fails when one has no published entry.
+export const homepage = {
+  // Carousel landscape sources: cover images in a curated order (up to 5).
+  carouselLandscapeSlugs: [
+    "corporate-night-safari-experience-for-visa-leadership",
+    "h-ai-ai-festival-empowering-women-in-tech",
+    "gracia-eze-wedding-shoot",
+    "starrylight-paints-2024-new-year-celebration-fringe-activities",
+    walkingTourSlug
+  ],
+  // Carousel portrait sources alternate between these galleries; the final slide is
+  // the second-to-last photo of the walking tour.
+  carouselPortraitSlugs: [
+    "h-ai-ai-festival-empowering-women-in-tech",
+    "eat-the-world-corporate-networking-food-tasting-experience"
+  ],
+  walkingTourSlug,
+  socialLeadSlug: "corporate-lit-driven-beyond-a-lifetime-instagram",
+  socialLifestyleSlug: "lifestyle-grace-soh-s26-gold-progress-instagram"
+};
+
 // Single source of truth for published pricing figures — referenced by the
 // Photography/Social media "What to expect" sections and the Contact page
 // pricing teaser, so a number only ever needs to change in one place.

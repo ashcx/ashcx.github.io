@@ -2,8 +2,9 @@ import { access, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
-import { aiWordLimits } from "../src/lib/content-values.mjs";
+import { aiWordLimits, isLive } from "../src/lib/content-values.mjs";
 import { manifestImages, readManifest, resolveCoverIndex } from "../src/lib/gallery-manifest.mjs";
+import { homepage } from "../src/lib/site.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const publicDir = path.join(root, "public");
@@ -47,8 +48,20 @@ async function readContentFiles(collection, extensions) {
   );
 }
 
+function validateHomepageSlugs(collection, items, slugs) {
+  const liveSlugs = new Set(items.filter((item) => isLive(item.data.publishStatus)).map((item) => item.slugFromFile));
+  for (const slug of slugs) {
+    if (!liveSlugs.has(slug)) fail(`site.ts homepage names "${slug}", but ${collection} has no published entry with that filename.`);
+  }
+}
+
 async function validatePhotography() {
   const galleries = await readContentFiles("photography", [".md", ".mdx"]);
+  validateHomepageSlugs("photography", galleries, [
+    ...homepage.carouselLandscapeSlugs,
+    ...homepage.carouselPortraitSlugs,
+    homepage.walkingTourSlug
+  ]);
 
   for (const gallery of galleries) {
     if (!gallery.data.guidedContext) warn(`Photography gallery "${gallery.file}" has no guidedContext; AI title and summary generation will have little context.`);
@@ -116,6 +129,7 @@ const cardSummaryStopWords = new Set([
 
 async function validateContentWork() {
   const items = await readContentFiles("content-work", [".md", ".mdx"]);
+  validateHomepageSlugs("content-work", items, [homepage.socialLeadSlug, homepage.socialLifestyleSlug]);
   const seenRanks = new Map();
   for (const item of items) {
     if (seenRanks.has(item.data.rank)) {
