@@ -10,7 +10,7 @@ const contentDir = path.join(root, "src", "content");
 const errors = [];
 const warnings = [];
 const allowedPhotographyTypes = ["corporate-private-events", "stage-work", "photoshoot", "wedding-rom"];
-const allowedContentPlatforms = ["instagram", "tiktok", "linkedin"];
+const allowedContentPlatforms = ["instagram", "tiktok"];
 const allowedSocialCategories = ["corporate", "lifestyle", "real-estate"];
 
 function fail(message) {
@@ -181,6 +181,9 @@ async function validateContentWork() {
         fail(`Content item "${item.file}" needs an existing coverImage for local playback.`);
       }
       if (!item.data.externalUrl) fail(`Content item "${item.file}" needs an externalUrl to its original post.`);
+    }
+    if (item.data.playback !== "local" && !item.data.embedHtml) {
+      fail(`Content item "${item.file}" needs embedHtml or playback: local; the player has nothing else to show.`);
     }
     const socialCategory = String(item.data.socialCategory || "");
     if (socialCategory === "adult-education") {

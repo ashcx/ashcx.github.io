@@ -7,8 +7,7 @@ interface Props {
   variant?: "home" | "content";
 }
 const { item, title, variant = "content" } = Astro.props;
-const { playback, videoSrc, coverImage, embedHtml, externalUrl, platform } = item.data;
-const platformLabel = { instagram: "Instagram", tiktok: "TikTok", linkedin: "LinkedIn" }[platform];
+const { playback, videoSrc, coverImage, embedHtml, platform } = item.data;
 ---
 
 {playback === "local" && videoSrc && coverImage ? (
@@ -35,10 +34,6 @@ const platformLabel = { instagram: "Instagram", tiktok: "TikTok", linkedin: "Lin
   </div>
 ) : embedHtml ? (
   <SocialEmbed html={embedHtml} platform={platform} variant={variant} />
-) : coverImage && externalUrl ? (
-  <a href={externalUrl} target="_blank" rel="noreferrer"><img src={coverImage} alt={title} loading="lazy" /></a>
-) : externalUrl ? (
-  <a class={variant === "home" ? "home-social-direct-window" : "content-direct-window"} href={externalUrl} target="_blank" rel="noreferrer">Open {platformLabel} post</a>
 ) : null}
 
 <script>
@@ -77,15 +72,13 @@ const platformLabel = { instagram: "Instagram", tiktok: "TikTok", linkedin: "Lin
       update();
     });
     // Pause clips when their card is filtered out or scrolled off screen.
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting) prepare();
-        else {
-          video.pause();
-          video.preload = "none";
-        }
-      }).observe(root);
-    }
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) prepare();
+      else {
+        video.pause();
+        video.preload = "none";
+      }
+    }).observe(root);
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
         video.pause();

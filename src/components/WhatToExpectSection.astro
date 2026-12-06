@@ -7,25 +7,22 @@ interface Row {
 interface Props {
   id: string;
   rows: Row[];
-  eyebrow?: string;
   heading?: string;
   intro?: string;
-  note?: string;
 }
 
-const { id, rows, eyebrow = "What to expect", heading = "Good to know before you reach out.", intro, note } = Astro.props;
+const { id, rows, heading = "Good to know before you reach out.", intro } = Astro.props;
 ---
 
 <section class="wtx-section" id={id} aria-labelledby={`${id}-title`}>
   <div class="content-section-rule" />
   <div class="home-section-heading">
-    <p class="eyebrow">{eyebrow}</p>
+    <p class="eyebrow">What to expect</p>
     <div>
       <h2 id={`${id}-title`}>{heading}</h2>
     </div>
   </div>
   {intro && <p class="wtx-intro">{intro}</p>}
-  {note && <p class="wtx-note">{note}</p>}
   <dl class="wtx-rows">
     {
       rows.map((row) => (
@@ -45,12 +42,6 @@ const { id, rows, eyebrow = "What to expect", heading = "Good to know before you
     text-align: center;
     color: var(--muted);
     line-height: 1.6;
-  }
-  .wtx-note {
-    max-width: 820px;
-    margin: 0 auto 12px;
-    color: var(--muted);
-    font-size: 0.82rem;
   }
 
   .wtx-value-part {

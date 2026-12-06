@@ -16,8 +16,8 @@ const photographyType = z.preprocess(
   z.enum(["corporate-private-events", "stage-work", "photoshoot", "wedding-rom"])
 );
 const contentPlatform = z.preprocess(
-  (value) => (["instagram", "tiktok", "linkedin"].includes(String(value)) ? value : "instagram"),
-  z.enum(["instagram", "tiktok", "linkedin"])
+  (value) => (["instagram", "tiktok"].includes(String(value)) ? value : "instagram"),
+  z.enum(["instagram", "tiktok"])
 );
 const socialCategory = z.preprocess(
   (value) => {

@@ -79,8 +79,7 @@ To edit an existing gallery, update its file in
 
 Create a new `.mdx` file in `src/content/content-work/`, using an existing entry
 as a template. Update the frontmatter and publish status. Supported platforms
-are `instagram`, `tiktok`, and `linkedin`; entries can use an embed or a cover
-image with an external URL.
+are `instagram` and `tiktok`; entries use an embed or local playback.
 
 ## Add other content
 
@@ -123,7 +122,7 @@ needed by the build. Local-only files such as `inbox/`, `.env`, `node_modules/`,
 ### Social video playback
 
 Social cards on the homepage and `/content/` share `SocialMediaPlayer.astro`.
-Choose the original network with `platform: instagram`, `tiktok`, or `linkedin`.
+Choose the original network with `platform: instagram` or `tiktok`.
 Choose playback independently:
 
 - `playback: embed` (default): use the network's `embedHtml`; `externalUrl` links to the original post. Existing entries need no changes.
