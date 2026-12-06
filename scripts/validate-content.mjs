@@ -3,7 +3,7 @@ import { access, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
-import { aiWordLimits, photographyTypes, platforms, playbacks, publishStatuses, socialCategories } from "../src/lib/content-values.mjs";
+import { aiWordLimits } from "../src/lib/content-values.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const publicDir = path.join(root, "public");
@@ -64,30 +64,11 @@ function imageCandidatesFromManifest(slug) {
 
 async function validatePhotography() {
   const galleries = await readContentFiles("photography", [".md", ".mdx"]);
-  const seenFiles = new Set();
 
   for (const gallery of galleries) {
-    if (seenFiles.has(gallery.slugFromFile)) warn(`Duplicate filename slug seen: ${gallery.slugFromFile}`);
-    seenFiles.add(gallery.slugFromFile);
-
     if (!gallery.data.guidedContext) warn(`Photography gallery "${gallery.file}" has no guidedContext; AI title and summary generation will have little context.`);
     if (gallery.data.cardSummary && !isValidCardSummary(gallery.data.cardSummary, gallery.data.title || gallery.data.generatedTitle)) {
       warn(`Photography gallery "${gallery.file}" has a cardSummary outside the ${aiWordLimits.cardSummary.min}-${aiWordLimits.cardSummary.max} word or title-distinctness limits.`);
-    }
-    if (gallery.data.slug && gallery.data.slug !== gallery.slugFromFile) {
-      warn(`Photography gallery "${gallery.file}" slug does not match filename; filename route will be used.`);
-    }
-    if (gallery.data.publishStatus && !publishStatuses.includes(String(gallery.data.publishStatus))) {
-      warn(`Photography gallery "${gallery.file}" has invalid publishStatus; it will render as published.`);
-    }
-    if (gallery.data.photographyType && !photographyTypes.includes(String(gallery.data.photographyType))) {
-      warn(`Photography gallery "${gallery.file}" has invalid photographyType; corporate-private-events fallback will be used.`);
-    }
-    if (!hasPositiveNumber(gallery.data.featuredRank)) {
-      warn(`Photography gallery "${gallery.file}" has no valid featuredRank; rank 10 fallback will be used.`);
-    }
-    if (!hasPositiveNumber(gallery.data.categoryRank)) {
-      warn(`Photography gallery "${gallery.file}" has no valid categoryRank; rank 10 fallback will be used.`);
     }
 
     const images = imageCandidatesFromManifest(gallery.slugFromFile);
@@ -107,11 +88,6 @@ async function validatePhotography() {
       }
     }
   }
-}
-
-function hasPositiveNumber(value) {
-  const number = Number(value);
-  return Number.isFinite(number) && number > 0;
 }
 
 function isValidCardSummary(value, title = "") {
@@ -152,24 +128,13 @@ async function validateContentWork() {
   const items = await readContentFiles("content-work", [".md", ".mdx"]);
   const seenRanks = new Map();
   for (const item of items) {
-    if (!hasPositiveNumber(item.data.rank)) {
-      warn(`Content item "${item.file}" has no valid rank; it will be listed after ranked items.`);
-    } else if (seenRanks.has(Number(item.data.rank))) {
-      warn(`Content items "${seenRanks.get(Number(item.data.rank))}" and "${item.file}" share rank ${item.data.rank}; ties keep collection order.`);
+    if (seenRanks.has(item.data.rank)) {
+      warn(`Content items "${seenRanks.get(item.data.rank)}" and "${item.file}" share rank ${item.data.rank}; ties keep collection order.`);
     } else {
-      seenRanks.set(Number(item.data.rank), item.file);
+      seenRanks.set(item.data.rank, item.file);
     }
     if (!item.data.title && !item.data.generatedTitle && !item.data.guidedContext) {
       warn(`Content item "${item.file}" has no title, generatedTitle, or guidedContext; filename fallback will be used.`);
-    }
-    if (item.data.publishStatus && !publishStatuses.includes(String(item.data.publishStatus))) {
-      warn(`Content item "${item.file}" has invalid publishStatus; it will render as published.`);
-    }
-    if (item.data.platform && !platforms.includes(String(item.data.platform))) {
-      warn(`Content item "${item.file}" has invalid platform; instagram fallback will be used.`);
-    }
-    if (item.data.playback && !playbacks.includes(item.data.playback)) {
-      fail(`Content item "${item.file}" has invalid playback; use embed or local.`);
     }
     if (item.data.playback === "local") {
       if (!item.data.videoSrc?.startsWith("/media/social/") || !(await existsPublic(item.data.videoSrc))) {
@@ -182,12 +147,6 @@ async function validateContentWork() {
     }
     if (item.data.playback !== "local" && !item.data.embedHtml) {
       fail(`Content item "${item.file}" needs embedHtml or playback: local; the player has nothing else to show.`);
-    }
-    const socialCategory = String(item.data.socialCategory || "");
-    if (socialCategory === "adult-education") {
-      warn(`Content item "${item.file}" uses legacy socialCategory "adult-education"; use "corporate" instead.`);
-    } else if (item.data.socialCategory && !socialCategories.includes(socialCategory)) {
-      warn(`Content item "${item.file}" has invalid socialCategory; lifestyle fallback will be used.`);
     }
     if (item.data.coverImage && !(await existsPublic(item.data.coverImage))) {
       warn(`Content item "${item.file}" coverImage was not found: ${item.data.coverImage}`);
