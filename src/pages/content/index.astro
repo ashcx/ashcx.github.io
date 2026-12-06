@@ -5,6 +5,7 @@ import ContentEmbedGrid from "@components/ContentEmbedGrid.astro";
 import TestimonialsSection from "@components/TestimonialsSection.astro";
 import WhatToExpectSection from "@components/WhatToExpectSection.astro";
 import ContactSection from "@components/ContactSection.astro";
+import PageHero from "@components/PageHero.astro";
 import { rankContentWork } from "@lib/content";
 import { pricing, terms } from "@lib/site";
 
@@ -27,11 +28,9 @@ const pageCover = contentItems.find((item) => item.data.coverImage)?.data.coverI
 ---
 
 <BaseLayout title="Social media" description="Instagram and TikTok-ready social media content for brands, small businesses, and the events that matter to them." active="content" image={pageCover}>
-  <section class="page-hero content-page-hero" aria-labelledby="content-title">
-    <p class="eyebrow">Social media</p>
-    <h1 id="content-title">Reels for businesses and creators</h1>
+  <PageHero id="content-title" eyebrow="Social media" title="Reels for businesses and creators">
     <p>Selected videos for Instagram and TikTok, including education, lifestyle, and property content.</p>
-  </section>
+  </PageHero>
 
   <ContentEmbedGrid items={contentItems} />
 

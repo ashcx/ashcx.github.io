@@ -3,6 +3,7 @@ import BaseLayout from "@layouts/BaseLayout.astro";
 import BookingProcess from "@components/BookingProcess.astro";
 import BookingPrompt from "@components/BookingPrompt.astro";
 import EventFilmFeature from "@components/EventFilmFeature.astro";
+import PageHero from "@components/PageHero.astro";
 import ProgressiveList from "@components/ProgressiveList.astro";
 import { eventFilms, featuredEventFilm, terms } from "@lib/site";
 import { youtubeEmbedUrl } from "@lib/youtube";
@@ -15,11 +16,9 @@ import { youtubeEmbedUrl } from "@lib/youtube";
   fullTitle
   image={featuredEventFilm.posterUrl}
 >
-  <section class="page-hero video-page-hero" aria-labelledby="video-page-title">
-    <p class="eyebrow">Event video</p>
-    <h1 id="video-page-title">Highlight films, interviews, and speeches</h1>
+  <PageHero id="video-page-title" class="video-page-hero" eyebrow="Event video" title="Highlight films, interviews, and speeches">
     <p>Video coverage for conferences, company gatherings, and private celebrations in Singapore.</p>
-  </section>
+  </PageHero>
 
   <section class="video-work" aria-label="Featured event film">
     <div class="video-work-inner">
@@ -113,22 +112,22 @@ import { youtubeEmbedUrl } from "@lib/youtube";
 </BaseLayout>
 
 <style>
-  .video-page-hero.page-hero {
+  :global(.video-page-hero.page-hero) {
     padding-bottom: clamp(58px, 8vw, 88px);
     text-align: center;
   }
 
-  .video-page-hero.page-hero h1,
-  .video-page-hero.page-hero > .eyebrow,
-  .video-page-hero.page-hero > p:not(.eyebrow) {
+  :global(.video-page-hero.page-hero h1),
+  :global(.video-page-hero.page-hero > .eyebrow),
+  :global(.video-page-hero.page-hero > p:not(.eyebrow)) {
     margin-inline: auto;
   }
 
-  .video-page-hero.page-hero h1 {
+  :global(.video-page-hero.page-hero h1) {
     max-width: 1040px;
   }
 
-  .video-page-hero.page-hero > p:not(.eyebrow) {
+  :global(.video-page-hero.page-hero > p:not(.eyebrow)) {
     max-width: 720px;
   }
 

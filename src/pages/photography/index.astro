@@ -3,6 +3,7 @@ import BaseLayout from "@layouts/BaseLayout.astro";
 import TestimonialsSection from "@components/TestimonialsSection.astro";
 import WhatToExpectSection from "@components/WhatToExpectSection.astro";
 import BookingProcess from "@components/BookingProcess.astro";
+import PageHero from "@components/PageHero.astro";
 import WorkGrid from "@components/WorkGrid.astro";
 import ProgressiveList from "@components/ProgressiveList.astro";
 import { getPublishedPhotos } from "@lib/content";
@@ -41,12 +42,10 @@ const photographySections = [
 ---
 
 <BaseLayout title="Event Photographer Singapore | Ash Chong" description="Corporate and private event photography in Singapore, from conferences and networking events to celebrations. View galleries and discuss coverage with Ash Chong." active="photography" image={pageCover} fullTitle>
-  <section class="page-hero photography-page-hero" aria-labelledby="photography-title">
-    <p class="eyebrow">Photography</p>
-    <h1 id="photography-title">Events, celebrations, and portraits</h1>
+  <PageHero id="photography-title" class="photography-page-hero" eyebrow="Photography" title="Events, celebrations, and portraits">
     <p>I photograph conferences, company gatherings, weddings, and private celebrations in Singapore.</p>
     <p>You’ll also find portraits and creative shoots in the galleries below.</p>
-  </section>
+  </PageHero>
 
   <section class="gallery-index-section photography-browser" aria-label="Photography galleries">
     <div class="photography-tabs" role="tablist" aria-label="Photography categories">
