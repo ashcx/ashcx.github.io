@@ -60,7 +60,8 @@ script is configured.
   number, lower first; unranked entries sort last; ties retain collection
   order). There is no date sorting. The category filters only hide/show that same
   order. The homepage Social media section shows the entry named in
-  `leadSlug` first, then the top-liked Corporate and Lifestyle entries. Use
+  `leadSlug` first, then a Corporate and a Lifestyle entry: the one named by
+  that category's `slug` in the component, else the top-liked. Use
   `featured: true` only for the optional content case-study block.
 - Use existing helpers (`published`, ranking functions, gallery-image helpers)
   instead of duplicating filtering, sorting, or manifest parsing in pages.
