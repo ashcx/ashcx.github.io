@@ -170,7 +170,9 @@ async function generateCopy(data, kind) {
     "",
     "The previous attempt was incomplete or too short.",
     kind === "photography" ? "Now return exactly two complete sentences." : "Now return complete sentences only, keeping any closing first-person role sentence.",
-    kind === "photography" ? "Use 26 to 48 words total." : "Use 30 to 60 words total.",
+    kind === "photography"
+      ? `Use ${aiWordLimits.photographySummary.min} to ${aiWordLimits.photographySummary.max} words total.`
+      : `Use ${aiWordLimits.socialSummary.min} to ${aiWordLimits.socialSummary.max} words total.`,
     "Make the copy sound like polished portfolio writing, not a literal description.",
     "Lead with the impact on the audience, brand, or client.",
     "Do not use the structure 'By doing X, it achieved Y' or any close variation.",

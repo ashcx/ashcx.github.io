@@ -10,6 +10,7 @@ import { findBySlug, getPublishedPhotos, rankContentWork, rankPhotographyForAll 
 import { getFirstCover, getGalleryCover, getGalleryImages, getHomePortraitCover, getMediumPortraitImages } from "@lib/gallery-images";
 import type { GalleryImage } from "@lib/gallery-images";
 import EventFilmFeature from "@components/EventFilmFeature.astro";
+import { breakpoints } from "@lib/breakpoints";
 import { featuredEventFilm, homepage, sections } from "@lib/site";
 
 const photos = await getPublishedPhotos();
@@ -95,12 +96,12 @@ const ogImage = carouselSlides[0]?.portrait || pageCover;
                 >
                   {index === 0 ? (
                     <>
-                      <source media="(max-width: 810px)" srcset={slide.landscape} />
+                      <source media={`(max-width: ${breakpoints.tablet}px)`} srcset={slide.landscape} />
                       <img src={slide.portrait} alt={`${slide.alt} ${index + 1}`} fetchpriority="high" decoding="async" />
                     </>
                   ) : (
                     <>
-                      <source media="(max-width: 810px)" data-srcset={slide.landscape} />
+                      <source media={`(max-width: ${breakpoints.tablet}px)`} data-srcset={slide.landscape} />
                       <img data-src={slide.portrait} alt={`${slide.alt} ${index + 1}`} decoding="async" />
                     </>
                   )}

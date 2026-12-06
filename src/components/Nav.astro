@@ -32,12 +32,14 @@ const { active = "home" } = Astro.props;
 <button class="nav-backdrop" type="button" aria-label="Close navigation menu" tabindex="-1" hidden></button>
 
 <script>
+  import { breakpoints } from "@lib/breakpoints";
+
   const navToggle = document.querySelector(".nav-toggle");
   const primaryNavigation = document.querySelector("#primary-navigation");
 
   const backdrop = document.querySelector<HTMLButtonElement>(".nav-backdrop");
   const toggleLabel = navToggle?.querySelector(".nav-toggle-label");
-  const mobileMenu = window.matchMedia("(max-width: 620px)");
+  const mobileMenu = window.matchMedia(`(max-width: ${breakpoints.mobile}px)`);
 
   let menuScrollY = 0;
 

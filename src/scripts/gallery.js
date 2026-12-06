@@ -1,4 +1,5 @@
 import justifiedLayout from "justified-layout";
+import { breakpoints } from "@lib/breakpoints";
 
 const gallery = document.querySelector("[data-gallery]");
 const lightbox = document.querySelector("[data-lightbox]");
@@ -22,8 +23,10 @@ const mobileLayout = {
 };
 let resizeFrame = 0;
 
+const currentLayout = () => (window.innerWidth <= breakpoints.mobile ? mobileLayout : desktopLayout);
+
 function layoutConfig(containerWidth) {
-  const responsive = window.innerWidth <= 620 ? mobileLayout : desktopLayout;
+  const responsive = currentLayout();
   return {
     containerWidth,
     containerPadding: 0,
@@ -36,7 +39,7 @@ function layoutConfig(containerWidth) {
 }
 
 function applyFallbackLayout(shots) {
-  const rowHeight = window.innerWidth <= 620 ? mobileLayout.targetRowHeight : desktopLayout.targetRowHeight;
+  const rowHeight = currentLayout().targetRowHeight;
   gallery.style.removeProperty("height");
   gallery.style.removeProperty("--gallery-gap");
 
@@ -72,7 +75,7 @@ function layoutGallery() {
     );
 
     gallery.style.height = `${layout.containerHeight}px`;
-    gallery.style.setProperty("--gallery-gap", `${window.innerWidth <= 620 ? mobileLayout.boxSpacing : desktopLayout.boxSpacing}px`);
+    gallery.style.setProperty("--gallery-gap", `${currentLayout().boxSpacing}px`);
 
     layout.boxes.forEach((box, index) => {
       const shot = shots[index];
