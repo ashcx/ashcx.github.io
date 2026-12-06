@@ -171,9 +171,8 @@ uses its shared event-film component and settings. Retired asset paths have no
 alias copies.
 
 Run `npm run assets:check` to detect `.DS_Store` and `Thumbs.db` anywhere under
-`public/`. Validation runs this check, and the full build also runs it before
-importing galleries. The check reports unwanted paths and exits with an error.
-It does not delete files.
+`public/`. Validation runs this check, and the full build runs validation. The
+check reports unwanted paths and exits with an error. It does not delete files.
 
 `inbox/` and `output/` are local storage, so keep a separate backup of
 sources that cannot be recovered from Git or their original provider.

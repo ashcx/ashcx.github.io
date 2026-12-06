@@ -65,16 +65,3 @@ for (const [name, replacement, message] of [
     if (message) assert.ok(result.stderr.includes(message), result.stderr);
   }));
 }
-
-test("build rejects public metadata before running the importer", () => fixture((directory) => {
-  cpSync(path.join(root, "scripts/build.mjs"), path.join(directory, "scripts/build.mjs"));
-  mkdirSync(path.join(directory, "public"));
-  writeFileSync(path.join(directory, "public/.DS_Store"), "metadata");
-  const result = spawnSync(process.execPath, [path.join(directory, "scripts/build.mjs")], {
-    cwd: directory,
-    encoding: "utf8"
-  });
-  assert.equal(result.status, 1, result.stderr);
-  assert.ok(result.stderr.includes("public/.DS_Store"), result.stderr);
-  assert.ok(!result.stderr.includes("Cannot find module"), result.stderr);
-}));
