@@ -15,10 +15,6 @@ const photographyType = z.preprocess(
       : "corporate-private-events",
   z.enum(["corporate-private-events", "stage-work", "photoshoot", "wedding-rom"])
 );
-const contentType = z.preprocess(
-  (value) => (["embed", "case-study"].includes(String(value)) ? value : "embed"),
-  z.enum(["embed", "case-study"])
-);
 const contentPlatform = z.preprocess(
   (value) => (["instagram", "tiktok", "linkedin"].includes(String(value)) ? value : "instagram"),
   z.enum(["instagram", "tiktok", "linkedin"])
@@ -124,10 +120,8 @@ const contentWork = defineCollection({
     title: optionalString,
     generatedTitle: optionalString,
     rank: socialRank,
-    contentType,
     platform: contentPlatform,
     socialCategory,
-    featured: looseBoolean.default(false),
     publishStatus,
     summary: optionalString,
     guidedContext: optionalString,
@@ -139,7 +133,6 @@ const contentWork = defineCollection({
     embedHtml: optionalString,
     externalUrl: optionalString,
     coverImage: optionalString,
-    role: optionalString,
     services: stringArray.default([]),
     metrics: z.array(z.object({ value: z.string(), label: z.string() })).default([])
   })

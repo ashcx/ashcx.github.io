@@ -60,8 +60,7 @@ script is configured.
   order). There is no date sorting. The category filters only hide/show that same
   order. The homepage Social media section shows the entry named in
   `leadSlug` first, then a Corporate and a Lifestyle entry: the one named by
-  that category's `slug` in the component, else the top-liked. Use
-  `featured: true` only for the optional content case-study block.
+  that category's `slug` in the component, else the top-liked.
 - Use existing helpers (`published`, ranking functions, gallery-image helpers)
   instead of duplicating filtering, sorting, or manifest parsing in pages.
 - Keep client JavaScript minimal and scoped; most rendering is static Astro.
@@ -110,8 +109,7 @@ use `OPENAI_MODEL` (default `gpt-6.1-terra`) and
 `OPENAI_REASONING_EFFORT` (default `low`); never commit these values or the key.
 
 `npm run social-copy` scans photography and social-content Markdown/MDX files.
-It skips `autoSummary: false` and drafts; social case studies run only when
-`autoSummary: true` (embed entries run by default). It does not separately skip
+It skips `autoSummary: false` and drafts. It does not separately skip
 archived entries. It generates a title only when there is no non-placeholder
 human `title`; a human title is never replaced. It uses `guidedContext` as the
 primary source, with relevant frontmatter (client, type/platform, services/tags,

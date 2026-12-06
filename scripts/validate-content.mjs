@@ -10,7 +10,6 @@ const contentDir = path.join(root, "src", "content");
 const errors = [];
 const warnings = [];
 const allowedPhotographyTypes = ["corporate-private-events", "stage-work", "photoshoot", "wedding-rom"];
-const allowedContentTypes = ["embed", "case-study"];
 const allowedContentPlatforms = ["instagram", "tiktok", "linkedin"];
 const allowedSocialCategories = ["corporate", "lifestyle", "real-estate"];
 
@@ -203,9 +202,6 @@ async function validateContentWork() {
     }
     if (item.data.publishStatus && !["draft", "published", "archived"].includes(String(item.data.publishStatus))) {
       warn(`Content item "${item.file}" has invalid publishStatus; it will render as published.`);
-    }
-    if (item.data.contentType && !allowedContentTypes.includes(String(item.data.contentType))) {
-      warn(`Content item "${item.file}" has invalid contentType; embed fallback will be used.`);
     }
     if (item.data.platform && !allowedContentPlatforms.includes(String(item.data.platform))) {
       warn(`Content item "${item.file}" has invalid platform; instagram fallback will be used.`);

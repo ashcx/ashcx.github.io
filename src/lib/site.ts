@@ -49,7 +49,6 @@ export const sections = {
   photography: true,
   video: true,
   content: true, // Social media page
-  caseStudy: false, // Featured case-study block inside /content/ — no content written yet, kept as a reserved toggle
   data: false
 } satisfies Record<string, boolean>;
 

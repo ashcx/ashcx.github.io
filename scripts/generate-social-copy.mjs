@@ -45,7 +45,6 @@ for (const collection of collections) {
     const data = parsed.data || {};
 
     if (isExplicitlyDisabled(data.autoSummary) || data.publishStatus === "draft") continue;
-    if (collection.kind === "social" && data.contentType !== "embed" && data.autoSummary !== true && data.autoSummary !== "true") continue;
 
     const needsTitle = needsGeneratedTitle(data);
     const needsSummary = regenerate || (collection.kind === "photography" ? !cleanString(data.summary) : !hasGeneratedBlock(parsed.content));

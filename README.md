@@ -110,7 +110,6 @@ Add `-- --regenerate` only when existing generated copy should be refreshed.
 
 Both generators skip drafts and entries with `autoSummary: false`.
 `social-copy` can still update archived entries; `card-summaries` skips them.
-Social case studies are processed only when `autoSummary: true`.
 Never commit `.env` or API keys.
 
 ## Deployment
