@@ -8,9 +8,10 @@ import "../styles/global.css";
 interface Props {
   title?: string;
   description?: string;
-  active?: "home" | "photography" | "video" | "content" | "contact";
+  active?: "home" | "photography" | "video" | "content" | "contact" | "none";
   image?: string;
   fullTitle?: boolean;
+  noindex?: boolean;
 }
 
 const {
@@ -18,7 +19,8 @@ const {
   description = site.description,
   active = "home",
   image,
-  fullTitle = false
+  fullTitle = false,
+  noindex = false
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -35,6 +37,7 @@ const ogImage = image ? new URL(image, Astro.site).toString() : undefined;
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
