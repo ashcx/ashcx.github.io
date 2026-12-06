@@ -2,9 +2,10 @@ import { access, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
-import { aiWordLimits, isLive } from "../src/lib/content-values.mjs";
+import { isLive } from "../src/lib/content-values.mjs";
 import { manifestImages, readManifest, resolveCoverIndex } from "../src/lib/gallery-manifest.mjs";
 import { homepage } from "../src/lib/site.ts";
+import { validateCardSummary } from "./lib/card-summary.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const publicDir = path.join(root, "public");
@@ -65,8 +66,9 @@ async function validatePhotography() {
 
   for (const gallery of galleries) {
     if (!gallery.data.guidedContext) warn(`Photography gallery "${gallery.file}" has no guidedContext; AI title and summary generation will have little context.`);
-    if (gallery.data.cardSummary && !isValidCardSummary(gallery.data.cardSummary, gallery.data.title || gallery.data.generatedTitle)) {
-      warn(`Photography gallery "${gallery.file}" has a cardSummary outside the ${aiWordLimits.cardSummary.min}-${aiWordLimits.cardSummary.max} word or title-distinctness limits.`);
+    if (gallery.data.cardSummary) {
+      const { valid, reason } = validateCardSummary(gallery.data.cardSummary, gallery.data.title || gallery.data.generatedTitle);
+      if (!valid) warn(`Photography gallery "${gallery.file}" has a cardSummary that failed: ${reason}.`);
     }
 
     const images = manifestImages(gallery.slugFromFile, readManifest(root, gallery.slugFromFile));
@@ -92,40 +94,6 @@ async function validatePhotography() {
     }
   }
 }
-
-function isValidCardSummary(value, title = "") {
-  const summary = String(value || "").replace(/\s+/g, " ").trim();
-  const words = summary.split(/\s+/).filter(Boolean);
-  if (words.length < aiWordLimits.cardSummary.min || words.length > aiWordLimits.cardSummary.max) return false;
-  if (/[/#*_`]|https?:\/\/|www\./i.test(summary) || /[\p{Extended_Pictographic}]/u.test(summary)) return false;
-  if (/\b(?:captured|documented|showcasing|featuring|highlighting)\s+(?:for|the|a|an)\b/i.test(summary)) return false;
-
-  const titleWords = normalizeForCardSummary(title).split(/\s+/).filter(Boolean);
-  const summaryWords = normalizeForCardSummary(summary).split(/\s+/).filter(Boolean);
-  const titleSet = new Set(titleWords);
-  const meaningfulSummaryWords = summaryWords.filter((word) => word.length > 2 && !cardSummaryStopWords.has(word));
-  const novelWords = meaningfulSummaryWords.filter((word) => !titleSet.has(word));
-  if (meaningfulSummaryWords.length > 0 && novelWords.length < 2) return false;
-
-  for (let index = 0; index <= summaryWords.length - 3; index += 1) {
-    const phrase = summaryWords.slice(index, index + 3).join(" ");
-    if (phrase && titleWords.join(" ").includes(phrase)) return false;
-  }
-
-  return true;
-}
-
-function normalizeForCardSummary(value) {
-  return String(value || "")
-    .toLowerCase()
-    .replace(/[^a-z0-9\s]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-const cardSummaryStopWords = new Set([
-  "a", "an", "and", "at", "by", "for", "from", "in", "of", "on", "or", "the", "to", "with"
-]);
 
 async function validateContentWork() {
   const items = await readContentFiles("content-work", [".md", ".mdx"]);

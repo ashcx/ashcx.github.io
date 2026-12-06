@@ -3,19 +3,15 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
 import { aiWordLimits, isLive } from "../src/lib/content-values.mjs";
+import { sanitizeCardSummary, validateCardSummary } from "./lib/card-summary.mjs";
+import { cleanString, displayLogTitle, isExplicitlyDisabled, loadOpenAIConfig, requestOpenAIText } from "./lib/openai.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-await loadEnv(path.join(root, ".env"));
-
-const apiKey = process.env.OPENAI_API_KEY;
-const model = process.env.OPENAI_MODEL || "gpt-6.1-terra";
-const reasoningEffort = process.env.OPENAI_REASONING_EFFORT || "low";
+const config = await loadOpenAIConfig(root);
+const { apiKey, model, reasoningEffort } = config;
 const regenerate = process.argv.includes("--regenerate");
 const photographyDir = path.join(root, "src", "content", "photography");
 const { min: minWords, max: maxWords } = aiWordLimits.cardSummary;
-const stopWords = new Set([
-  "a", "an", "and", "at", "by", "for", "from", "in", "of", "on", "or", "the", "to", "with"
-]);
 
 if (!apiKey) {
   console.log("AI card-summary generation skipped: OPENAI_API_KEY is not set.");
@@ -59,9 +55,14 @@ async function generateCardSummary(data, file) {
   let attemptPrompt = prompt;
 
   for (let attempt = 1; attempt <= 3; attempt += 1) {
-    const rawSummary = await requestOpenAIText(data, attemptPrompt);
+    const rawSummary = await requestOpenAIText(config, {
+      system: "Write only the requested compact gallery context line. Do not explain.",
+      prompt: attemptPrompt,
+      maxOutputTokens: 80,
+      label: `AI card summary generation for "${displayLogTitle(data)}"`
+    });
     const summary = sanitizeCardSummary(rawSummary);
-    const validation = validateCardSummary(summary, data);
+    const validation = validateCardSummary(summary, cleanString(data.title) || cleanString(data.generatedTitle));
 
     if (validation.valid) return summary;
 
@@ -110,171 +111,4 @@ function buildPrompt(data) {
     "",
     ...contextLines
   ].join("\n");
-}
-
-async function requestOpenAIText(data, prompt) {
-  let response;
-
-  try {
-    response = await fetch("https://api.openai.com/v1/responses", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        model,
-        input: [
-          {
-            role: "system",
-            content: [{ type: "input_text", text: "Write only the requested compact gallery context line. Do not explain." }]
-          },
-          {
-            role: "user",
-            content: [{ type: "input_text", text: prompt }]
-          }
-        ],
-        reasoning: { effort: reasoningEffort },
-        text: { verbosity: "low" },
-        max_output_tokens: 80
-      })
-    });
-  } catch (error) {
-    console.warn(`AI card summary generation skipped for "${displayLogTitle(data)}": ${error.message}`);
-    return "";
-  }
-
-  if (!response.ok) {
-    const errorText = await response.text();
-    console.warn(`AI card summary generation failed for "${displayLogTitle(data)}": ${response.status} ${summarizeApiError(errorText)}`);
-    return "";
-  }
-
-  const json = await response.json();
-  return parseResponseText(json);
-}
-
-function parseResponseText(json) {
-  if (typeof json.output_text === "string" && json.output_text.trim()) return json.output_text;
-
-  const chunks = [];
-  for (const item of json.output || []) {
-    for (const content of item.content || []) {
-      if (content.type === "output_text" && content.text) chunks.push(content.text);
-      else if (typeof content.text === "string") chunks.push(content.text);
-    }
-  }
-
-  return chunks.join(" ");
-}
-
-function sanitizeCardSummary(value) {
-  return cleanString(value)
-    .replace(/^[-*•]+\s*/, "")
-    .replace(/^["“”'‘’]+|["“”'‘’]+$/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function validateCardSummary(summary, data) {
-  if (!summary) return { valid: false, reason: "output was empty" };
-
-  const words = summary.split(/\s+/).filter(Boolean);
-  if (words.length < minWords || words.length > maxWords) {
-    return { valid: false, reason: `it had ${words.length} words; expected ${minWords}-${maxWords}` };
-  }
-
-  if (/[^\p{L}\p{N}\s,'".]/u.test(summary) || /[\p{Extended_Pictographic}]/u.test(summary)) {
-    return { valid: false, reason: "it contained punctuation outside the allowed comma, apostrophe, quotation mark, and period set" };
-  }
-
-  if (/\b(?:captured|documented|showcasing|featuring|highlighting)\s+(?:for|the|a|an)\b/i.test(summary)) {
-    return { valid: false, reason: "it used a repetitive promotional construction" };
-  }
-
-  const title = cleanString(data.title) || cleanString(data.generatedTitle);
-  if (isTooSimilarToTitle(summary, title)) {
-    return { valid: false, reason: "it repeated too much of the gallery title" };
-  }
-
-  return { valid: true, reason: "" };
-}
-
-function isTooSimilarToTitle(summary, title) {
-  if (!summary || !title) return false;
-
-  const titleWords = tokenize(title);
-  const summaryWords = tokenize(summary);
-  const titleSet = new Set(titleWords);
-  const meaningfulSummaryWords = summaryWords.filter((word) => word.length > 2 && !stopWords.has(word));
-  const novelWords = meaningfulSummaryWords.filter((word) => !titleSet.has(word));
-
-  if (meaningfulSummaryWords.length > 0 && novelWords.length < 2) return true;
-
-  for (let index = 0; index <= summaryWords.length - 3; index += 1) {
-    const phrase = summaryWords.slice(index, index + 3).join(" ");
-    if (phrase && titleWords.join(" ").includes(phrase)) return true;
-  }
-
-  return false;
-}
-
-function tokenize(value) {
-  return normalizeForComparison(value).split(/\s+/).filter(Boolean);
-}
-
-function normalizeForComparison(value) {
-  return String(value)
-    .toLowerCase()
-    .replace(/[^a-z0-9\s]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function summarizeApiError(text) {
-  try {
-    const parsed = JSON.parse(text);
-    return parsed.error?.message || text;
-  } catch {
-    return String(text).replace(/\s+/g, " ").slice(0, 240);
-  }
-}
-
-function isExplicitlyDisabled(value) {
-  return value === false || value === "false";
-}
-
-function displayLogTitle(data, file = "untitled") {
-  return cleanString(data.title) || cleanString(data.generatedTitle) || file;
-}
-
-function cleanString(value) {
-  return typeof value === "string" && value.trim() ? value.trim() : "";
-}
-
-async function loadEnv(envPath) {
-  let raw = "";
-  try {
-    raw = await readFile(envPath, "utf8");
-  } catch {
-    return;
-  }
-
-  for (const line of raw.split(/\r?\n/)) {
-    const trimmed = line.trim();
-    if (!trimmed || trimmed.startsWith("#")) continue;
-
-    const equalsIndex = trimmed.indexOf("=");
-    if (equalsIndex === -1) continue;
-
-    const key = trimmed.slice(0, equalsIndex).trim();
-    let value = trimmed.slice(equalsIndex + 1).trim();
-    if (!key || process.env[key] !== undefined) continue;
-
-    if ((value.startsWith("\"") && value.endsWith("\"")) || (value.startsWith("'") && value.endsWith("'"))) {
-      value = value.slice(1, -1);
-    }
-
-    process.env[key] = value;
-  }
 }

@@ -2,13 +2,14 @@ import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
-import { aiSummaryMarkers, aiWordLimits } from "../src/lib/content-values.mjs";
+import { aiSummaryMarkers, aiWordLimits, isLive } from "../src/lib/content-values.mjs";
+import {
+  cleanString, displayLogTitle, isExplicitlyDisabled, loadOpenAIConfig, normalizeForComparison, requestOpenAIText
+} from "./lib/openai.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-await loadEnv(path.join(root, ".env"));
-const apiKey = process.env.OPENAI_API_KEY;
-const model = process.env.OPENAI_MODEL || "gpt-6.1-terra";
-const reasoningEffort = process.env.OPENAI_REASONING_EFFORT || "low";
+const config = await loadOpenAIConfig(root);
+const { apiKey, model, reasoningEffort } = config;
 const { start: startMarker, end: endMarker } = aiSummaryMarkers;
 const regenerate = process.argv.includes("--regenerate");
 const collections = [
@@ -44,7 +45,7 @@ for (const collection of collections) {
     const parsed = matter(raw);
     const data = parsed.data || {};
 
-    if (isExplicitlyDisabled(data.autoSummary) || data.publishStatus === "draft") continue;
+    if (isExplicitlyDisabled(data.autoSummary) || !isLive(data.publishStatus)) continue;
 
     const needsTitle = needsGeneratedTitle(data);
     const needsSummary = regenerate || (collection.kind === "photography" ? !cleanString(data.summary) : !hasGeneratedBlock(parsed.content));
@@ -110,10 +111,6 @@ function hasGeneratedBlock(body) {
   return body.includes(startMarker) && body.includes(endMarker);
 }
 
-function isExplicitlyDisabled(value) {
-  return value === false || value === "false";
-}
-
 function getGuidance(data) {
   return String(data.guidedContext || "").trim();
 }
@@ -127,14 +124,6 @@ function hasUserTitle(data) {
   return Boolean(cleanString(data.title)) && !isPlaceholderTitle(data.title);
 }
 
-function displayLogTitle(data, file = "untitled") {
-  return cleanString(data.title) || cleanString(data.generatedTitle) || file;
-}
-
-function cleanString(value) {
-  return typeof value === "string" && value.trim() ? value.trim() : "";
-}
-
 function isPlaceholderTitle(value) {
   const title = cleanString(value);
   if (!title) return false;
@@ -144,12 +133,9 @@ function isPlaceholderTitle(value) {
 }
 
 async function generateTitle(data, kind) {
-  const metrics = Array.isArray(data.metrics)
-    ? data.metrics.map((metric) => `${metric.value} ${metric.label}`).join(", ")
-    : "";
   const platformContext = await fetchPlatformContext(data);
-  const prompt = buildTitlePrompt(data, metrics, platformContext, kind);
-  const title = sanitizeGeneratedTitle(await requestOpenAIText(data, prompt, "title"));
+  const prompt = buildTitlePrompt(data, platformContext, kind);
+  const title = sanitizeGeneratedTitle(await requestText(data, prompt, "title"));
 
   if (!title) {
     console.warn(`AI title generation ignored for "${displayLogTitle(data)}": output was empty or unusable.`);
@@ -159,11 +145,8 @@ async function generateTitle(data, kind) {
 }
 
 async function generateCopy(data, kind) {
-  const metrics = Array.isArray(data.metrics)
-    ? data.metrics.map((metric) => `${metric.value} ${metric.label}`).join(", ")
-    : "";
   const platformContext = await fetchPlatformContext(data);
-  const prompt = buildPrompt(data, metrics, platformContext, kind);
+  const prompt = buildPrompt(data, platformContext, kind);
   const guidance = getGuidance(data);
 
   const incompleteRetryInstruction = [
@@ -192,7 +175,7 @@ async function generateCopy(data, kind) {
   let attemptPrompt = prompt;
 
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-    const rawCopy = await requestOpenAIText(data, attemptPrompt, "summary");
+    const rawCopy = await requestText(data, attemptPrompt, "summary");
 
     if (!rawCopy) {
       console.warn(`AI summary generation got an empty response for "${displayLogTitle(data)}" (attempt ${attempt}/${maxAttempts}).`);
@@ -219,20 +202,7 @@ async function generateCopy(data, kind) {
   return "";
 }
 
-function buildTitlePrompt(data, metrics, platformContext, kind) {
-  const contextLines = kind === "photography"
-    ? [
-        `Photography type: ${data.photographyType || ""}`,
-        data.client ? `Client: ${data.client}` : ""
-      ]
-    : [
-        `Category: ${data.socialCategory || ""}`,
-        `Platform: ${data.platform || ""}`,
-        data.platformCaption ? `Platform caption or transcript: ${data.platformCaption}` : "",
-        platformContext ? `Best-effort platform metadata: ${platformContext}` : "",
-        metrics ? `Metrics: ${metrics}` : ""
-      ];
-
+function buildTitlePrompt(data, platformContext, kind) {
   return [
     kind === "photography"
       ? "Write a short portfolio title for a photography gallery."
@@ -246,7 +216,7 @@ function buildTitlePrompt(data, metrics, platformContext, kind) {
     "Prefer concrete nouns from the context, such as client, campaign type, property, audience, venue, or content angle.",
     "",
     hasUserTitle(data) ? `Existing user title: ${data.title}` : "",
-    ...contextLines,
+    ...buildContextLines(data, platformContext, kind, "Metrics"),
     getGuidance(data) ? `guidedContext, highest priority: ${getGuidance(data)}` : "",
     data.summary ? `Fallback summary: ${data.summary}` : ""
   ]
@@ -254,7 +224,27 @@ function buildTitlePrompt(data, metrics, platformContext, kind) {
     .join("\n");
 }
 
-function buildPrompt(data, metrics, platformContext, kind) {
+function buildContextLines(data, platformContext, kind, metricsLabel) {
+  if (kind === "photography") {
+    return [
+      `Photography type: ${data.photographyType || ""}`,
+      data.client ? `Client: ${data.client}` : ""
+    ];
+  }
+
+  const metrics = Array.isArray(data.metrics)
+    ? data.metrics.map((metric) => `${metric.value} ${metric.label}`).join(", ")
+    : "";
+  return [
+    `Category: ${data.socialCategory || ""}`,
+    `Platform: ${data.platform || ""}`,
+    data.platformCaption ? `Platform caption or transcript: ${data.platformCaption}` : "",
+    platformContext ? `Best-effort platform metadata: ${platformContext}` : "",
+    metrics ? `${metricsLabel}: ${metrics}` : ""
+  ];
+}
+
+function buildPrompt(data, platformContext, kind) {
   const taskLine = kind === "photography"
     ? "Write concise portfolio copy for a photography gallery."
     : "Write concise portfolio copy for a social media video.";
@@ -268,19 +258,6 @@ function buildPrompt(data, metrics, platformContext, kind) {
           ""
         ]
       : [];
-  const contextLines = kind === "photography"
-    ? [
-        `Photography type: ${data.photographyType || ""}`,
-        data.client ? `Client: ${data.client}` : ""
-      ]
-    : [
-        `Category: ${data.socialCategory || ""}`,
-        `Platform: ${data.platform || ""}`,
-        data.platformCaption ? `Platform caption or transcript: ${data.platformCaption}` : "",
-        platformContext ? `Best-effort platform metadata: ${platformContext}` : "",
-        metrics ? `Metrics to mention naturally: ${metrics}` : ""
-      ];
-
   const voiceRules = kind === "photography"
     ? [
         "Write in third person, the way a portfolio site describes its own work, not like ad copy and not like a first-person diary entry.",
@@ -339,7 +316,7 @@ function buildPrompt(data, metrics, platformContext, kind) {
     "Do not use emojis, hashtags, markdown headings, or bullet points.",
     "",
     `Title: ${data.title || "Untitled"}`,
-    ...contextLines,
+    ...buildContextLines(data, platformContext, kind, "Metrics to mention naturally"),
     getGuidance(data) ? `guidedContext, highest priority: ${getGuidance(data)}` : "",
     data.summary ? `Fallback summary: ${data.summary}` : ""
   ]
@@ -347,77 +324,15 @@ function buildPrompt(data, metrics, platformContext, kind) {
     .join("\n");
 }
 
-async function requestOpenAIText(data, prompt, task = "summary") {
-  let response;
-  try {
-    response = await fetch("https://api.openai.com/v1/responses", {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${apiKey}`,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        model,
-        input: [
-          {
-            role: "system",
-            content: [
-              {
-                type: "input_text",
-                text: task === "title"
-                  ? "You write concise portfolio titles. Do not explain your reasoning. Return only the title."
-                  : "You write concise portfolio copy. Do not explain your reasoning. Return only polished copy."
-              }
-            ]
-          },
-          {
-            role: "user",
-            content: [{ type: "input_text", text: prompt }]
-          }
-        ],
-        reasoning: {
-          effort: reasoningEffort
-        },
-        text: {
-          verbosity: "low"
-        },
-        max_output_tokens: 220
-      })
-    });
-  } catch (error) {
-    console.warn(`AI ${task} generation skipped for "${displayLogTitle(data)}" using ${model}: ${error.message}`);
-    return "";
-  }
-
-  if (!response.ok) {
-    const text = await response.text();
-    console.warn(`AI ${task} generation failed for "${displayLogTitle(data)}" using ${model}: ${response.status} ${summarizeApiError(text)}`);
-    return "";
-  }
-
-  return parseOpenAIText(data, await response.json(), task);
-}
-
-function summarizeApiError(text) {
-  try {
-    const parsed = JSON.parse(text);
-    return parsed.error?.message || text;
-  } catch {
-    return String(text).replace(/\s+/g, " ").slice(0, 240);
-  }
-}
-
-function parseOpenAIText(data, json, task) {
-  const status = json.status;
-  const incompleteReason = json.incomplete_details?.reason;
-  if (status && status !== "completed") {
-    console.warn(`AI ${task} generation warning for "${displayLogTitle(data)}": OpenAI status was ${status}${incompleteReason ? ` (${incompleteReason})` : ""}.`);
-  }
-
-  const copy = String(json.output_text || extractResponseText(json) || "")
-    .replace(/\s+/g, " ")
-    .trim();
-  return copy;
+function requestText(data, prompt, task) {
+  return requestOpenAIText(config, {
+    system: task === "title"
+      ? "You write concise portfolio titles. Do not explain your reasoning. Return only the title."
+      : "You write concise portfolio copy. Do not explain your reasoning. Return only polished copy.",
+    prompt,
+    maxOutputTokens: 220,
+    label: `AI ${task} generation for "${displayLogTitle(data)}"`
+  });
 }
 
 function sanitizeGeneratedTitle(value) {
@@ -443,17 +358,6 @@ function collapseRepeatedTitle(title) {
   const secondHalf = words.slice(midpoint).join(" ").toLowerCase();
 
   return firstHalf === secondHalf ? words.slice(0, midpoint).join(" ") : cleanString(title);
-}
-
-function extractResponseText(json) {
-  const chunks = [];
-  for (const item of json.output || []) {
-    for (const content of item.content || []) {
-      if (content.type === "output_text" && content.text) chunks.push(content.text);
-      else if (typeof content.text === "string") chunks.push(content.text);
-    }
-  }
-  return chunks.join(" ");
 }
 
 function replaceGeneratedBlock(body, generated) {
@@ -532,14 +436,6 @@ function isTooVerbatim(copy, source) {
   return false;
 }
 
-function normalizeForComparison(value) {
-  return String(value)
-    .toLowerCase()
-    .replace(/[^a-z0-9\s]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
 async function fetchPlatformContext(data) {
   if (data.platform !== "tiktok" || !data.externalUrl) return "";
 
@@ -553,29 +449,3 @@ async function fetchPlatformContext(data) {
   }
 }
 
-async function loadEnv(envPath) {
-  let raw = "";
-  try {
-    raw = await readFile(envPath, "utf8");
-  } catch {
-    return;
-  }
-
-  for (const line of raw.split(/\r?\n/)) {
-    const trimmed = line.trim();
-    if (!trimmed || trimmed.startsWith("#")) continue;
-
-    const equalsIndex = trimmed.indexOf("=");
-    if (equalsIndex === -1) continue;
-
-    const key = trimmed.slice(0, equalsIndex).trim();
-    let value = trimmed.slice(equalsIndex + 1).trim();
-    if (!key || process.env[key] !== undefined) continue;
-
-    if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
-      value = value.slice(1, -1);
-    }
-
-    process.env[key] = value;
-  }
-}

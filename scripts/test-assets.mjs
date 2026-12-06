@@ -12,10 +12,8 @@ function fixture(callback) {
   const directory = mkdtempSync(path.join(tmpdir(), "portfolio-assets-"));
   try {
     mkdirSync(path.join(directory, "scripts"));
-    mkdirSync(path.join(directory, "src/lib"), { recursive: true });
-    for (const file of ["content-values.mjs", "gallery-manifest.mjs", "site.ts"]) {
-      cpSync(path.join(root, "src/lib", file), path.join(directory, "src/lib", file));
-    }
+    cpSync(path.join(root, "src/lib"), path.join(directory, "src/lib"), { recursive: true });
+    cpSync(path.join(root, "scripts/lib"), path.join(directory, "scripts/lib"), { recursive: true });
     cpSync(path.join(root, "scripts/check-public-assets.mjs"), path.join(directory, "scripts/check-public-assets.mjs"));
     cpSync(path.join(root, "scripts/validate-content.mjs"), path.join(directory, "scripts/validate-content.mjs"));
     symlinkSync(path.join(root, "node_modules"), path.join(directory, "node_modules"), "dir");
