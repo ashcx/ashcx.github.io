@@ -32,10 +32,6 @@ const looseDate = z.preprocess((value) => {
 }, z.date());
 const looseBoolean = z.preprocess((value) => value === true || value === "true", z.boolean());
 const stringArray = z.preprocess((value) => (Array.isArray(value) ? value.map(String) : []), z.array(z.string()));
-const numberOptional = z.preprocess((value) => {
-  const number = Number(value);
-  return Number.isFinite(number) && number > 0 ? number : undefined;
-}, z.number().positive().optional());
 const positiveIntegerOptional = z.preprocess((value) => {
   const number = Number(value);
   return Number.isInteger(number) && number !== 0 ? number : undefined;
@@ -49,15 +45,6 @@ const socialRank = z.preprocess((value) => {
   const number = Number(value);
   return Number.isFinite(number) && number > 0 ? number : 1000;
 }, z.number().positive().default(1000));
-
-const imageSchema = z.object({
-  thumb: stringOrDefault(""),
-  large: stringOrDefault(""),
-  width: numberOptional,
-  height: numberOptional,
-  aspectRatio: numberOptional,
-  alt: optionalString
-});
 
 const photography = defineCollection({
   type: "content",
@@ -81,8 +68,7 @@ const photography = defineCollection({
     platformCaption: optionalString,
     autoSummary: looseBoolean.default(true),
     services: stringArray.default([]),
-    tags: stringArray.default([]),
-    images: z.array(imageSchema).default([])
+    tags: stringArray.default([])
   })
 });
 

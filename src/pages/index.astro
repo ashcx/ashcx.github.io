@@ -19,7 +19,7 @@ const allRankedPhotos = rankPhotographyForAll(photos);
 const homepageWorkItems = allRankedPhotos.slice(0, 2);
 
 const corporateCoverUrl = (photo: PhotographyEntry) =>
-  getGalleryCover(entrySlug(photo), photo.data.coverImage, photo.data.images, photo.data.coverImageIndex, "medium");
+  getGalleryCover(entrySlug(photo), photo.data.coverImage, photo.data.coverImageIndex, "medium");
 
 // Carousel landscape sources: cover images in a curated order (up to 5).
 const landscapeCoverSlugs = [
@@ -49,7 +49,7 @@ const walkingTourEntry = photos.find((candidate) => entrySlug(candidate) === wal
 const portraitsBySource = new Map<string, GalleryImage[]>();
 for (const slug of portraitSourceSlugs) {
   const entry = photos.find((candidate) => entrySlug(candidate) === slug);
-  portraitsBySource.set(slug, entry ? getMediumPortraitImages(slug, entry.data.images, 5) : []);
+  portraitsBySource.set(slug, entry ? getMediumPortraitImages(slug, 5) : []);
 }
 const portraitImages: GalleryImage[] = [];
 const portraitTarget = walkingTourEntry ? 4 : 5;
@@ -63,7 +63,7 @@ for (let index = 0; index < portraitRounds && portraitImages.length < portraitTa
 }
 
 if (walkingTourEntry) {
-  const walkingTourImages = getGalleryImages(walkingTourSlug, walkingTourEntry.data.images);
+  const walkingTourImages = getGalleryImages(walkingTourSlug);
   const secondLast = walkingTourImages[walkingTourImages.length - 2];
   if (secondLast) portraitImages.push(secondLast);
 }
@@ -76,7 +76,7 @@ const carouselSlides = portraitImages.slice(0, 5).map((image, index) => ({
 
 const coverPhoto = allRankedPhotos[0];
 const pageCover = coverPhoto
-  ? getHomePortraitCover(entrySlug(coverPhoto), coverPhoto.data.images)
+  ? getHomePortraitCover(entrySlug(coverPhoto))
   : "";
 const ogImage = carouselSlides[0]?.portrait || pageCover;
 ---

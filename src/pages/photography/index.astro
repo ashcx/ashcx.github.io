@@ -27,7 +27,7 @@ const photos = published(await getCollection("photography"));
 const allPhotos = rankPhotographyForAll(photos);
 const coverPhoto = allPhotos[0];
 const pageCover = coverPhoto
-  ? getGalleryCover(entrySlug(coverPhoto), coverPhoto.data.coverImage, coverPhoto.data.images, coverPhoto.data.coverImageIndex, "medium")
+  ? getGalleryCover(entrySlug(coverPhoto), coverPhoto.data.coverImage, coverPhoto.data.coverImageIndex, "medium")
   : "";
 const defaultPhotographyType = "all";
 const photographySections = [

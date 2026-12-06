@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 const root = process.cwd();
@@ -54,48 +54,17 @@ function fromManifest(slug: string): GalleryImage[] {
   }
 }
 
-function fromFolder(slug: string): GalleryImage[] {
-  const galleryDir = path.join(root, "public", "images", "galleries", slug);
-  if (!existsSync(galleryDir)) return [];
-
-  const files = readdirSync(galleryDir).filter((file) => file.endsWith(".webp")).sort();
-  const groups = new Map<string, { thumb?: string; medium?: string; large?: string }>();
-  for (const file of files) {
-    const key = file.replace(/-(thumb|medium|large)\.webp$/, "").replace(/\.webp$/, "");
-    const group = groups.get(key) || {};
-    if (file.includes("-thumb.webp")) group.thumb = file;
-    else if (file.includes("-medium.webp")) group.medium = file;
-    else if (file.includes("-large.webp")) group.large = file;
-    else group.large = file;
-    groups.set(key, group);
-  }
-
-  return [...groups.values()]
-    .map((group) => ({
-      thumb: publicPath(slug, group.thumb || group.medium || group.large),
-      medium: group.medium ? publicPath(slug, group.medium) : undefined,
-      large: publicPath(slug, group.large || group.medium || group.thumb),
-      aspectRatio: 1.5,
-      alt: ""
-    }))
-    .filter((image) => image.thumb || image.large);
-}
-
-export function getGalleryImages(slug: string, frontmatterImages: GalleryImage[] = []) {
-  if (frontmatterImages.length > 0) return frontmatterImages;
-  const manifestImages = fromManifest(slug);
-  if (manifestImages.length > 0) return manifestImages;
-  return fromFolder(slug);
+export function getGalleryImages(slug: string) {
+  return fromManifest(slug);
 }
 
 export function getGalleryCover(
   slug: string,
   coverImage?: string,
-  frontmatterImages: GalleryImage[] = [],
   coverImageIndex?: number,
   preferredSize: "large" | "medium" = "large"
 ) {
-  const images = getGalleryImages(slug, frontmatterImages);
+  const images = getGalleryImages(slug);
   const selectedImage = Number.isInteger(coverImageIndex) && coverImageIndex !== 0 && coverImageIndex !== undefined
     ? images[coverImageIndex < 0 ? images.length + coverImageIndex : coverImageIndex - 1]
     : undefined;
@@ -115,8 +84,8 @@ function imageAspectRatio(image: GalleryImage): number | undefined {
 // (ratio < 1) closest to the frame's ratio, then falls back to whichever image
 // crops least badly when a gallery has no portrait shots. Never uses the manual
 // coverImage/coverImageIndex — those are for the gallery page and may be landscape.
-function getHomePortraitImage(slug: string, frontmatterImages: GalleryImage[] = []) {
-  const images = getGalleryImages(slug, frontmatterImages);
+function getHomePortraitImage(slug: string) {
+  const images = getGalleryImages(slug);
   if (images.length === 0) return undefined;
 
   const scored = images.map((image, index) => {
@@ -133,15 +102,15 @@ function getHomePortraitImage(slug: string, frontmatterImages: GalleryImage[] = 
   return [...pool].sort((a, b) => a.score - b.score || a.index - b.index)[0]?.image;
 }
 
-export function getHomePortraitCover(slug: string, frontmatterImages: GalleryImage[] = []) {
-  const image = getHomePortraitImage(slug, frontmatterImages);
+export function getHomePortraitCover(slug: string) {
+  const image = getHomePortraitImage(slug);
   return image ? image.large || image.thumb || "" : "";
 }
 
 // Up to `limit` portrait-orientation images from a gallery, best-fit first
 // (closest to the tall home card's ratio). Used by the home hero carousel.
-function getPortraitImages(slug: string, frontmatterImages: GalleryImage[] = [], limit = 5): GalleryImage[] {
-  return getGalleryImages(slug, frontmatterImages)
+function getPortraitImages(slug: string, limit = 5): GalleryImage[] {
+  return getGalleryImages(slug)
     .map((image, index) => ({ image, index, ratio: imageAspectRatio(image) }))
     .filter((entry): entry is { image: GalleryImage; index: number; ratio: number } =>
       entry.ratio !== undefined && entry.ratio < 1)
@@ -153,8 +122,8 @@ function getPortraitImages(slug: string, frontmatterImages: GalleryImage[] = [],
 // Like getPortraitImages, but only images that have an optimized medium
 // derivative — so the home carousel never silently falls back to a heavy
 // 2800px large. Falls back to all portraits (large) if none have a medium.
-export function getMediumPortraitImages(slug: string, frontmatterImages: GalleryImage[] = [], limit = 5): GalleryImage[] {
-  const portraits = getPortraitImages(slug, frontmatterImages, limit * 2);
+export function getMediumPortraitImages(slug: string, limit = 5): GalleryImage[] {
+  const portraits = getPortraitImages(slug, limit * 2);
   const withMedium = portraits.filter((image) => image.medium);
   const pool = withMedium.length > 0 ? withMedium : portraits;
   return pool.slice(0, limit);

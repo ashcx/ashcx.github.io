@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { access, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -49,18 +49,6 @@ async function readContentFiles(collection, extensions) {
   );
 }
 
-function imageCandidates(gallery) {
-  const frontmatterImages = Array.isArray(gallery.data.images)
-    ? gallery.data.images.filter((image) => image && typeof image === "object" && (image.thumb || image.large))
-    : [];
-  if (frontmatterImages.length > 0) return frontmatterImages;
-
-  const manifestImages = imageCandidatesFromManifest(gallery.slugFromFile);
-  if (manifestImages.length > 0) return manifestImages;
-
-  return imageCandidatesFromFolder(gallery.slugFromFile);
-}
-
 function imageCandidatesFromManifest(slug) {
   try {
     const manifestPath = path.join(publicDir, "images", "galleries", slug, "manifest.json");
@@ -75,20 +63,6 @@ function imageCandidatesFromManifest(slug) {
     return [];
   }
 }
-
-function imageCandidatesFromFolder(slug) {
-  try {
-    const galleryDir = path.join(publicDir, "images", "galleries", slug);
-    const files = readdirSync(galleryDir).filter((file) => file.endsWith(".webp")).sort();
-    return files.map((file) => ({
-      thumb: `/images/galleries/${slug}/${file}`,
-      large: `/images/galleries/${slug}/${file}`
-    }));
-  } catch {
-    return [];
-  }
-}
-
 
 async function validatePhotography() {
   const galleries = await readContentFiles("photography", [".md", ".mdx"]);
@@ -118,9 +92,9 @@ async function validatePhotography() {
       warn(`Photography gallery "${gallery.file}" has no valid categoryRank; rank 10 fallback will be used.`);
     }
 
-    const images = imageCandidates(gallery);
+    const images = imageCandidatesFromManifest(gallery.slugFromFile);
     if (images.length === 0) {
-      fail(`Photography gallery "${gallery.file}" has no usable images. Add at least one image with thumb or large.`);
+      fail(`Photography gallery "${gallery.file}" has no usable images in its manifest.json. Run npm run import:magic.`);
       continue;
     }
 
