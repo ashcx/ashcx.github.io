@@ -1919,6 +1919,7 @@ html:has(.lightbox[open]) {
   display: grid;
   min-height: 0;
   padding-inline: 72px;
+  overflow-x: clip;
   touch-action: pan-y pinch-zoom;
 }
 
@@ -1929,7 +1930,7 @@ html:has(.lightbox[open]) {
   justify-self: center;
   place-items: center;
   container-type: size;
-  transition: translate 220ms ease;
+  --page-gap: 24px;
 }
 
 .lightbox-stage img {
@@ -1943,6 +1944,15 @@ html:has(.lightbox[open]) {
 
 .lightbox-stage .lightbox-full {
   z-index: 1;
+}
+
+.lightbox-stage .lightbox-peek {
+  translate: calc(var(--side) * (100cqw + var(--page-gap))) 0;
+  visibility: hidden;
+}
+
+.lightbox-stage.is-swiping .lightbox-peek {
+  visibility: visible;
 }
 
 .lightbox-stage img[hidden],
@@ -1989,9 +1999,6 @@ html:has(.lightbox[open]) {
     animation: none;
   }
 
-  .lightbox-stage {
-    transition: none;
-  }
 }
 
 .lightbox-close {
@@ -2584,6 +2591,7 @@ html:has(.lightbox[open]) {
 
   .lightbox-viewer {
     padding-inline: 0;
+    overflow-x: visible;
   }
 
   .lightbox-nav {

@@ -27,6 +27,8 @@ const browsable = images.length > 1;
     <div class="lightbox-stage" role="img">
       <img class="lightbox-preview" alt="" />
       <img class="lightbox-full" alt="" decoding="async" hidden />
+      <img class="lightbox-peek" style="--side: -1" data-side="-1" alt="" decoding="async" />
+      <img class="lightbox-peek" style="--side: 1" data-side="1" alt="" decoding="async" />
     </div>
     {
       browsable && (

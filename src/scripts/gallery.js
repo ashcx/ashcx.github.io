@@ -9,6 +9,8 @@ const full = lightbox?.querySelector(".lightbox-full");
 const counter = lightbox?.querySelector(".lightbox-counter");
 const spinner = lightbox?.querySelector(".lightbox-loading");
 const thumbs = lightbox ? [...lightbox.querySelectorAll(".lightbox-thumb")] : [];
+const peeks = lightbox ? [...lightbox.querySelectorAll(".lightbox-peek")] : [];
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 const desktopLayout = {
   boxSpacing: 10,
@@ -121,8 +123,14 @@ function decodeLarge(index) {
     const image = new Image();
     image.decoding = "async";
     image.src = thumbs[index].dataset.large;
-    const entry = { image, ready: image.decode() };
-    entry.ready.catch(() => decoded.get(index) === entry && decoded.delete(index));
+    const entry = { image, ready: image.decode(), done: false };
+    entry.ready.then(
+      () => {
+        entry.done = true;
+        if (decoded.get(index) === entry && index !== activeIndex) showPeeks();
+      },
+      () => decoded.get(index) === entry && decoded.delete(index)
+    );
     decoded.set(index, entry);
   }
   return decoded.get(index).ready;
@@ -137,7 +145,19 @@ function settle(index, decodedOk) {
   full.hidden = false;
 }
 
+// The photos either side of the active one, a page away, shown while swiping.
+function showPeeks() {
+  if (activeIndex === -1) return;
+  for (const peek of peeks) {
+    const index = wrap(activeIndex + Number(peek.dataset.side));
+    const thumb = thumbs[index];
+    peek.style.setProperty("--ratio", thumb.style.getPropertyValue("--ratio"));
+    peek.src = decoded.get(index)?.done ? thumb.dataset.large : thumb.querySelector("img").src;
+  }
+}
+
 function show(index, scrollBehavior = "smooth") {
+  finishSlide();
   const shown = wrap(index);
   const thumb = thumbs[shown];
   activeIndex = shown;
@@ -152,16 +172,22 @@ function show(index, scrollBehavior = "smooth") {
   spinnerTimer = setTimeout(() => (spinner.hidden = false), 120);
 
   evictExcept(neighbourhood(shown));
+  showPeeks();
   decodeLarge(shown)
     .then(() => settle(shown, true), () => settle(shown, false))
     .then(() => shown === activeIndex && neighbourhood(shown).forEach(decodeLarge));
 }
 
 function step(delta) {
+  finishSlide();
   if (thumbs.length > 1) show(activeIndex + delta);
 }
 
 lightbox?.addEventListener("close", () => {
+  drag = null;
+  slide?.animation.cancel();
+  slide = null;
+  resetStage();
   activeIndex = -1;
   clearTimeout(spinnerTimer);
   spinner.hidden = true;
@@ -187,29 +213,96 @@ lightbox?.addEventListener("keydown", (event) => {
   step(delta);
 });
 
-let swipe = null;
+// Touch paging. The stage follows the finger 1:1; on release it finishes the page turn
+// or slides back, starting at the finger's speed and easing out without overshoot.
+const easeOut = "cubic-bezier(0.2, 0.6, 0.3, 1)";
+const easeOutStartSlope = 3;
+let drag = null;
+let slide = null;
+let offset = 0;
 
-function endSwipe(event, commit) {
-  if (swipe?.pointerId !== event.pointerId) return;
-  const dx = event.clientX - swipe.x;
-  const dy = event.clientY - swipe.y;
-  swipe = null;
-  stage.style.removeProperty("transition");
-  stage.style.removeProperty("translate");
-  if (commit && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+function setOffset(x) {
+  offset = x;
+  stage.style.translate = x ? `${x}px 0` : "";
+}
+
+function resetStage() {
+  setOffset(0);
+  stage.classList.remove("is-swiping");
+}
+
+function finishSlide() {
+  if (!slide) return;
+  const { animation, done } = slide;
+  slide = null;
+  animation.cancel();
+  done();
+}
+
+function slideTo(target, velocity, done) {
+  const distance = Math.abs(target - offset);
+  const speed = Math.max(Math.abs(velocity), 1.2);
+  const duration = reducedMotion.matches ? 0 : Math.min(360, Math.max(180, (easeOutStartSlope * distance) / speed));
+  const animation = stage.animate({ translate: [`${offset}px 0`, `${target}px 0`] }, { duration, easing: easeOut });
+  setOffset(target);
+  slide = { animation, done };
+  animation.onfinish = () => slide?.animation === animation && finishSlide();
+}
+
+function releaseVelocity(samples, now) {
+  const recent = samples.filter((sample) => now - sample.t < 80);
+  if (recent.length < 2) return 0;
+  const first = recent[0];
+  const last = recent.at(-1);
+  return last.t > first.t ? (last.x - first.x) / (last.t - first.t) : 0;
+}
+
+function release(event, cancelled) {
+  if (drag?.pointerId !== event.pointerId) return;
+  const { axis, samples } = drag;
+  drag = null;
+  if (axis !== "x") return;
+
+  const page = stage.clientWidth + parseFloat(getComputedStyle(stage).getPropertyValue("--page-gap"));
+  const velocity = cancelled ? 0 : releaseVelocity(samples, event.timeStamp);
+  const flung = Math.abs(velocity) > 0.3 && Math.sign(velocity) === Math.sign(offset);
+  if (!cancelled && (flung || Math.abs(offset) > page / 2)) {
+    const delta = offset < 0 ? 1 : -1;
+    slideTo(-delta * page, velocity, () => {
+      resetStage();
+      show(activeIndex + delta);
+    });
+  } else {
+    slideTo(0, velocity, resetStage);
+  }
 }
 
 viewer?.addEventListener("pointerdown", (event) => {
-  if (event.pointerType === "mouse" || !event.isPrimary || thumbs.length < 2) return;
-  swipe = { pointerId: event.pointerId, x: event.clientX, y: event.clientY };
-  stage.style.transition = "none";
+  if (event.pointerType === "mouse" || thumbs.length < 2) return;
+  if (!event.isPrimary) {
+    if (drag) release({ pointerId: drag.pointerId }, true);
+    return;
+  }
+  finishSlide();
+  drag = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, axis: null, samples: [] };
 });
 
 lightbox?.addEventListener("pointermove", (event) => {
-  if (swipe?.pointerId === event.pointerId) stage.style.translate = `${event.clientX - swipe.x}px 0`;
+  if (drag?.pointerId !== event.pointerId) return;
+  const dx = event.clientX - drag.x;
+  const dy = event.clientY - drag.y;
+  if (!drag.axis) {
+    if (Math.hypot(dx, dy) < 8) return;
+    drag.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+    if (drag.axis === "x") stage.classList.add("is-swiping");
+  }
+  if (drag.axis !== "x") return;
+  drag.samples.push({ x: event.clientX, t: event.timeStamp });
+  if (drag.samples.length > 12) drag.samples.shift();
+  setOffset(dx);
 });
-lightbox?.addEventListener("pointerup", (event) => endSwipe(event, true));
-lightbox?.addEventListener("pointercancel", (event) => endSwipe(event, false));
+lightbox?.addEventListener("pointerup", (event) => release(event, false));
+lightbox?.addEventListener("pointercancel", (event) => release(event, true));
 
 gallery?.querySelectorAll(".shot").forEach((shot) => {
   shot.addEventListener("click", () => {
