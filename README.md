@@ -159,7 +159,6 @@ still offer their own media actions outside the page UI.
 | `public/media/social/<slug>/` | Each social clip's `video.mp4` and `poster.webp` |
 | `public/media/films/<slug>/` | Film posters, including the shared Airwallex poster |
 | `src/styles/global.css` | Global stylesheet imported by `BaseLayout.astro` |
-| `docs/assets/service-images.md` | Service image credits, known export settings, and source locations |
 | `inbox/galleries/` | Ignored gallery originals and importer inputs |
 | `inbox/services/` | Ignored service image originals |
 | `output/comparisons/services/` | Ignored previous service exports |
@@ -180,9 +179,7 @@ Run `npm run assets:check` to detect `.DS_Store` and `Thumbs.db` anywhere under
 importing galleries. The check reports unwanted paths and exits with an error.
 It does not delete files.
 
-The [service image provenance record](docs/assets/service-images.md) identifies
-the two local Pexels originals and the missing owner-supplied social image
-original. `inbox/` and `output/` are local storage, so keep a separate backup of
+`inbox/` and `output/` are local storage, so keep a separate backup of
 sources that cannot be recovered from Git or their original provider.
 
 Run `npm run test:assets` to check accepted media paths, missing files, rejected remote videos, and the public-file guard. These checks use temporary fixtures and also run in CI.
