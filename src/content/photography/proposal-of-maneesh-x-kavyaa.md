@@ -21,7 +21,6 @@ guidedContext: "Client and couple: Maneesh and Kavyaa. This proposal session
   significance of the moment, and the contrast between lush garden surroundings
   and Singapore’s illuminated skyline. Do not invent the garden’s name, proposal
   date, or any details that are not visible in the images."
-coverImage: /images/galleries/proposal-of-maneesh-x-kavyaa/image-010-large.webp
 ---
 
 

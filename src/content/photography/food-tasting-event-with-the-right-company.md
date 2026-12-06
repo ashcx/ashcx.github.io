@@ -15,7 +15,6 @@ cardSummary: Local food and beverage suppliers sharing their products and
 guidedContext: the right company organized a food tasting event with artisan F&B
   local suppliers. a vibrant networking event filled with unique suppliers,
   amazing local food, and great knowledge sharing.
-coverImage: /images/galleries/food-tasting-event-with-the-right-company/image-032-large.webp
 ---
 
 

@@ -60,7 +60,6 @@ export function getGalleryImages(slug: string) {
 
 export function getGalleryCover(
   slug: string,
-  coverImage?: string,
   coverImageIndex?: number,
   preferredSize: "large" | "medium" = "large"
 ) {
@@ -69,7 +68,7 @@ export function getGalleryCover(
     ? images[coverImageIndex < 0 ? images.length + coverImageIndex : coverImageIndex - 1]
     : undefined;
   if (selectedImage) return selectedImage[preferredSize] || selectedImage.large || selectedImage.thumb || "";
-  return coverImage || images[0]?.large || images[0]?.thumb || "";
+  return images[0]?.large || images[0]?.thumb || "";
 }
 
 function imageAspectRatio(image: GalleryImage): number | undefined {
@@ -83,7 +82,7 @@ function imageAspectRatio(image: GalleryImage): number | undefined {
 // Picks the best image for the tall home portrait card: prefers portrait images
 // (ratio < 1) closest to the frame's ratio, then falls back to whichever image
 // crops least badly when a gallery has no portrait shots. Never uses the manual
-// coverImage/coverImageIndex — those are for the gallery page and may be landscape.
+// coverImageIndex — that is for the gallery page and may be landscape.
 function getHomePortraitImage(slug: string) {
   const images = getGalleryImages(slug);
   if (images.length === 0) return undefined;

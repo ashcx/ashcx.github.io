@@ -25,7 +25,6 @@ guidedContext: "Client and event: Maleva Ristanada, a piano teacher, hosted the
   students and families, then connect it to how the images serve them and the
   studio. Do not just describe the piano playing."
 googlePhotosUrl: https://photos.app.goo.gl/jvqo1uW8yDvRFeAx9
-coverImage: /images/galleries/music-student-recital-summer-serenades-by-maleva-ristanada/image-001-large.webp
 ---
 
 

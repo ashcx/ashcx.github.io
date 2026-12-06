@@ -26,7 +26,6 @@ guidedContext: "Client and shoot: a couple, Alex and ML, photographed together
   shoot from June 2024, so treat it as a lower-priority archive gallery rather
   than a recent highlight."
 googlePhotosUrl: https://photos.app.goo.gl/Ddw4rX8Jygp7vBBv7
-coverImage: /images/galleries/pre-wedding-photoshoot/image-001-large.webp
 ---
 
 

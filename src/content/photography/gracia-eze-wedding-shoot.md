@@ -17,7 +17,6 @@ guidedContext: "Client and event: Gracia and Eze’s wedding reception with fami
   portraits, and playful candid interactions. Keep the description personal and
   lightly joyful, and do not invent venue, location, or ceremony details."
 googlePhotosUrl: https://photos.app.goo.gl/vHiFToZgxR2Yy2cN6
-coverImage: /images/galleries/gracia-eze-wedding-shoot/image-018-large.webp
 ---
 
 

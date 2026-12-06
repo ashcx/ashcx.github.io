@@ -437,13 +437,11 @@ async function writeGalleryContent({ folderPath, slug, manifest }) {
   const existingDate = existing.data.date instanceof Date
     ? existing.data.date.toISOString().slice(0, 10)
     : existing.data.date;
-  const first = manifest.sourceFiles[0];
   const coverImageIndex = Number(data.coverImageIndex ?? existing.data.coverImageIndex);
   const coverBySelectedIndex =
     Number.isInteger(coverImageIndex) && coverImageIndex !== 0 && Math.abs(coverImageIndex) <= manifest.sourceFiles.length
       ? manifest.sourceFiles[coverImageIndex < 0 ? manifest.sourceFiles.length + coverImageIndex : coverImageIndex - 1]
       : undefined;
-  const cover = coverBySelectedIndex || first;
 
   const frontmatter = cleanFrontmatter({
     title: data.title || undefined,
@@ -463,8 +461,7 @@ async function writeGalleryContent({ folderPath, slug, manifest }) {
     autoSummary: data.autoSummary === false || data.autoSummary === "false" ? false : undefined,
     services: Array.isArray(data.services) ? data.services : undefined,
     tags: Array.isArray(data.tags) ? data.tags : undefined,
-    googlePhotosUrl: data.googlePhotosUrl || undefined,
-    coverImage: data.coverImage || (cover ? `/images/galleries/${slug}/${cover.outputLarge}` : undefined)
+    googlePhotosUrl: data.googlePhotosUrl || undefined
   });
 
   await mkdir(contentRoot, { recursive: true });

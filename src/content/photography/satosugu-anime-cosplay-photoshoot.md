@@ -26,7 +26,6 @@ guidedContext: 'Client and shoot: two cosplayers portraying the "Satosugu"
   it to what it gives the cosplayers. Do not just describe the costumes or the
   beach.'
 googlePhotosUrl: https://photos.app.goo.gl/mMy6C69AfX9cPuH56
-coverImage: /images/galleries/satosugu-anime-cosplay-photoshoot/image-001-large.webp
 ---
 
 

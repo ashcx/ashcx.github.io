@@ -14,7 +14,6 @@ cardSummary: Expressive portraits with costume details and composed poses in a
   curated studio set.
 guidedContext: cosplay shoots for a friend, it had a lot of people and was held
   at suntec. it was very cool and had vibrant colours.
-coverImage: /images/galleries/cosplay/image-035-large.webp
 ---
 
 

@@ -59,7 +59,6 @@ const photography = defineCollection({
     categoryRank: rankNumber,
     publishStatus,
     coverImageIndex: positiveIntegerOptional,
-    coverImage: optionalString,
     googlePhotosUrl: optionalString,
     summary: optionalString,
     cardSummary: optionalString,

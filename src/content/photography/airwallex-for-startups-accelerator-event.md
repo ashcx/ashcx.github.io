@@ -16,7 +16,6 @@ guidedContext: Airwallex for Startups Accelerator Event. a private event where
   business builders, prominent VC members from different countries, and startup
   founders come together to talk business and the impact of agentic AI on
   finance. Small scale event held at Airwallex HQ.
-coverImage: /images/galleries/airwallex-for-startups-accelerator-event/image-019-large.webp
 ---
 
 
