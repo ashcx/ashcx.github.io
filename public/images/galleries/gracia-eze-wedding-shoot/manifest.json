@@ -1,0 +1,334 @@
+{
+  "generatedAt": "2026-12-06T07:19:15.300Z",
+  "encoding": {
+    "thumb": {
+      "longEdge": 480,
+      "quality": 65,
+      "maxBytes": 614400
+    },
+    "large": {
+      "longEdge": 2550,
+      "quality": 75,
+      "maxBytes": 563200
+    },
+    "medium": {
+      "longEdge": 1152,
+      "quality": 80,
+      "maxBytes": 133120,
+      "effort": 6
+    }
+  },
+  "sourceFiles": [
+    {
+      "name": "_DSC0188.jpg",
+      "mtimeMs": 1786498454000,
+      "size": 1273940,
+      "outputThumb": "image-001-thumb.webp",
+      "outputLarge": "image-001-large.webp",
+      "width": 2550,
+      "height": 1637,
+      "aspectRatio": 1.5577
+    },
+    {
+      "name": "_DSC0195.jpg",
+      "mtimeMs": 1786498454000,
+      "size": 1098123,
+      "outputThumb": "image-002-thumb.webp",
+      "outputLarge": "image-002-large.webp",
+      "width": 2550,
+      "height": 1643,
+      "aspectRatio": 1.552
+    },
+    {
+      "name": "_DSC0226.jpg",
+      "mtimeMs": 1786498454000,
+      "size": 1683884,
+      "outputThumb": "image-003-thumb.webp",
+      "outputLarge": "image-003-large.webp",
+      "width": 2550,
+      "height": 1671,
+      "aspectRatio": 1.526
+    },
+    {
+      "name": "_DSC0265.jpg",
+      "mtimeMs": 1786498454000,
+      "size": 1696809,
+      "outputThumb": "image-004-thumb.webp",
+      "outputLarge": "image-004-large.webp",
+      "width": 2550,
+      "height": 1755,
+      "aspectRatio": 1.453
+    },
+    {
+      "name": "_DSC7424.jpg",
+      "mtimeMs": 1786498454000,
+      "size": 2152113,
+      "outputThumb": "image-005-thumb.webp",
+      "outputLarge": "image-005-large.webp",
+      "width": 2550,
+      "height": 1812,
+      "aspectRatio": 1.4073
+    },
+    {
+      "name": "_DSC7789.jpg",
+      "mtimeMs": 1786498454000,
+      "size": 1553744,
+      "outputThumb": "image-006-thumb.webp",
+      "outputLarge": "image-006-large.webp",
+      "width": 2550,
+      "height": 1700,
+      "aspectRatio": 1.5
+    },
+    {
+      "name": "_DSC7865.jpg",
+      "mtimeMs": 1786498454000,
+      "size": 1516321,
+      "outputThumb": "image-007-thumb.webp",
+      "outputLarge": "image-007-large.webp",
+      "width": 2550,
+      "height": 1733,
+      "aspectRatio": 1.4714
+    },
+    {
+      "name": "_DSC8064.jpg",
+      "mtimeMs": 1786498454000,
+      "size": 1807591,
+      "outputThumb": "image-008-thumb.webp",
+      "outputLarge": "image-008-large.webp",
+      "width": 2550,
+      "height": 1711,
+      "aspectRatio": 1.4904
+    },
+    {
+      "name": "_DSC8096.jpg",
+      "mtimeMs": 1786498454000,
+      "size": 2208613,
+      "outputThumb": "image-009-thumb.webp",
+      "outputLarge": "image-009-large.webp",
+      "width": 2550,
+      "height": 1833,
+      "aspectRatio": 1.3912
+    },
+    {
+      "name": "_DSC8110.jpg",
+      "mtimeMs": 1786498454000,
+      "size": 1656147,
+      "outputThumb": "image-010-thumb.webp",
+      "outputLarge": "image-010-large.webp",
+      "width": 2550,
+      "height": 1793,
+      "aspectRatio": 1.4222
+    },
+    {
+      "name": "_DSC8126.jpg",
+      "mtimeMs": 1786498454000,
+      "size": 1104461,
+      "outputThumb": "image-011-thumb.webp",
+      "outputLarge": "image-011-large.webp",
+      "width": 1700,
+      "height": 2550,
+      "aspectRatio": 0.6667
+    },
+    {
+      "name": "_DSC8133.jpg",
+      "mtimeMs": 1786498454000,
+      "size": 1472920,
+      "outputThumb": "image-012-thumb.webp",
+      "outputLarge": "image-012-large.webp",
+      "width": 2550,
+      "height": 1655,
+      "aspectRatio": 1.5408
+    },
+    {
+      "name": "_DSC8146.jpg",
+      "mtimeMs": 1786498454000,
+      "size": 944477,
+      "outputThumb": "image-013-thumb.webp",
+      "outputLarge": "image-013-large.webp",
+      "width": 2550,
+      "height": 1742,
+      "aspectRatio": 1.4638
+    },
+    {
+      "name": "_DSC8235.jpg",
+      "mtimeMs": 1786498454000,
+      "size": 679639,
+      "outputThumb": "image-014-thumb.webp",
+      "outputLarge": "image-014-large.webp",
+      "width": 2550,
+      "height": 1870,
+      "aspectRatio": 1.3636
+    },
+    {
+      "name": "_DSC8470.jpg",
+      "mtimeMs": 1786498454000,
+      "size": 1638550,
+      "outputThumb": "image-015-thumb.webp",
+      "outputLarge": "image-015-large.webp",
+      "width": 2550,
+      "height": 1874,
+      "aspectRatio": 1.3607
+    },
+    {
+      "name": "_DSC8535.jpg",
+      "mtimeMs": 1786498454000,
+      "size": 1907931,
+      "outputThumb": "image-016-thumb.webp",
+      "outputLarge": "image-016-large.webp",
+      "width": 2550,
+      "height": 1743,
+      "aspectRatio": 1.463
+    },
+    {
+      "name": "_DSC8572.jpg",
+      "mtimeMs": 1786498454000,
+      "size": 1391392,
+      "outputThumb": "image-017-thumb.webp",
+      "outputLarge": "image-017-large.webp",
+      "width": 2550,
+      "height": 1801,
+      "aspectRatio": 1.4159
+    },
+    {
+      "name": "_DSC8592.jpg",
+      "mtimeMs": 1786498454000,
+      "size": 1427093,
+      "outputThumb": "image-018-thumb.webp",
+      "outputLarge": "image-018-large.webp",
+      "width": 2550,
+      "height": 1926,
+      "aspectRatio": 1.324,
+      "outputMedium": "image-018-medium.webp"
+    },
+    {
+      "name": "_DSC8646.jpg",
+      "mtimeMs": 1786498454000,
+      "size": 1360847,
+      "outputThumb": "image-019-thumb.webp",
+      "outputLarge": "image-019-large.webp",
+      "width": 2550,
+      "height": 1725,
+      "aspectRatio": 1.4783
+    },
+    {
+      "name": "_DSC8712.jpg",
+      "mtimeMs": 1786498454000,
+      "size": 1538061,
+      "outputThumb": "image-020-thumb.webp",
+      "outputLarge": "image-020-large.webp",
+      "width": 2550,
+      "height": 1718,
+      "aspectRatio": 1.4843
+    },
+    {
+      "name": "_DSC8916.jpg",
+      "mtimeMs": 1786498454000,
+      "size": 1689201,
+      "outputThumb": "image-021-thumb.webp",
+      "outputLarge": "image-021-large.webp",
+      "width": 2550,
+      "height": 1747,
+      "aspectRatio": 1.4596
+    },
+    {
+      "name": "_DSC9089.jpg",
+      "mtimeMs": 1786498454000,
+      "size": 2101833,
+      "outputThumb": "image-022-thumb.webp",
+      "outputLarge": "image-022-large.webp",
+      "width": 2550,
+      "height": 1744,
+      "aspectRatio": 1.4622
+    },
+    {
+      "name": "_DSC9480.jpg",
+      "mtimeMs": 1786498454000,
+      "size": 1608962,
+      "outputThumb": "image-023-thumb.webp",
+      "outputLarge": "image-023-large.webp",
+      "width": 2550,
+      "height": 1700,
+      "aspectRatio": 1.5
+    },
+    {
+      "name": "_DSC9649.jpg",
+      "mtimeMs": 1786498454000,
+      "size": 1322435,
+      "outputThumb": "image-024-thumb.webp",
+      "outputLarge": "image-024-large.webp",
+      "width": 2550,
+      "height": 1700,
+      "aspectRatio": 1.5
+    },
+    {
+      "name": "_DSC9686.jpg",
+      "mtimeMs": 1786498454000,
+      "size": 1121712,
+      "outputThumb": "image-025-thumb.webp",
+      "outputLarge": "image-025-large.webp",
+      "width": 2550,
+      "height": 1727,
+      "aspectRatio": 1.4765
+    },
+    {
+      "name": "_DSC9825.jpg",
+      "mtimeMs": 1786498454000,
+      "size": 931179,
+      "outputThumb": "image-026-thumb.webp",
+      "outputLarge": "image-026-large.webp",
+      "width": 1816,
+      "height": 2550,
+      "aspectRatio": 0.7122
+    },
+    {
+      "name": "_DSC9860.jpg",
+      "mtimeMs": 1786498454000,
+      "size": 2480751,
+      "outputThumb": "image-027-thumb.webp",
+      "outputLarge": "image-027-large.webp",
+      "width": 2550,
+      "height": 1692,
+      "aspectRatio": 1.5071
+    },
+    {
+      "name": "_DSC9870.jpg",
+      "mtimeMs": 1786498454000,
+      "size": 1450192,
+      "outputThumb": "image-028-thumb.webp",
+      "outputLarge": "image-028-large.webp",
+      "width": 2550,
+      "height": 1700,
+      "aspectRatio": 1.5
+    },
+    {
+      "name": "_DSC9902.jpg",
+      "mtimeMs": 1786498454000,
+      "size": 2670209,
+      "outputThumb": "image-029-thumb.webp",
+      "outputLarge": "image-029-large.webp",
+      "width": 2550,
+      "height": 1545,
+      "aspectRatio": 1.6505
+    },
+    {
+      "name": "DSC00040.jpg",
+      "mtimeMs": 1786498454000,
+      "size": 1849216,
+      "outputThumb": "image-030-thumb.webp",
+      "outputLarge": "image-030-large.webp",
+      "width": 2550,
+      "height": 1730,
+      "aspectRatio": 1.474
+    },
+    {
+      "name": "DSC00383.jpg",
+      "mtimeMs": 1786498454000,
+      "size": 1830114,
+      "outputThumb": "image-031-thumb.webp",
+      "outputLarge": "image-031-large.webp",
+      "width": 2550,
+      "height": 1633,
+      "aspectRatio": 1.5615
+    }
+  ]
+}

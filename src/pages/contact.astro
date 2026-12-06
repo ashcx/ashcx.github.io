@@ -1,0 +1,58 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import WhatsAppIcon from "@components/WhatsAppIcon.astro";
+import { getWhatsAppUrl } from "@lib/enquiries";
+---
+
+<BaseLayout title="Contact" description="Contact Ash for event photography, event video, and social media content enquiries in Singapore." active="contact">
+  <section class="contact-page" aria-labelledby="contact-title">
+    <header class="contact-intro">
+      <h1 id="contact-title">Let’s work together</h1>
+      <p class="contact-lede">Message me about photography, video, or social media content.</p>
+      <div class="contact-whatsapp">
+        <a class="button whatsapp-cta" href={getWhatsAppUrl()} data-contact-whatsapp data-photography-href={getWhatsAppUrl("photography")} data-video-href={getWhatsAppUrl("video")} target="_blank" rel="noreferrer">
+          <WhatsAppIcon />
+          Chat on WhatsApp <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <figure class="contact-qr">
+        <img src="/media/contact/whatsapp-qr.svg" alt="QR code that opens a WhatsApp chat with Ash" width="222" height="222" loading="lazy" />
+        <figcaption>Or scan with your phone camera to chat</figcaption>
+      </figure>
+    </header>
+  </section>
+</BaseLayout>
+
+<script>
+  const whatsappLink = document.querySelector<HTMLAnchorElement>("[data-contact-whatsapp]");
+  const requestedService = new URLSearchParams(window.location.search).get("service");
+
+  if (whatsappLink && requestedService === "photography" && whatsappLink.dataset.photographyHref) {
+    whatsappLink.href = whatsappLink.dataset.photographyHref;
+  } else if (whatsappLink && requestedService === "video" && whatsappLink.dataset.videoHref) {
+    whatsappLink.href = whatsappLink.dataset.videoHref;
+  }
+</script>
+
+<style>
+  .contact-page { max-width: 1040px; padding: clamp(74px, 11vw, 140px) 0 96px; text-align: left; }
+  .contact-intro { margin: 0 auto; text-align: center; }
+  .contact-page h1 { margin: 0 auto 24px; line-height: 1.04; }
+  .contact-lede { max-width: 48ch; margin: 0 auto; color: var(--muted); font-size: clamp(1.12rem, 1.6vw, 1.28rem); line-height: 1.6; }
+  .contact-whatsapp { margin-top: 32px; }
+  .whatsapp-cta { gap: 12px; padding: 18px 28px; min-height: 58px; background: #25d366; color: #08210f; border: 1px solid #1ea952; font-size: 1.05rem; box-shadow: 0 8px 24px rgba(18, 71, 36, .12); }
+  .whatsapp-cta:hover { background: #20c35d; border-color: #16893f; }
+  .whatsapp-cta :global(svg) { width: 24px; height: 24px; flex-shrink: 0; }
+  .contact-page a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .contact-qr { display: none; }
+  @media (min-width: 621px) {
+    .contact-qr { display: grid; justify-items: center; gap: 14px; margin: 36px 0 0; }
+    .contact-qr img { border-radius: 16px; box-shadow: 0 0 0 1px var(--hairline), 0 12px 32px rgba(40, 33, 25, .08); }
+    .contact-qr figcaption { color: var(--muted); font-size: 1rem; }
+  }
+  @media (max-width: 620px) {
+    .contact-page { padding-top: 64px; padding-bottom: 64px; }
+    .contact-page h1 { font-size: 44px; }
+    .whatsapp-cta { width: 100%; padding: 16px; gap: 10px; font-size: 1rem; }
+  }
+</style>

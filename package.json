@@ -1,0 +1,28 @@
+{
+  "name": "photographer-data-analyst-portfolio",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "build": "node scripts/build.mjs",
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
+    "validate": "npm run assets:check && ASTRO_TELEMETRY_DISABLED=1 astro check && node scripts/validate-content.mjs",
+    "import:magic": "node scripts/import-magic-directory.mjs",
+    "social-copy": "node scripts/generate-social-copy.mjs",
+    "card-summaries": "node scripts/generate-card-summaries.mjs",
+    "check": "npm run validate",
+    "assets:check": "node scripts/check-public-assets.mjs",
+    "test:assets": "node --test scripts/test-assets.mjs"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@astrojs/mdx": "^4.3.0",
+    "astro": "^5.10.1",
+    "gray-matter": "^4.0.3",
+    "justified-layout": "^4.1.0",
+    "sharp": "^0.33.5",
+    "typescript": "^5.5.4",
+    "yaml": "^2.5.0"
+  }
+}

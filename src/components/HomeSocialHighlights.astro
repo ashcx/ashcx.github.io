@@ -1,0 +1,157 @@
+---
+import type { ContentWorkEntry } from "@lib/content";
+import SocialMediaPlayer from "./SocialMediaPlayer.astro";
+import { displayTitle, entrySlug } from "@lib/content";
+
+interface Props {
+  items: ContentWorkEntry[];
+}
+
+const { items } = Astro.props;
+type Category = { id: string; label: string; moreLabel: string; slug?: string };
+type SelectedItem = {
+  category: Category;
+  item: ContentWorkEntry;
+};
+
+// Shown first on the homepage; the cards after it are the entry named by a category's `slug`, else its top-liked entry.
+const leadSlug = "corporate-lit-driven-beyond-a-lifetime-instagram";
+const leadCategory: Category = { id: "corporate", label: "Event recap", moreLabel: "More event recaps" };
+const categories: Category[] = [
+  { id: "corporate", label: "Corporate", moreLabel: "More corporate work" },
+  {
+    id: "lifestyle",
+    label: "Lifestyle",
+    moreLabel: "More lifestyle work",
+    slug: "lifestyle-grace-soh-s26-gold-progress-instagram"
+  }
+];
+
+const leadItem = items.find((item) => entrySlug(item) === leadSlug);
+const otherItems = items.filter((item) => item !== leadItem);
+
+const selectedItems: SelectedItem[] = [
+  ...(leadItem ? [{ category: leadCategory, item: leadItem }] : []),
+  ...categories
+    .map((category) => {
+      const categoryItems = otherItems.filter((item) => item.data.socialCategory === category.id);
+      if (categoryItems.length === 0) return null;
+
+      return {
+        category,
+        item: categoryItems.find((item) => entrySlug(item) === category.slug) ?? pickBestByLikes(categoryItems)
+      };
+    })
+    .filter((entry): entry is SelectedItem => entry !== null)
+];
+
+function pickBestByLikes(categoryItems: ContentWorkEntry[]) {
+  const withLikes = categoryItems
+    .map((item, index) => ({
+      item,
+      index,
+      likes: getMetricValue(item, "like")
+    }))
+    .filter((entry) => entry.likes !== null);
+
+  if (withLikes.length === 0) return categoryItems[0];
+
+  return withLikes.sort((a, b) => b.likes! - a.likes! || a.index - b.index)[0].item;
+}
+
+function getMetricValue(item: ContentWorkEntry, labelNeedle: string) {
+  const metric = item.data.metrics.find((entry) => entry.label.toLowerCase().includes(labelNeedle));
+  if (!metric) return null;
+
+  const value = parseMetricNumber(metric.value);
+  return Number.isFinite(value) ? value : null;
+}
+
+function parseMetricNumber(value: string) {
+  const normalized = String(value || "").trim().toLowerCase().replace(/,/g, "");
+  const match = normalized.match(/^(\d+(?:\.\d+)?)(k|m)?\+?$/);
+  if (!match) return Number.NaN;
+
+  const base = Number(match[1]);
+  const multiplier = match[2] === "m" ? 1_000_000 : match[2] === "k" ? 1_000 : 1;
+  return base * multiplier;
+}
+
+function categoryUrl(category: Category) {
+  return `/content/?category=${category.id}`;
+}
+
+function firstSentence(item: ContentWorkEntry) {
+  const body = String(item.body || "");
+  const aiCopy = extractAiSummary(body);
+  const source = aiCopy || item.data.summary || "";
+  const sentence = source.replace(/\s+/g, " ").trim().match(/[^.!?]+[.!?]/);
+  return sentence ? sentence[0].trim() : source.replace(/\s+/g, " ").trim();
+}
+
+function extractAiSummary(body: string) {
+  const start = "{/* ai-summary:start */}";
+  const end = "{/* ai-summary:end */}";
+  const startIndex = body.indexOf(start);
+  const endIndex = body.indexOf(end);
+  if (startIndex === -1 || endIndex === -1 || endIndex <= startIndex) return "";
+  return body.slice(startIndex + start.length, endIndex).trim();
+}
+---
+
+{
+  selectedItems.length > 0 && (
+    <section id="social-media" class="home-section home-social-work" aria-labelledby="home-social-title" data-social-embeds>
+      <div class="home-section-heading">
+        <p class="eyebrow">Social media</p>
+        <div>
+          <h2 id="home-social-title">Short videos for Instagram and TikTok</h2>
+          <p>
+            I produce, film, and edit reels for Instagram and TikTok, from General Assembly’s career education videos to creator-led retail features and property walkthroughs.
+          </p>
+        </div>
+      </div>
+
+      <div class="home-social-grid">
+        {
+          selectedItems.map(({ category, item }, index) => {
+            const title = displayTitle(item);
+            const url = categoryUrl(category);
+            const description = firstSentence(item);
+            return (
+              <article class:list={["home-social-card", { "home-social-desktop-only": index >= 2 }]}>
+                <span class="meta-label">{category.label}</span>
+                <div class={`home-social-player home-social-player-${item.data.platform}`}>
+                  <SocialMediaPlayer item={item} title={title} variant="home" />
+                </div>
+                <div class="home-social-copy">
+                  <h3>{title}</h3>
+                  {description && <p>{description}</p>}
+                  <div
+                    class:list={["content-metrics", "home-social-metrics", { "is-empty": item.data.metrics.length === 0 }]}
+                    aria-label={`${title} metrics`}
+                    aria-hidden={item.data.metrics.length === 0 ? "true" : "false"}
+                  >
+                    {item.data.metrics.map((metric: ContentWorkEntry["data"]["metrics"][number]) => (
+                      <span>
+                        <strong>{metric.value}</strong>
+                        {metric.label}
+                      </span>
+                    ))}
+                  </div>
+                  <a class="home-social-more" href={url}>
+                    <span aria-hidden="true">+</span>
+                    {category.moreLabel}
+                  </a>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+      <div class="home-section-footer">
+        <a class="button button-dark" href="/content/">Explore social media</a>
+      </div>
+    </section>
+  )
+}
