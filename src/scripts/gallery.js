@@ -2,6 +2,7 @@ import justifiedLayout from "justified-layout";
 
 const gallery = document.querySelector("[data-gallery]");
 const lightbox = document.querySelector("[data-lightbox]");
+const viewer = lightbox?.querySelector(".lightbox-viewer");
 const stage = lightbox?.querySelector(".lightbox-stage");
 const preview = lightbox?.querySelector(".lightbox-preview");
 const full = lightbox?.querySelector(".lightbox-full");
@@ -172,7 +173,7 @@ lightbox?.addEventListener("close", () => {
 lightbox?.addEventListener("click", (event) => {
   const target = event.target;
   const thumb = target.closest(".lightbox-thumb");
-  if (target === lightbox || target === stage || target.classList.contains("lightbox-viewer")) lightbox.close();
+  if (target === lightbox || target === stage || target === viewer) lightbox.close();
   else if (target.closest(".lightbox-close")) lightbox.close();
   else if (target.closest(".lightbox-prev")) step(-1);
   else if (target.closest(".lightbox-next")) step(1);
@@ -185,6 +186,30 @@ lightbox?.addEventListener("keydown", (event) => {
   event.preventDefault();
   step(delta);
 });
+
+let swipe = null;
+
+function endSwipe(event, commit) {
+  if (swipe?.pointerId !== event.pointerId) return;
+  const dx = event.clientX - swipe.x;
+  const dy = event.clientY - swipe.y;
+  swipe = null;
+  stage.style.removeProperty("transition");
+  stage.style.removeProperty("translate");
+  if (commit && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+}
+
+viewer?.addEventListener("pointerdown", (event) => {
+  if (event.pointerType === "mouse" || !event.isPrimary || thumbs.length < 2) return;
+  swipe = { pointerId: event.pointerId, x: event.clientX, y: event.clientY };
+  stage.style.transition = "none";
+});
+
+lightbox?.addEventListener("pointermove", (event) => {
+  if (swipe?.pointerId === event.pointerId) stage.style.translate = `${event.clientX - swipe.x}px 0`;
+});
+lightbox?.addEventListener("pointerup", (event) => endSwipe(event, true));
+lightbox?.addEventListener("pointercancel", (event) => endSwipe(event, false));
 
 gallery?.querySelectorAll(".shot").forEach((shot) => {
   shot.addEventListener("click", () => {
