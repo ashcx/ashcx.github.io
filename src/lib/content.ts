@@ -17,15 +17,6 @@ function isPublished<T extends { data: { publishStatus?: string } }>(items: T[])
   return items.filter((item) => item.data.publishStatus !== "draft" && item.data.publishStatus !== "archived");
 }
 
-// Keeps a visible-count guarantee for capped lists: takes `limit` non-hidden items,
-// then appends any hidden ones after so they still render (revealed client-side via ?hidden=1)
-// instead of silently eating into the visible slice.
-export function splitHidden<T extends { data: { hidden?: boolean } }>(items: T[], limit: number) {
-  const visible = items.filter((item) => !item.data.hidden);
-  const hidden = items.filter((item) => item.data.hidden);
-  return [...visible.slice(0, limit), ...hidden];
-}
-
 export function rankPhotographyForAll(items: PhotographyEntry[]) {
   return sortByRank(items, "featuredRank");
 }

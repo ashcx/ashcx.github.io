@@ -49,7 +49,7 @@ script is configured.
   archived entries are excluded from published lists.
 - Photography uses `corporate-private-events`, `stage-work`, `photoshoot`, or
   `wedding-rom`. `featuredRank` and `categoryRank` must be positive; lower
-  values appear first. `hidden: true` keeps a gallery out of normal listings.
+  values appear first.
 - File names determine content slugs and routes. Do not rely on a frontmatter
   `slug` override.
 - Published galleries are sorted by `featuredRank` in the **All** tab and by
@@ -83,7 +83,7 @@ galleries, and the interactive prompt lets the user select another source
 photo. Existing values are preserved. If an existing file has no selection,
 the importer reuses the current generated gallery value when available and
 otherwise adds `1`. Other optional metadata includes `title`,
-`photographyType`, `publishStatus`, `hidden`, `client`, and `googlePhotosUrl`.
+`photographyType`, `publishStatus`, `client`, and `googlePhotosUrl`.
 
 The importer generates 480px thumbnails and large images up to 2550px on the
 long edge, names them by their natural-sort source order, and records source

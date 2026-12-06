@@ -70,7 +70,6 @@ const photography = defineCollection({
     client: optionalString,
     featuredRank: rankNumber,
     categoryRank: rankNumber,
-    hidden: looseBoolean.default(false),
     publishStatus,
     coverImageIndex: positiveIntegerOptional,
     coverImage: optionalString,

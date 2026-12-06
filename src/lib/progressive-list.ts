@@ -4,11 +4,7 @@ export function initProgressiveList(root: HTMLElement) {
   const status = root.querySelector<HTMLElement>("[data-progressive-status]");
   if (!grid || !button) return;
 
-  const params = new URLSearchParams(window.location.search);
-  const curation = params.get("hidden") === "1" || params.get("curation") === "1" || params.get("view") === "curation";
-  const items = Array.from(grid.children).filter((item): item is HTMLElement =>
-    item instanceof HTMLElement && (curation || !item.classList.contains("hidden-gallery-card"))
-  );
+  const items = Array.from(grid.children).filter((item): item is HTMLElement => item instanceof HTMLElement);
   const initialCount = Number(root.dataset.initialCount);
   let visibleCount = initialCount;
   const increment = Number(root.dataset.increment);

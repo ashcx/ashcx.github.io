@@ -719,59 +719,6 @@ p {
     box-shadow 180ms ease;
 }
 
-.curation-rank-badge,
-.curation-view-label {
-  display: none;
-}
-
-.hidden-gallery-card {
-  display: none;
-}
-
-.hidden-view .hidden-gallery-card {
-  display: grid;
-}
-
-.hidden-view .curation-rank-badge {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  min-height: 28px;
-  border: 1px solid rgba(255, 250, 241, 0.22);
-  border-radius: 8px;
-  padding: 0 10px;
-  background: rgba(23, 22, 21, 0.78);
-  color: var(--paper-bright);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-  font-size: 0.76rem;
-  font-weight: 720;
-  letter-spacing: 0;
-  line-height: 1;
-  backdrop-filter: blur(10px);
-}
-
-.hidden-view .curation-view-label {
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
-  z-index: 20;
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-  border: 1px solid rgba(255, 250, 241, 0.2);
-  border-radius: 8px;
-  padding: 0 12px;
-  background: rgba(23, 22, 21, 0.8);
-  color: var(--paper-bright);
-  font-size: 0.78rem;
-  font-weight: 720;
-  letter-spacing: 0;
-  backdrop-filter: blur(10px);
-}
-
 .work-card:hover {
   transform: translateY(-3px);
   border-color: rgba(23, 22, 21, 0.18);

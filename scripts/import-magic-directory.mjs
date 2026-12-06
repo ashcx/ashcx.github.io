@@ -453,7 +453,6 @@ async function writeGalleryContent({ folderPath, slug, manifest }) {
     client: data.client || undefined,
     featuredRank: hasRank(data.featuredRank) ? Number(data.featuredRank) : 10,
     categoryRank: hasRank(data.categoryRank) ? Number(data.categoryRank) : 10,
-    hidden: data.hidden === true || data.hidden === "true" ? true : undefined,
     publishStatus: data.publishStatus || "published",
     coverImageIndex: coverBySelectedIndex ? coverImageIndex : undefined,
     summary: data.summary || existing.data.summary || undefined,

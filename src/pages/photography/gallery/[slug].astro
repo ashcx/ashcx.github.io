@@ -4,7 +4,7 @@ import BaseLayout from "@layouts/BaseLayout.astro";
 import BookingPrompt from "@components/BookingPrompt.astro";
 import JustifiedGallery from "@components/JustifiedGallery.astro";
 import WorkGrid from "@components/WorkGrid.astro";
-import { displayTitle, entrySlug, published, rankPhotographyForCategory, rankPhotographyForAll, splitHidden } from "@lib/content";
+import { displayTitle, entrySlug, published, rankPhotographyForCategory, rankPhotographyForAll } from "@lib/content";
 import { getGalleryCover, getGalleryImages } from "@lib/gallery-images";
 
 export async function getStaticPaths() {
@@ -17,7 +17,7 @@ const photos = published(await getCollection("photography"));
 const others = photos.filter((photo) => entrySlug(photo) !== entrySlug(item));
 const sameType = rankPhotographyForCategory(others.filter((photo) => photo.data.photographyType === item.data.photographyType));
 const otherTypes = rankPhotographyForAll(others.filter((photo) => photo.data.photographyType !== item.data.photographyType));
-const related = splitHidden([...sameType, ...otherTypes], 2);
+const related = [...sameType, ...otherTypes].slice(0, 2);
 const slug = entrySlug(item);
 const title = displayTitle(item);
 const galleryImages = getGalleryImages(slug, item.data.images);
