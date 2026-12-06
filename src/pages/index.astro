@@ -178,6 +178,8 @@ const ogImage = carouselSlides[0]?.portrait || pageCover;
 
 
   <script>
+    import { afterLoad, runWhenIdle } from "@lib/idle";
+
     const carousel = document.querySelector<HTMLElement>("[data-home-carousel]");
 
     if (carousel) {
@@ -208,10 +210,7 @@ const ogImage = carouselSlides[0]?.portrait || pageCover;
         });
       }
       const hydrateAll = () => slides.forEach(hydrate);
-      const hydrateWhenIdle = () =>
-        "requestIdleCallback" in window ? requestIdleCallback(hydrateAll, { timeout: 3000 }) : setTimeout(hydrateAll, 1000);
-      if (document.readyState === "complete") hydrateWhenIdle();
-      else window.addEventListener("load", hydrateWhenIdle, { once: true });
+      afterLoad(() => runWhenIdle(hydrateAll, 3000));
 
       function goTo(index: number) {
         current = (index + slides.length) % slides.length;
