@@ -6,56 +6,38 @@ import HomeServiceLinks from "@components/HomeServiceLinks.astro";
 import HomeSocialHighlights from "@components/HomeSocialHighlights.astro";
 import TestimonialsSection from "@components/TestimonialsSection.astro";
 import WorkGrid from "@components/WorkGrid.astro";
-import { entrySlug, published, rankContentWork, rankPhotographyForAll } from "@lib/content";
-import type { PhotographyEntry } from "@lib/content";
-import { getGalleryCover, getGalleryImages, getHomePortraitCover, getMediumPortraitImages } from "@lib/gallery-images";
+import { findBySlug, getPublishedPhotos, rankContentWork, rankPhotographyForAll } from "@lib/content";
+import { getFirstCover, getGalleryCover, getGalleryImages, getHomePortraitCover, getMediumPortraitImages } from "@lib/gallery-images";
 import type { GalleryImage } from "@lib/gallery-images";
 import EventFilmFeature from "@components/EventFilmFeature.astro";
-import { featuredEventFilm, sections } from "@lib/site";
+import { breakpoints } from "@lib/breakpoints";
+import { featuredEventFilm, homepage, sections } from "@lib/site";
 
-const photos = published(await getCollection("photography"));
+const photos = await getPublishedPhotos();
 const socialHighlights = rankContentWork(await getCollection("content-work"));
 const allRankedPhotos = rankPhotographyForAll(photos);
 const homepageWorkItems = allRankedPhotos.slice(0, 2);
 
-const corporateCoverUrl = (photo: PhotographyEntry) =>
-  getGalleryCover(entrySlug(photo), photo.data.coverImageIndex, "medium");
-
-// Carousel landscape sources: cover images in a curated order (up to 5).
-const landscapeCoverSlugs = [
-  "corporate-night-safari-experience-for-visa-leadership",
-  "h-ai-ai-festival-empowering-women-in-tech",
-  "gracia-eze-wedding-shoot",
-  "starrylight-paints-2024-new-year-celebration-fringe-activities",
-  "exclusive-private-singapore-walking-tour-by-hello-singapore"
-];
-const corporateCovers = landscapeCoverSlugs
+const corporateCovers = homepage.carouselLandscapeSlugs
   .map((slug) => {
-    const photo = photos.find((candidate) => entrySlug(candidate) === slug);
-    return photo ? corporateCoverUrl(photo) : "";
+    const photo = findBySlug(photos, slug);
+    return photo ? getGalleryCover(photo, "medium") : "";
   })
   .filter(Boolean);
 
-// Carousel portrait sources: portrait shots alternating between the h+AI and
-// Eat the World galleries. The final slide is the second-to-last photo of the
-// Hello Singapore walking tour.
-const portraitSourceSlugs = [
-  "h-ai-ai-festival-empowering-women-in-tech",
-  "eat-the-world-corporate-networking-food-tasting-experience"
-];
-const walkingTourSlug = "exclusive-private-singapore-walking-tour-by-hello-singapore";
-const walkingTourEntry = photos.find((candidate) => entrySlug(candidate) === walkingTourSlug);
+const { carouselPortraitSlugs, walkingTourSlug } = homepage;
+const walkingTourEntry = findBySlug(photos, walkingTourSlug);
 
 const portraitsBySource = new Map<string, GalleryImage[]>();
-for (const slug of portraitSourceSlugs) {
-  const entry = photos.find((candidate) => entrySlug(candidate) === slug);
+for (const slug of carouselPortraitSlugs) {
+  const entry = findBySlug(photos, slug);
   portraitsBySource.set(slug, entry ? getMediumPortraitImages(slug, 5) : []);
 }
 const portraitImages: GalleryImage[] = [];
 const portraitTarget = walkingTourEntry ? 4 : 5;
 const portraitRounds = Math.max(0, ...Array.from(portraitsBySource.values(), (images) => images.length));
 for (let index = 0; index < portraitRounds && portraitImages.length < portraitTarget; index += 1) {
-  for (const slug of portraitSourceSlugs) {
+  for (const slug of carouselPortraitSlugs) {
     const image = portraitsBySource.get(slug)?.[index];
     if (image) portraitImages.push(image);
     if (portraitImages.length >= portraitTarget) break;
@@ -74,10 +56,7 @@ const carouselSlides = portraitImages.slice(0, 5).map((image, index) => ({
   alt: "Featured portfolio image"
 }));
 
-const coverPhoto = allRankedPhotos[0];
-const pageCover = coverPhoto
-  ? getHomePortraitCover(entrySlug(coverPhoto))
-  : "";
+const pageCover = getFirstCover(allRankedPhotos, (photo) => getHomePortraitCover(photo.id));
 const ogImage = carouselSlides[0]?.portrait || pageCover;
 ---
 
@@ -117,12 +96,12 @@ const ogImage = carouselSlides[0]?.portrait || pageCover;
                 >
                   {index === 0 ? (
                     <>
-                      <source media="(max-width: 810px)" srcset={slide.landscape} />
+                      <source media={`(max-width: ${breakpoints.tablet}px)`} srcset={slide.landscape} />
                       <img src={slide.portrait} alt={`${slide.alt} ${index + 1}`} fetchpriority="high" decoding="async" />
                     </>
                   ) : (
                     <>
-                      <source media="(max-width: 810px)" data-srcset={slide.landscape} />
+                      <source media={`(max-width: ${breakpoints.tablet}px)`} data-srcset={slide.landscape} />
                       <img data-src={slide.portrait} alt={`${slide.alt} ${index + 1}`} decoding="async" />
                     </>
                   )}
@@ -199,6 +178,8 @@ const ogImage = carouselSlides[0]?.portrait || pageCover;
 
 
   <script>
+    import { afterLoad, runWhenIdle } from "@lib/idle";
+
     const carousel = document.querySelector<HTMLElement>("[data-home-carousel]");
 
     if (carousel) {
@@ -229,10 +210,7 @@ const ogImage = carouselSlides[0]?.portrait || pageCover;
         });
       }
       const hydrateAll = () => slides.forEach(hydrate);
-      const hydrateWhenIdle = () =>
-        "requestIdleCallback" in window ? requestIdleCallback(hydrateAll, { timeout: 3000 }) : setTimeout(hydrateAll, 1000);
-      if (document.readyState === "complete") hydrateWhenIdle();
-      else window.addEventListener("load", hydrateWhenIdle, { once: true });
+      afterLoad(() => runWhenIdle(hydrateAll, 3000));
 
       function goTo(index: number) {
         current = (index + slides.length) % slides.length;
@@ -329,7 +307,7 @@ const ogImage = carouselSlides[0]?.portrait || pageCover;
         carousel.addEventListener("focusout", start);
         document.addEventListener("visibilitychange", () => {
           if (document.hidden) stop();
-          else start();
+          else if (!carousel.matches(":hover, :focus-within")) start();
         });
         start();
       }

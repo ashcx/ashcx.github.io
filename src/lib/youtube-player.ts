@@ -32,7 +32,11 @@ function loadYouTubeApi(): Promise<YouTubeApi> {
     };
     const script = document.createElement("script");
     script.src = "https://www.youtube.com/iframe_api";
-    script.onerror = () => reject(new Error("YouTube iframe API failed to load"));
+    script.onerror = () => {
+      script.remove();
+      apiPromise = undefined;
+      reject(new Error("YouTube iframe API failed to load"));
+    };
     document.head.append(script);
   });
   return apiPromise;

@@ -6,7 +6,7 @@ import TestimonialsSection from "@components/TestimonialsSection.astro";
 import WhatToExpectSection from "@components/WhatToExpectSection.astro";
 import ContactSection from "@components/ContactSection.astro";
 import { rankContentWork } from "@lib/content";
-import { pricing } from "@lib/site";
+import { pricing, terms } from "@lib/site";
 
 const contentRows = [
   {
@@ -18,7 +18,7 @@ const contentRows = [
     ]
   },
   { label: "Monthly scope", value: "A typical monthly scope covers up to 4 pieces across Instagram, TikTok, or LinkedIn, with 1 round of revisions per piece." },
-  { label: "Turnaround", value: ["A single video is delivered within 3 business days of filming.", "Delivery within 1 business day or on the same day may be available by arrangement. Let’s discuss what you need before booking."] },
+  { label: "Turnaround", value: [terms.turnaround.content, terms.rushDelivery] },
   { label: "Commitment", value: "Ongoing partnerships run month-to-month, with no lock-in contract." }
 ];
 

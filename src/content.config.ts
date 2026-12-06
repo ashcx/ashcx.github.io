@@ -1,104 +1,66 @@
 import { defineCollection, z } from "astro:content";
+import { glob } from "astro/loaders";
+import { photographyTypes, platforms, playbacks, publishStatuses, socialCategories } from "./lib/content-values.mjs";
 
-const stringOrDefault = (fallback: string) =>
-  z.preprocess((value) => (typeof value === "string" && value.trim() ? value : fallback), z.string());
-
-const optionalString = z.preprocess((value) => (value === null || value === undefined ? "" : String(value)), z.string()).optional();
-const publishStatus = z.preprocess(
-  (value) => (["draft", "published", "archived"].includes(String(value)) ? value : "published"),
-  z.enum(["draft", "published", "archived"])
-);
-const photographyType = z.preprocess(
-  (value) =>
-    ["corporate-private-events", "stage-work", "photoshoot", "wedding-rom"].includes(String(value))
-      ? value
-      : "corporate-private-events",
-  z.enum(["corporate-private-events", "stage-work", "photoshoot", "wedding-rom"])
-);
-const contentPlatform = z.preprocess(
-  (value) => (["instagram", "tiktok"].includes(String(value)) ? value : "instagram"),
-  z.enum(["instagram", "tiktok"])
-);
-const socialCategory = z.preprocess(
-  (value) => {
-    if (String(value) === "adult-education") return "corporate";
-    return ["corporate", "real-estate", "lifestyle"].includes(String(value)) ? value : "lifestyle";
-  },
-  z.enum(["corporate", "real-estate", "lifestyle"])
-);
-const looseDate = z.preprocess((value) => {
-  const date = value instanceof Date ? value : new Date(String(value || ""));
-  return Number.isNaN(date.getTime()) ? new Date(0) : date;
-}, z.date());
-const looseBoolean = z.preprocess((value) => value === true || value === "true", z.boolean());
-const stringArray = z.preprocess((value) => (Array.isArray(value) ? value.map(String) : []), z.array(z.string()));
-const positiveIntegerOptional = z.preprocess((value) => {
-  const number = Number(value);
-  return Number.isInteger(number) && number !== 0 ? number : undefined;
-}, z.number().int().refine((number) => number !== 0).optional());
-const rankNumber = z.preprocess((value) => {
-  const number = Number(value);
-  return Number.isFinite(number) && number > 0 ? number : 10;
-}, z.number().positive().default(10));
-// Social-content order: lower numbers appear first; unranked entries sort last.
-const socialRank = z.preprocess((value) => {
-  const number = Number(value);
-  return Number.isFinite(number) && number > 0 ? number : 1000;
-}, z.number().positive().default(1000));
+const optionalString = z.preprocess((value) => (value === null ? undefined : value), z.string().optional());
+const publishStatus = z.enum(publishStatuses).default("published");
+const rank = z.number().int().positive();
+const coverImageIndex = z.number().int().refine((index) => index !== 0).optional();
+const stringArray = z.array(z.string()).default([]);
 
 const photography = defineCollection({
-  type: "content",
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/photography" }),
   schema: z.object({
     title: optionalString,
     generatedTitle: optionalString,
-    date: looseDate.default(new Date(0)),
-    photographyType,
+    date: z.coerce.date(),
+    photographyType: z.enum(photographyTypes),
     client: optionalString,
-    featuredRank: rankNumber,
-    categoryRank: rankNumber,
+    featuredRank: rank,
+    categoryRank: rank,
     publishStatus,
-    coverImageIndex: positiveIntegerOptional,
+    coverImageIndex,
     googlePhotosUrl: optionalString,
     summary: optionalString,
     cardSummary: optionalString,
     guidedContext: optionalString,
-    autoSummary: looseBoolean.default(true)
-  })
+    autoSummary: z.boolean().default(true)
+  }).strict()
 });
 
 const testimonials = defineCollection({
-  type: "content",
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/testimonials" }),
   schema: z.object({
-    name: stringOrDefault("Anonymous"),
+    name: z.string(),
     role: optionalString,
-    quote: stringOrDefault(""),
+    quote: z.string(),
     highlight: optionalString,
-    rank: rankNumber,
+    rank,
     publishStatus
-  })
+  }).strict()
 });
 
 const contentWork = defineCollection({
-  type: "content",
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/content-work" }),
   schema: z.object({
     title: optionalString,
     generatedTitle: optionalString,
-    rank: socialRank,
-    platform: contentPlatform,
-    socialCategory,
+    rank,
+    platform: z.enum(platforms),
+    socialCategory: z.enum(socialCategories),
     publishStatus,
     summary: optionalString,
     guidedContext: optionalString,
     platformCaption: optionalString,
-    autoSummary: looseBoolean.default(true),
-    playback: z.enum(["embed", "local"]).default("embed"),
+    autoSummary: z.boolean().default(true),
+    playback: z.enum(playbacks).default("embed"),
     videoSrc: optionalString,
     embedHtml: optionalString,
     externalUrl: optionalString,
     coverImage: optionalString,
-    services: stringArray.default([]),
+    services: stringArray,
     metrics: z.array(z.object({ value: z.string(), label: z.string() })).default([])
-  })
+  }).strict()
 });
 
 export const collections = {

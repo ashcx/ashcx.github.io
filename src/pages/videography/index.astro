@@ -4,7 +4,7 @@ import BookingProcess from "@components/BookingProcess.astro";
 import BookingPrompt from "@components/BookingPrompt.astro";
 import EventFilmFeature from "@components/EventFilmFeature.astro";
 import ProgressiveList from "@components/ProgressiveList.astro";
-import { featuredEventFilm } from "@lib/site";
+import { featuredEventFilm, terms } from "@lib/site";
 import { youtubeEmbedUrl } from "@lib/youtube";
 
 const eventFilms = [
@@ -104,7 +104,7 @@ const eventFilms = [
       </div>
 
       <div class="video-planning-note">
-        <p>We’ll agree the video length, filming format, turnaround, and revisions before booking. If you need horizontal and vertical versions, or photography alongside video, include that in your enquiry. Event video is delivered within 3–5 business days. Delivery within 1 business day or on the same day may be available by arrangement. Let’s discuss what you need before booking.</p>
+        <p>We’ll agree the video length, filming format, turnaround, and revisions before booking. If you need horizontal and vertical versions, or photography alongside video, include that in your enquiry. {terms.turnaround.video} {terms.rushDelivery}</p>
       </div>
     </div>
   </section>

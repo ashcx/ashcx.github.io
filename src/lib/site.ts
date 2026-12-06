@@ -1,19 +1,9 @@
-const whatsappMessage = `Hi Ash, I’d like to enquire about a project.
-
-Service needed:
-Date or timeframe:
-Location:
-Requirements:
-
-Could you let me know your availability?`;
-
 export const site = {
   name: "Ash Chong",
   title: "Event Photography & Social Content | Ash Chong",
   description:
     "Corporate event photography and social media content for businesses and brands in Singapore, from large conferences to small studio launches.",
-  whatsapp: "+65 8927 1158",
-  whatsappUrl: `https://api.whatsapp.com/send/?phone=6589271158&text=${encodeURIComponent(whatsappMessage)}&type=phone_number&app_absent=0`
+  whatsapp: "+65 8927 1158"
 };
 
 export const featuredEventFilm = {
@@ -26,6 +16,29 @@ export const featuredEventFilm = {
   description:
     "A highlight film from the Airwallex × Ecom North Singapore Summit, bringing together speaker sessions, conversations, and moments from the event."
 } as const;
+
+const walkingTourSlug = "exclusive-private-singapore-walking-tour-by-hello-singapore";
+
+// Hand-picked entries for the home page; the validator fails when one has no published entry.
+export const homepage = {
+  // Carousel landscape sources: cover images in a curated order (up to 5).
+  carouselLandscapeSlugs: [
+    "corporate-night-safari-experience-for-visa-leadership",
+    "h-ai-ai-festival-empowering-women-in-tech",
+    "gracia-eze-wedding-shoot",
+    "starrylight-paints-2024-new-year-celebration-fringe-activities",
+    walkingTourSlug
+  ],
+  // Carousel portrait sources alternate between these galleries; the final slide is
+  // the second-to-last photo of the walking tour.
+  carouselPortraitSlugs: [
+    "h-ai-ai-festival-empowering-women-in-tech",
+    "eat-the-world-corporate-networking-food-tasting-experience"
+  ],
+  walkingTourSlug,
+  socialLeadSlug: "corporate-lit-driven-beyond-a-lifetime-instagram",
+  socialLifestyleSlug: "lifestyle-grace-soh-s26-gold-progress-instagram"
+};
 
 // Single source of truth for published pricing figures — referenced by the
 // Photography/Social media "What to expect" sections and the Contact page
@@ -40,6 +53,15 @@ export const pricing = {
     campaign: 875,
     retainer: 1200
   }
+};
+
+export const terms = {
+  turnaround: {
+    photography: "Event galleries are delivered within 3 business days.",
+    video: "Event video is delivered within 3 business days.",
+    content: "A single video is delivered within 3 business days of filming."
+  },
+  rushDelivery: "Delivery within 1 business day or on the same day may be available by arrangement. Let’s discuss what you need before booking."
 };
 
 // Master switch: flip a section to `false` to hide it from the navbar, footer

@@ -64,7 +64,10 @@ const { playback, videoSrc, coverImage, embedHtml, platform } = item.data;
         if (other !== video) other.pause();
       });
       try { await video.play(); }
-      catch { status.textContent = "Unable to play. Please open the original post below."; }
+      catch (error) {
+        // A pause (another clip starting, or a quick second tap) interrupts play(); that is not a failure.
+        if ((error as DOMException).name !== "AbortError") status.textContent = "Unable to play. Please open the original post below.";
+      }
     });
     ["play", "pause", "ended"].forEach((event) => video.addEventListener(event, update));
     video.addEventListener("error", () => {

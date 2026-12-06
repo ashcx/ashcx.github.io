@@ -1,20 +1,33 @@
-import type { CollectionEntry } from "astro:content";
+import { getCollection, type CollectionEntry } from "astro:content";
+import { isLive, photographyTypeLabels } from "./content-values.mjs";
 
 export type PhotographyEntry = CollectionEntry<"photography">;
 export type ContentWorkEntry = CollectionEntry<"content-work">;
-type PhotographyType = PhotographyEntry["data"]["photographyType"];
 
-export function published<T extends { data: { publishStatus?: string; date?: Date } }>(items: T[]) {
-  return isPublished(items).sort((a, b) => safeDate(b.data.date).getTime() - safeDate(a.data.date).getTime());
+export function published<T extends { id: string; data: { publishStatus?: string; date?: Date } }>(items: T[]) {
+  return isPublished(items).sort(
+    (a, b) => safeDate(b.data.date).getTime() - safeDate(a.data.date).getTime() || a.id.localeCompare(b.id)
+  );
+}
+
+let publishedPhotos: Promise<PhotographyEntry[]> | undefined;
+
+export function getPublishedPhotos() {
+  publishedPhotos ??= getCollection("photography").then(published);
+  return publishedPhotos;
+}
+
+export function findBySlug<T extends { id: string }>(items: T[], id: string) {
+  return items.find((item) => item.id === id);
 }
 
 // Social content is ordered by its `rank` (lower first), like the photography galleries.
 export function rankContentWork(items: ContentWorkEntry[]) {
-  return sortByRank(isPublished(items), "rank");
+  return sortByRank(isPublished(items).sort((a, b) => a.id.localeCompare(b.id)), "rank");
 }
 
 function isPublished<T extends { data: { publishStatus?: string } }>(items: T[]) {
-  return items.filter((item) => item.data.publishStatus !== "draft" && item.data.publishStatus !== "archived");
+  return items.filter((item) => isLive(item.data.publishStatus));
 }
 
 export function rankPhotographyForAll(items: PhotographyEntry[]) {
@@ -26,31 +39,16 @@ export function rankPhotographyForCategory(items: PhotographyEntry[]) {
 }
 
 export function galleryUrl(item: PhotographyEntry) {
-  return `/photography/gallery/${entrySlug(item)}/`;
+  return `/photography/gallery/${item.id}/`;
 }
 
 export function photographyTypeLabel(item: PhotographyEntry) {
-  return photographyTypeName(item.data.photographyType);
-}
-
-export function photographyTypeName(type: PhotographyType) {
-  const labels: Record<PhotographyType, string> = {
-    "corporate-private-events": "Corporate & private events",
-    "stage-work": "Stage work",
-    photoshoot: "Photoshoot",
-    "wedding-rom": "Wedding & ROM"
-  };
-
-  return labels[type] || "Photography";
-}
-
-export function entrySlug(item: PhotographyEntry | ContentWorkEntry) {
-  return item.id.replace(/\.(md|mdx)$/, "");
+  return photographyTypeLabels[item.data.photographyType];
 }
 
 export function displayTitle(item: PhotographyEntry | ContentWorkEntry, fallback = "Untitled") {
   const data = item.data as { title?: string; generatedTitle?: string };
-  return cleanTitle(data.title) || cleanTitle(data.generatedTitle) || humanizeSlug(entrySlug(item)) || fallback;
+  return cleanTitle(data.title) || cleanTitle(data.generatedTitle) || humanizeSlug(item.id) || fallback;
 }
 
 function safeDate(value: unknown) {
@@ -62,19 +60,13 @@ function cleanTitle(value: unknown) {
   return typeof value === "string" && value.trim() ? value.trim() : "";
 }
 
+// Stable sort: equal ranks keep the incoming order (newest first for galleries, via published()).
 function sortByRank<K extends string, T extends { data: Record<K, number> }>(items: T[], rankKey: K) {
-  return items
-    .map((item, originalIndex) => ({ item, originalIndex }))
-    .sort((a, b) => {
-      const rankDifference = a.item.data[rankKey] - b.item.data[rankKey];
-      return rankDifference || a.originalIndex - b.originalIndex;
-    })
-    .map(({ item }) => item);
+  return [...items].sort((a, b) => a.data[rankKey] - b.data[rankKey]);
 }
 
 function humanizeSlug(slug: string) {
   return slug
-    .replace(/\.(md|mdx)$/, "")
     .replace(/[-_]+/g, " ")
     .replace(/\s+/g, " ")
     .trim()

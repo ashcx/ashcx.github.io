@@ -1,3 +1,4 @@
+/* Canonical breakpoints: 620px (mobile) and 810px (tablet). @media queries stay literal here; scripts and markup import them from src/lib/breakpoints.ts. */
 @font-face {
   font-family: "SF Pro Display";
   src: url("/fonts/sf-pro-display.woff2") format("woff2");

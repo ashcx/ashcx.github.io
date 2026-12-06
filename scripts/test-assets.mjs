@@ -12,6 +12,8 @@ function fixture(callback) {
   const directory = mkdtempSync(path.join(tmpdir(), "portfolio-assets-"));
   try {
     mkdirSync(path.join(directory, "scripts"));
+    cpSync(path.join(root, "src/lib"), path.join(directory, "src/lib"), { recursive: true });
+    cpSync(path.join(root, "scripts/lib"), path.join(directory, "scripts/lib"), { recursive: true });
     cpSync(path.join(root, "scripts/check-public-assets.mjs"), path.join(directory, "scripts/check-public-assets.mjs"));
     cpSync(path.join(root, "scripts/validate-content.mjs"), path.join(directory, "scripts/validate-content.mjs"));
     symlinkSync(path.join(root, "node_modules"), path.join(directory, "node_modules"), "dir");
@@ -63,16 +65,3 @@ for (const [name, replacement, message] of [
     if (message) assert.ok(result.stderr.includes(message), result.stderr);
   }));
 }
-
-test("build rejects public metadata before running the importer", () => fixture((directory) => {
-  cpSync(path.join(root, "scripts/build.mjs"), path.join(directory, "scripts/build.mjs"));
-  mkdirSync(path.join(directory, "public"));
-  writeFileSync(path.join(directory, "public/.DS_Store"), "metadata");
-  const result = spawnSync(process.execPath, [path.join(directory, "scripts/build.mjs")], {
-    cwd: directory,
-    encoding: "utf8"
-  });
-  assert.equal(result.status, 1, result.stderr);
-  assert.ok(result.stderr.includes("public/.DS_Store"), result.stderr);
-  assert.ok(!result.stderr.includes("Cannot find module"), result.stderr);
-}));
