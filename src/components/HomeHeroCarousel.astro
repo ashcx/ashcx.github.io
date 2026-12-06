@@ -35,14 +35,13 @@ const alt = "Featured portfolio image";
           </picture>
         ))}
       </div>
-      <div class="home-carousel-dots" role="tablist" aria-label="Featured portfolio images">
+      <div class="home-carousel-dots" role="group" aria-label="Featured portfolio images">
         {slides.map((_, index) => (
           <button
             class:list={["home-carousel-dot", { "is-active": index === 0 }]}
             type="button"
-            role="tab"
             aria-label={`Featured image ${index + 1}`}
-            aria-selected={index === 0 ? "true" : "false"}
+            aria-pressed={index === 0 ? "true" : "false"}
             data-home-dot
           />
         ))}
@@ -113,7 +112,7 @@ const alt = "Featured portfolio image";
       });
       dots.forEach((dot, i) => {
         dot.classList.toggle("is-active", i === current);
-        dot.setAttribute("aria-selected", String(i === current));
+        dot.setAttribute("aria-pressed", String(i === current));
       });
     }
 

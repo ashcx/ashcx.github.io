@@ -48,16 +48,13 @@ const photographySections = [
   </PageHero>
 
   <section class="gallery-index-section photography-browser" aria-label="Photography galleries">
-    <div class="photography-tabs" role="tablist" aria-label="Photography categories">
+    <div class="photography-tabs" role="group" aria-label="Photography categories">
       {
         photographySections.map((section) => (
           <button
             class:list={["photography-tab", { "is-active": section.id === defaultPhotographyType }]}
             type="button"
-            role="tab"
-            aria-selected={section.id === defaultPhotographyType ? "true" : "false"}
-            aria-controls={`photography-panel-${section.id}`}
-            id={`photography-tab-${section.id}`}
+            aria-pressed={section.id === defaultPhotographyType ? "true" : "false"}
             data-photography-tab={section.id}
           >
             {section.label}
@@ -69,9 +66,6 @@ const photographySections = [
       photographySections.map((section) => (
         <section
           class="photography-panel"
-          id={`photography-panel-${section.id}`}
-          role="tabpanel"
-          aria-labelledby={`photography-tab-${section.id}`}
           data-photography-panel={section.id}
           hidden={section.id !== defaultPhotographyType}
         >
@@ -93,7 +87,7 @@ const photographySections = [
       tabs.forEach((tab) => {
         const isActive = tab.dataset.photographyTab === id;
         tab.classList.toggle("is-active", isActive);
-        tab.setAttribute("aria-selected", String(isActive));
+        tab.setAttribute("aria-pressed", String(isActive));
       });
 
       panels.forEach((panel) => {
