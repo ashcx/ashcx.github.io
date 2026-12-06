@@ -3,15 +3,13 @@ import { access, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
+import { aiWordLimits, photographyTypes, platforms, playbacks, publishStatuses, socialCategories } from "../src/lib/content-values.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const publicDir = path.join(root, "public");
 const contentDir = path.join(root, "src", "content");
 const errors = [];
 const warnings = [];
-const allowedPhotographyTypes = ["corporate-private-events", "stage-work", "photoshoot", "wedding-rom"];
-const allowedContentPlatforms = ["instagram", "tiktok"];
-const allowedSocialCategories = ["corporate", "lifestyle", "real-estate"];
 
 function fail(message) {
   errors.push(message);
@@ -74,15 +72,15 @@ async function validatePhotography() {
 
     if (!gallery.data.guidedContext) warn(`Photography gallery "${gallery.file}" has no guidedContext; AI title and summary generation will have little context.`);
     if (gallery.data.cardSummary && !isValidCardSummary(gallery.data.cardSummary, gallery.data.title || gallery.data.generatedTitle)) {
-      warn(`Photography gallery "${gallery.file}" has a cardSummary outside the 6-15 word or title-distinctness limits.`);
+      warn(`Photography gallery "${gallery.file}" has a cardSummary outside the ${aiWordLimits.cardSummary.min}-${aiWordLimits.cardSummary.max} word or title-distinctness limits.`);
     }
     if (gallery.data.slug && gallery.data.slug !== gallery.slugFromFile) {
       warn(`Photography gallery "${gallery.file}" slug does not match filename; filename route will be used.`);
     }
-    if (gallery.data.publishStatus && !["draft", "published", "archived"].includes(String(gallery.data.publishStatus))) {
+    if (gallery.data.publishStatus && !publishStatuses.includes(String(gallery.data.publishStatus))) {
       warn(`Photography gallery "${gallery.file}" has invalid publishStatus; it will render as published.`);
     }
-    if (gallery.data.photographyType && !allowedPhotographyTypes.includes(String(gallery.data.photographyType))) {
+    if (gallery.data.photographyType && !photographyTypes.includes(String(gallery.data.photographyType))) {
       warn(`Photography gallery "${gallery.file}" has invalid photographyType; corporate-private-events fallback will be used.`);
     }
     if (!hasPositiveNumber(gallery.data.featuredRank)) {
@@ -119,7 +117,7 @@ function hasPositiveNumber(value) {
 function isValidCardSummary(value, title = "") {
   const summary = String(value || "").replace(/\s+/g, " ").trim();
   const words = summary.split(/\s+/).filter(Boolean);
-  if (words.length < 6 || words.length > 15) return false;
+  if (words.length < aiWordLimits.cardSummary.min || words.length > aiWordLimits.cardSummary.max) return false;
   if (/[/#*_`]|https?:\/\/|www\./i.test(summary) || /[\p{Extended_Pictographic}]/u.test(summary)) return false;
   if (/\b(?:captured|documented|showcasing|featuring|highlighting)\s+(?:for|the|a|an)\b/i.test(summary)) return false;
 
@@ -164,13 +162,13 @@ async function validateContentWork() {
     if (!item.data.title && !item.data.generatedTitle && !item.data.guidedContext) {
       warn(`Content item "${item.file}" has no title, generatedTitle, or guidedContext; filename fallback will be used.`);
     }
-    if (item.data.publishStatus && !["draft", "published", "archived"].includes(String(item.data.publishStatus))) {
+    if (item.data.publishStatus && !publishStatuses.includes(String(item.data.publishStatus))) {
       warn(`Content item "${item.file}" has invalid publishStatus; it will render as published.`);
     }
-    if (item.data.platform && !allowedContentPlatforms.includes(String(item.data.platform))) {
+    if (item.data.platform && !platforms.includes(String(item.data.platform))) {
       warn(`Content item "${item.file}" has invalid platform; instagram fallback will be used.`);
     }
-    if (item.data.playback && !["embed", "local"].includes(item.data.playback)) {
+    if (item.data.playback && !playbacks.includes(item.data.playback)) {
       fail(`Content item "${item.file}" has invalid playback; use embed or local.`);
     }
     if (item.data.playback === "local") {
@@ -188,7 +186,7 @@ async function validateContentWork() {
     const socialCategory = String(item.data.socialCategory || "");
     if (socialCategory === "adult-education") {
       warn(`Content item "${item.file}" uses legacy socialCategory "adult-education"; use "corporate" instead.`);
-    } else if (item.data.socialCategory && !allowedSocialCategories.includes(socialCategory)) {
+    } else if (item.data.socialCategory && !socialCategories.includes(socialCategory)) {
       warn(`Content item "${item.file}" has invalid socialCategory; lifestyle fallback will be used.`);
     }
     if (item.data.coverImage && !(await existsPublic(item.data.coverImage))) {

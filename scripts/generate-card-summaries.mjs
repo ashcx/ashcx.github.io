@@ -2,6 +2,7 @@ import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
+import { aiWordLimits, isLive } from "../src/lib/content-values.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 await loadEnv(path.join(root, ".env"));
@@ -11,8 +12,7 @@ const model = process.env.OPENAI_MODEL || "gpt-6.1-terra";
 const reasoningEffort = process.env.OPENAI_REASONING_EFFORT || "low";
 const regenerate = process.argv.includes("--regenerate");
 const photographyDir = path.join(root, "src", "content", "photography");
-const minWords = 6;
-const maxWords = 15;
+const { min: minWords, max: maxWords } = aiWordLimits.cardSummary;
 const stopWords = new Set([
   "a", "an", "and", "at", "by", "for", "from", "in", "of", "on", "or", "the", "to", "with"
 ]);
@@ -36,7 +36,7 @@ for (const file of files) {
   const parsed = matter(raw);
   const data = parsed.data || {};
 
-  if (isExplicitlyDisabled(data.autoSummary) || data.publishStatus === "draft" || data.publishStatus === "archived") continue;
+  if (isExplicitlyDisabled(data.autoSummary) || !isLive(data.publishStatus)) continue;
   if (!regenerate && cleanString(data.cardSummary)) continue;
 
   const cardSummary = await generateCardSummary(data, file);

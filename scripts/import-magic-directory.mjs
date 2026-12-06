@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
 import sharp from "sharp";
 import YAML from "yaml";
+import { defaultPhotographyType, defaultPublishStatus, defaultRank } from "../src/lib/content-values.mjs";
 
 // Must be set before the first threadpool-consuming call (any fs/sharp async op below).
 // One thread per image, and let libuv run as many images at once as there are cores,
@@ -140,8 +141,8 @@ async function promptForGalleryMarkdown(folderPath, galleryMdPath, parsed, { rea
         "or edit gallery.md manually with at least:",
         "---",
         "guidedContext: At least 100 characters describing the event and the details to highlight.",
-        "featuredRank: 10",
-        "categoryRank: 10",
+        `featuredRank: ${defaultRank}`,
+        `categoryRank: ${defaultRank}`,
         "coverImageIndex: 1",
         "---"
       ].join("\n")
@@ -166,7 +167,7 @@ async function promptForGalleryMarkdown(folderPath, galleryMdPath, parsed, { rea
     }
   }
 
-  console.log("Rank reminder: lower numbers appear first. Use 1 for top-tier highlights; press Enter for 10, the lowest-priority default.");
+  console.log(`Rank reminder: lower numbers appear first. Use 1 for top-tier highlights; press Enter for ${defaultRank}, the lowest-priority default.`);
   const featuredRank = await promptForRank("Featured rank for the All view", existingData.featuredRank);
   const categoryRank = await promptForRank("Category rank for this tab", existingData.categoryRank);
   const coverImageIndex = hasCoverImageIndex
@@ -176,8 +177,8 @@ async function promptForGalleryMarkdown(folderPath, galleryMdPath, parsed, { rea
   const data = cleanFrontmatter({
     ...existingData,
     title: title || existingData.title || undefined,
-    photographyType: existingData.photographyType || "corporate-private-events",
-    publishStatus: existingData.publishStatus || "published",
+    photographyType: existingData.photographyType || defaultPhotographyType,
+    publishStatus: existingData.publishStatus || defaultPublishStatus,
     guidedContext,
     featuredRank,
     categoryRank,
@@ -239,14 +240,14 @@ async function promptForRank(label, existingValue) {
   }
 
   const prompt = getPromptInterface();
-  const answer = (await prompt.question(`${label} (lower appears first, blank = 10): `)).trim();
+  const answer = (await prompt.question(`${label} (lower appears first, blank = ${defaultRank}): `)).trim();
   const number = Number(answer);
 
-  if (!answer) return 10;
+  if (!answer) return defaultRank;
   if (Number.isFinite(number) && number > 0) return number;
 
-  console.log(`Invalid rank "${answer}". Using 10 as the lowest-priority default.`);
-  return 10;
+  console.log(`Invalid rank "${answer}". Using ${defaultRank} as the lowest-priority default.`);
+  return defaultRank;
 }
 
 async function readManifest(manifestPath) {
@@ -447,11 +448,11 @@ async function writeGalleryContent({ folderPath, slug, manifest }) {
     title: data.title || undefined,
     generatedTitle: data.generatedTitle || existing.data.generatedTitle || undefined,
     date: data.date || existingDate || new Date().toISOString().slice(0, 10),
-    photographyType: data.photographyType || "corporate-private-events",
+    photographyType: data.photographyType || defaultPhotographyType,
     client: data.client || undefined,
-    featuredRank: hasRank(data.featuredRank) ? Number(data.featuredRank) : 10,
-    categoryRank: hasRank(data.categoryRank) ? Number(data.categoryRank) : 10,
-    publishStatus: data.publishStatus || "published",
+    featuredRank: hasRank(data.featuredRank) ? Number(data.featuredRank) : defaultRank,
+    categoryRank: hasRank(data.categoryRank) ? Number(data.categoryRank) : defaultRank,
+    publishStatus: data.publishStatus || defaultPublishStatus,
     coverImageIndex: coverBySelectedIndex ? coverImageIndex : undefined,
     summary: data.summary || existing.data.summary || undefined,
     cardSummary: data.cardSummary || existing.data.cardSummary || undefined,

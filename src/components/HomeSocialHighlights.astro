@@ -2,6 +2,7 @@
 import type { ContentWorkEntry } from "@lib/content";
 import SocialMediaPlayer from "./SocialMediaPlayer.astro";
 import { displayTitle, entrySlug } from "@lib/content";
+import { aiSummaryMarkers } from "@lib/content-values.mjs";
 
 interface Props {
   items: ContentWorkEntry[];
@@ -90,8 +91,7 @@ function firstSentence(item: ContentWorkEntry) {
 }
 
 function extractAiSummary(body: string) {
-  const start = "{/* ai-summary:start */}";
-  const end = "{/* ai-summary:end */}";
+  const { start, end } = aiSummaryMarkers;
   const startIndex = body.indexOf(start);
   const endIndex = body.indexOf(end);
   if (startIndex === -1 || endIndex === -1 || endIndex <= startIndex) return "";

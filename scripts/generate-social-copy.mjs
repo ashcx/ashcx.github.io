@@ -2,14 +2,14 @@ import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
+import { aiSummaryMarkers, aiWordLimits } from "../src/lib/content-values.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 await loadEnv(path.join(root, ".env"));
 const apiKey = process.env.OPENAI_API_KEY;
 const model = process.env.OPENAI_MODEL || "gpt-6.1-terra";
 const reasoningEffort = process.env.OPENAI_REASONING_EFFORT || "low";
-const startMarker = "{/* ai-summary:start */}";
-const endMarker = "{/* ai-summary:end */}";
+const { start: startMarker, end: endMarker } = aiSummaryMarkers;
 const regenerate = process.argv.includes("--regenerate");
 const collections = [
   {
@@ -318,7 +318,9 @@ function buildPrompt(data, metrics, platformContext, kind) {
     kind === "photography"
       ? "Write 2 to 3 short sentences, most under 18 words each."
       : "Write 2 to 3 short sentences about the work, most under 18 words each, plus the closing role sentence when it applies.",
-    kind === "photography" ? "Write 30 to 55 words total." : "Write 30 to 60 words total, including the role sentence.",
+    kind === "photography"
+      ? `Write ${aiWordLimits.photographySummary.min} to ${aiWordLimits.photographySummary.max} words total.`
+      : `Write ${aiWordLimits.socialSummary.min} to ${aiWordLimits.socialSummary.max} words total, including the role sentence.`,
     "Return complete sentences only.",
     "Vary sentence structure across outputs so the copy does not feel templated.",
     "Avoid formulaic cause-and-effect phrasing such as 'By doing X, it achieved Y', 'By pairing X with Y', or 'This helped X feel Y'.",

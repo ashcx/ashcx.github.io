@@ -4,6 +4,7 @@ import { displayTitle } from "@lib/content";
 import SocialMediaPlayer from "./SocialMediaPlayer.astro";
 import ProgressiveList from "./ProgressiveList.astro";
 import { render } from "astro:content";
+import { platformLabels } from "@lib/content-values.mjs";
 
 interface Props {
   items: ContentWorkEntry[];
@@ -24,11 +25,6 @@ const categories = [
   { id: "real-estate", label: "Real estate" }
 ] as const;
 const defaultCategory = "all";
-
-const platformLabels = {
-  instagram: "Instagram",
-  tiktok: "TikTok"
-};
 
 ---
 

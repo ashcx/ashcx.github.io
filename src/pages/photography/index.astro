@@ -6,7 +6,8 @@ import WhatToExpectSection from "@components/WhatToExpectSection.astro";
 import BookingProcess from "@components/BookingProcess.astro";
 import WorkGrid from "@components/WorkGrid.astro";
 import ProgressiveList from "@components/ProgressiveList.astro";
-import { photographyTypeName, published } from "@lib/content";
+import { published } from "@lib/content";
+import { photographyTypeLabels, photographyTypes } from "@lib/content-values.mjs";
 import { entrySlug } from "@lib/content";
 import { getGalleryCover } from "@lib/gallery-images";
 import { rankPhotographyForAll, rankPhotographyForCategory } from "@lib/content";
@@ -36,26 +37,11 @@ const photographySections = [
     label: "All",
     items: allPhotos
   },
-  {
-    id: "corporate-private-events",
-    label: photographyTypeName("corporate-private-events"),
-    items: rankPhotographyForCategory(photos.filter((photo) => photo.data.photographyType === "corporate-private-events"))
-  },
-  {
-    id: "stage-work",
-    label: photographyTypeName("stage-work"),
-    items: rankPhotographyForCategory(photos.filter((photo) => photo.data.photographyType === "stage-work"))
-  },
-  {
-    id: "photoshoot",
-    label: photographyTypeName("photoshoot"),
-    items: rankPhotographyForCategory(photos.filter((photo) => photo.data.photographyType === "photoshoot"))
-  },
-  {
-    id: "wedding-rom",
-    label: photographyTypeName("wedding-rom"),
-    items: rankPhotographyForCategory(photos.filter((photo) => photo.data.photographyType === "wedding-rom"))
-  }
+  ...photographyTypes.map((type) => ({
+    id: type,
+    label: photographyTypeLabels[type],
+    items: rankPhotographyForCategory(photos.filter((photo) => photo.data.photographyType === type))
+  }))
 ];
 ---
 

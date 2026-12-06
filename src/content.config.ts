@@ -1,30 +1,29 @@
 import { defineCollection, z } from "astro:content";
+import { defaultRank, photographyTypes, platforms, playbacks, publishStatuses, socialCategories } from "./lib/content-values.mjs";
 
+const oneOf = (list: readonly string[], value: unknown) => list.includes(String(value));
 const stringOrDefault = (fallback: string) =>
   z.preprocess((value) => (typeof value === "string" && value.trim() ? value : fallback), z.string());
 
 const optionalString = z.preprocess((value) => (value === null || value === undefined ? "" : String(value)), z.string()).optional();
 const publishStatus = z.preprocess(
-  (value) => (["draft", "published", "archived"].includes(String(value)) ? value : "published"),
-  z.enum(["draft", "published", "archived"])
+  (value) => (oneOf(publishStatuses, value) ? value : "published"),
+  z.enum(publishStatuses)
 );
 const photographyType = z.preprocess(
-  (value) =>
-    ["corporate-private-events", "stage-work", "photoshoot", "wedding-rom"].includes(String(value))
-      ? value
-      : "corporate-private-events",
-  z.enum(["corporate-private-events", "stage-work", "photoshoot", "wedding-rom"])
+  (value) => (oneOf(photographyTypes, value) ? value : photographyTypes[0]),
+  z.enum(photographyTypes)
 );
 const contentPlatform = z.preprocess(
-  (value) => (["instagram", "tiktok"].includes(String(value)) ? value : "instagram"),
-  z.enum(["instagram", "tiktok"])
+  (value) => (oneOf(platforms, value) ? value : "instagram"),
+  z.enum(platforms)
 );
 const socialCategory = z.preprocess(
   (value) => {
     if (String(value) === "adult-education") return "corporate";
-    return ["corporate", "real-estate", "lifestyle"].includes(String(value)) ? value : "lifestyle";
+    return oneOf(socialCategories, value) ? value : "lifestyle";
   },
-  z.enum(["corporate", "real-estate", "lifestyle"])
+  z.enum(socialCategories)
 );
 const looseDate = z.preprocess((value) => {
   const date = value instanceof Date ? value : new Date(String(value || ""));
@@ -38,8 +37,8 @@ const positiveIntegerOptional = z.preprocess((value) => {
 }, z.number().int().refine((number) => number !== 0).optional());
 const rankNumber = z.preprocess((value) => {
   const number = Number(value);
-  return Number.isFinite(number) && number > 0 ? number : 10;
-}, z.number().positive().default(10));
+  return Number.isFinite(number) && number > 0 ? number : defaultRank;
+}, z.number().positive().default(defaultRank));
 // Social-content order: lower numbers appear first; unranked entries sort last.
 const socialRank = z.preprocess((value) => {
   const number = Number(value);
@@ -91,7 +90,7 @@ const contentWork = defineCollection({
     guidedContext: optionalString,
     platformCaption: optionalString,
     autoSummary: looseBoolean.default(true),
-    playback: z.enum(["embed", "local"]).default("embed"),
+    playback: z.enum(playbacks).default("embed"),
     videoSrc: optionalString,
     embedHtml: optionalString,
     externalUrl: optionalString,

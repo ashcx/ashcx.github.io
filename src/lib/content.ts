@@ -1,8 +1,8 @@
 import type { CollectionEntry } from "astro:content";
+import { isLive, photographyTypeLabels } from "./content-values.mjs";
 
 export type PhotographyEntry = CollectionEntry<"photography">;
 export type ContentWorkEntry = CollectionEntry<"content-work">;
-type PhotographyType = PhotographyEntry["data"]["photographyType"];
 
 export function published<T extends { data: { publishStatus?: string; date?: Date } }>(items: T[]) {
   return isPublished(items).sort((a, b) => safeDate(b.data.date).getTime() - safeDate(a.data.date).getTime());
@@ -14,7 +14,7 @@ export function rankContentWork(items: ContentWorkEntry[]) {
 }
 
 function isPublished<T extends { data: { publishStatus?: string } }>(items: T[]) {
-  return items.filter((item) => item.data.publishStatus !== "draft" && item.data.publishStatus !== "archived");
+  return items.filter((item) => isLive(item.data.publishStatus));
 }
 
 export function rankPhotographyForAll(items: PhotographyEntry[]) {
@@ -30,18 +30,7 @@ export function galleryUrl(item: PhotographyEntry) {
 }
 
 export function photographyTypeLabel(item: PhotographyEntry) {
-  return photographyTypeName(item.data.photographyType);
-}
-
-export function photographyTypeName(type: PhotographyType) {
-  const labels: Record<PhotographyType, string> = {
-    "corporate-private-events": "Corporate & private events",
-    "stage-work": "Stage work",
-    photoshoot: "Photoshoot",
-    "wedding-rom": "Wedding & ROM"
-  };
-
-  return labels[type] || "Photography";
+  return photographyTypeLabels[item.data.photographyType];
 }
 
 export function entrySlug(item: PhotographyEntry | ContentWorkEntry) {
