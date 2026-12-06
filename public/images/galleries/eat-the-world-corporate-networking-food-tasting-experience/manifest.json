@@ -1,5 +1,23 @@
 {
-  "generatedAt": "2026-11-01T14:58:20.060Z",
+  "generatedAt": "2026-12-06T07:17:49.637Z",
+  "encoding": {
+    "thumb": {
+      "longEdge": 480,
+      "quality": 65,
+      "maxBytes": 614400
+    },
+    "large": {
+      "longEdge": 2550,
+      "quality": 75,
+      "maxBytes": 563200
+    },
+    "medium": {
+      "longEdge": 1152,
+      "quality": 80,
+      "maxBytes": 133120,
+      "effort": 6
+    }
+  },
   "sourceFiles": [
     {
       "name": "_1000364.jpg",
@@ -7,9 +25,9 @@
       "size": 3414470,
       "outputThumb": "image-001-thumb.webp",
       "outputLarge": "image-001-large.webp",
-      "width": 2800,
-      "height": 2100,
-      "aspectRatio": 1.3333,
+      "width": 2550,
+      "height": 1913,
+      "aspectRatio": 1.333,
       "outputMedium": "image-001-medium.webp"
     },
     {
@@ -18,9 +36,9 @@
       "size": 4322263,
       "outputThumb": "image-002-thumb.webp",
       "outputLarge": "image-002-large.webp",
-      "width": 2800,
-      "height": 2152,
-      "aspectRatio": 1.3011
+      "width": 2550,
+      "height": 1960,
+      "aspectRatio": 1.301
     },
     {
       "name": "_1000397.jpg",
@@ -28,9 +46,9 @@
       "size": 3331663,
       "outputThumb": "image-003-thumb.webp",
       "outputLarge": "image-003-large.webp",
-      "width": 2800,
-      "height": 2175,
-      "aspectRatio": 1.2874
+      "width": 2550,
+      "height": 1981,
+      "aspectRatio": 1.2872
     },
     {
       "name": "_1000477.jpg",
@@ -38,8 +56,8 @@
       "size": 4252431,
       "outputThumb": "image-004-thumb.webp",
       "outputLarge": "image-004-large.webp",
-      "width": 2800,
-      "height": 2140,
+      "width": 2550,
+      "height": 1949,
       "aspectRatio": 1.3084
     },
     {
@@ -48,9 +66,9 @@
       "size": 4265159,
       "outputThumb": "image-005-thumb.webp",
       "outputLarge": "image-005-large.webp",
-      "width": 2800,
-      "height": 2134,
-      "aspectRatio": 1.3121
+      "width": 2550,
+      "height": 1943,
+      "aspectRatio": 1.3124
     },
     {
       "name": "_1000539.jpg",
@@ -58,9 +76,9 @@
       "size": 2817722,
       "outputThumb": "image-006-thumb.webp",
       "outputLarge": "image-006-large.webp",
-      "width": 2800,
-      "height": 2100,
-      "aspectRatio": 1.3333
+      "width": 2550,
+      "height": 1913,
+      "aspectRatio": 1.333
     },
     {
       "name": "_1000589.jpg",
@@ -68,9 +86,9 @@
       "size": 3081748,
       "outputThumb": "image-007-thumb.webp",
       "outputLarge": "image-007-large.webp",
-      "width": 2800,
-      "height": 2092,
-      "aspectRatio": 1.3384
+      "width": 2550,
+      "height": 1905,
+      "aspectRatio": 1.3386
     },
     {
       "name": "_1000595.jpg",
@@ -78,9 +96,9 @@
       "size": 3778448,
       "outputThumb": "image-008-thumb.webp",
       "outputLarge": "image-008-large.webp",
-      "width": 2800,
-      "height": 1941,
-      "aspectRatio": 1.4426
+      "width": 2550,
+      "height": 1768,
+      "aspectRatio": 1.4423
     },
     {
       "name": "_1000608.jpg",
@@ -88,9 +106,9 @@
       "size": 3846269,
       "outputThumb": "image-009-thumb.webp",
       "outputLarge": "image-009-large.webp",
-      "width": 2800,
-      "height": 2070,
-      "aspectRatio": 1.3527
+      "width": 2550,
+      "height": 1885,
+      "aspectRatio": 1.3528
     },
     {
       "name": "_1000656.jpg",
@@ -98,9 +116,9 @@
       "size": 3823864,
       "outputThumb": "image-010-thumb.webp",
       "outputLarge": "image-010-large.webp",
-      "width": 2800,
-      "height": 2100,
-      "aspectRatio": 1.3333
+      "width": 2550,
+      "height": 1913,
+      "aspectRatio": 1.333
     },
     {
       "name": "_1000865.jpg",
@@ -108,9 +126,9 @@
       "size": 3576362,
       "outputThumb": "image-011-thumb.webp",
       "outputLarge": "image-011-large.webp",
-      "width": 2800,
-      "height": 2137,
-      "aspectRatio": 1.3102
+      "width": 2550,
+      "height": 1946,
+      "aspectRatio": 1.3104
     },
     {
       "name": "_1000910.jpg",
@@ -118,8 +136,8 @@
       "size": 3441770,
       "outputThumb": "image-012-thumb.webp",
       "outputLarge": "image-012-large.webp",
-      "width": 2800,
-      "height": 2105,
+      "width": 2550,
+      "height": 1917,
       "aspectRatio": 1.3302
     },
     {
@@ -128,9 +146,9 @@
       "size": 3520537,
       "outputThumb": "image-013-thumb.webp",
       "outputLarge": "image-013-large.webp",
-      "width": 2800,
-      "height": 2100,
-      "aspectRatio": 1.3333
+      "width": 2550,
+      "height": 1913,
+      "aspectRatio": 1.333
     },
     {
       "name": "_1001198.jpg",
@@ -138,9 +156,9 @@
       "size": 4000639,
       "outputThumb": "image-014-thumb.webp",
       "outputLarge": "image-014-large.webp",
-      "width": 2094,
-      "height": 2800,
-      "aspectRatio": 0.7479
+      "width": 1907,
+      "height": 2550,
+      "aspectRatio": 0.7478
     },
     {
       "name": "_1011353.jpg",
@@ -148,9 +166,9 @@
       "size": 2750659,
       "outputThumb": "image-015-thumb.webp",
       "outputLarge": "image-015-large.webp",
-      "width": 2800,
-      "height": 2131,
-      "aspectRatio": 1.3139
+      "width": 2550,
+      "height": 1940,
+      "aspectRatio": 1.3144
     },
     {
       "name": "_1011372.jpg",
@@ -158,9 +176,9 @@
       "size": 2958497,
       "outputThumb": "image-016-thumb.webp",
       "outputLarge": "image-016-large.webp",
-      "width": 2800,
-      "height": 2097,
-      "aspectRatio": 1.3352
+      "width": 2550,
+      "height": 1910,
+      "aspectRatio": 1.3351
     },
     {
       "name": "_1011413.jpg",
@@ -168,9 +186,9 @@
       "size": 3330744,
       "outputThumb": "image-017-thumb.webp",
       "outputLarge": "image-017-large.webp",
-      "width": 2800,
-      "height": 2100,
-      "aspectRatio": 1.3333
+      "width": 2550,
+      "height": 1913,
+      "aspectRatio": 1.333
     },
     {
       "name": "_1011438.jpg",
@@ -178,8 +196,8 @@
       "size": 3367754,
       "outputThumb": "image-018-thumb.webp",
       "outputLarge": "image-018-large.webp",
-      "width": 2800,
-      "height": 1994,
+      "width": 2550,
+      "height": 1816,
       "aspectRatio": 1.4042
     },
     {
@@ -188,9 +206,9 @@
       "size": 3737876,
       "outputThumb": "image-019-thumb.webp",
       "outputLarge": "image-019-large.webp",
-      "width": 2800,
-      "height": 2100,
-      "aspectRatio": 1.3333
+      "width": 2550,
+      "height": 1913,
+      "aspectRatio": 1.333
     },
     {
       "name": "_1011626.jpg",
@@ -198,8 +216,8 @@
       "size": 3864956,
       "outputThumb": "image-020-thumb.webp",
       "outputLarge": "image-020-large.webp",
-      "width": 2084,
-      "height": 2800,
+      "width": 1898,
+      "height": 2550,
       "aspectRatio": 0.7443,
       "outputMedium": "image-020-medium.webp"
     },
@@ -209,9 +227,9 @@
       "size": 3298186,
       "outputThumb": "image-021-thumb.webp",
       "outputLarge": "image-021-large.webp",
-      "width": 2088,
-      "height": 2800,
-      "aspectRatio": 0.7457,
+      "width": 1902,
+      "height": 2550,
+      "aspectRatio": 0.7459,
       "outputMedium": "image-021-medium.webp"
     },
     {
@@ -220,8 +238,8 @@
       "size": 7399624,
       "outputThumb": "image-022-thumb.webp",
       "outputLarge": "image-022-large.webp",
-      "width": 2800,
-      "height": 2105,
+      "width": 2550,
+      "height": 1917,
       "aspectRatio": 1.3302
     },
     {
@@ -230,9 +248,9 @@
       "size": 4436588,
       "outputThumb": "image-023-thumb.webp",
       "outputLarge": "image-023-large.webp",
-      "width": 2800,
-      "height": 1972,
-      "aspectRatio": 1.4199
+      "width": 2550,
+      "height": 1796,
+      "aspectRatio": 1.4198
     },
     {
       "name": "_1012407.jpg",
@@ -240,9 +258,9 @@
       "size": 6729246,
       "outputThumb": "image-024-thumb.webp",
       "outputLarge": "image-024-large.webp",
-      "width": 2800,
-      "height": 2051,
-      "aspectRatio": 1.3652
+      "width": 2550,
+      "height": 1868,
+      "aspectRatio": 1.3651
     },
     {
       "name": "_1012488.jpg",
@@ -250,9 +268,9 @@
       "size": 4984453,
       "outputThumb": "image-025-thumb.webp",
       "outputLarge": "image-025-large.webp",
-      "width": 2800,
-      "height": 2065,
-      "aspectRatio": 1.3559
+      "width": 2550,
+      "height": 1881,
+      "aspectRatio": 1.3557
     }
   ]
 }

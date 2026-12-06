@@ -1,5 +1,23 @@
 {
-  "generatedAt": "2026-11-01T14:58:20.072Z",
+  "generatedAt": "2026-12-06T07:18:21.293Z",
+  "encoding": {
+    "thumb": {
+      "longEdge": 480,
+      "quality": 65,
+      "maxBytes": 614400
+    },
+    "large": {
+      "longEdge": 2550,
+      "quality": 75,
+      "maxBytes": 563200
+    },
+    "medium": {
+      "longEdge": 1152,
+      "quality": 80,
+      "maxBytes": 133120,
+      "effort": 6
+    }
+  },
   "sourceFiles": [
     {
       "name": "_DSC4087.jpg",
@@ -7,9 +25,9 @@
       "size": 933440,
       "outputThumb": "image-001-thumb.webp",
       "outputLarge": "image-001-large.webp",
-      "width": 2800,
-      "height": 1857,
-      "aspectRatio": 1.5078,
+      "width": 2550,
+      "height": 1691,
+      "aspectRatio": 1.508,
       "outputMedium": "image-001-medium.webp"
     },
     {
@@ -18,8 +36,8 @@
       "size": 2031215,
       "outputThumb": "image-002-thumb.webp",
       "outputLarge": "image-002-large.webp",
-      "width": 1824,
-      "height": 2800,
+      "width": 1661,
+      "height": 2550,
       "aspectRatio": 0.6514
     },
     {
@@ -28,8 +46,8 @@
       "size": 1539167,
       "outputThumb": "image-003-thumb.webp",
       "outputLarge": "image-003-large.webp",
-      "width": 1813,
-      "height": 2800,
+      "width": 1651,
+      "height": 2550,
       "aspectRatio": 0.6475
     },
     {
@@ -38,9 +56,9 @@
       "size": 794467,
       "outputThumb": "image-004-thumb.webp",
       "outputLarge": "image-004-large.webp",
-      "width": 2800,
-      "height": 1915,
-      "aspectRatio": 1.4621
+      "width": 2550,
+      "height": 1744,
+      "aspectRatio": 1.4622
     },
     {
       "name": "DSC01537.jpg",
@@ -48,8 +66,8 @@
       "size": 1243934,
       "outputThumb": "image-005-thumb.webp",
       "outputLarge": "image-005-large.webp",
-      "width": 2800,
-      "height": 2094,
+      "width": 2550,
+      "height": 1907,
       "aspectRatio": 1.3372
     },
     {
@@ -58,9 +76,9 @@
       "size": 625591,
       "outputThumb": "image-006-thumb.webp",
       "outputLarge": "image-006-large.webp",
-      "width": 2800,
-      "height": 1866,
-      "aspectRatio": 1.5005
+      "width": 2550,
+      "height": 1700,
+      "aspectRatio": 1.5
     },
     {
       "name": "Summer Soiree 13.jpg",
@@ -68,9 +86,9 @@
       "size": 828992,
       "outputThumb": "image-007-thumb.webp",
       "outputLarge": "image-007-large.webp",
-      "width": 2800,
-      "height": 1866,
-      "aspectRatio": 1.5005
+      "width": 2550,
+      "height": 1700,
+      "aspectRatio": 1.5
     },
     {
       "name": "Summer Soiree 16.jpg",
@@ -78,9 +96,9 @@
       "size": 509262,
       "outputThumb": "image-008-thumb.webp",
       "outputLarge": "image-008-large.webp",
-      "width": 2800,
-      "height": 1866,
-      "aspectRatio": 1.5005
+      "width": 2550,
+      "height": 1700,
+      "aspectRatio": 1.5
     },
     {
       "name": "Summer Soiree 19.jpg",
@@ -88,9 +106,9 @@
       "size": 653612,
       "outputThumb": "image-009-thumb.webp",
       "outputLarge": "image-009-large.webp",
-      "width": 2800,
-      "height": 1866,
-      "aspectRatio": 1.5005
+      "width": 2550,
+      "height": 1700,
+      "aspectRatio": 1.5
     },
     {
       "name": "Summer Soiree 34.jpg",
@@ -98,9 +116,9 @@
       "size": 691450,
       "outputThumb": "image-010-thumb.webp",
       "outputLarge": "image-010-large.webp",
-      "width": 2800,
-      "height": 1866,
-      "aspectRatio": 1.5005
+      "width": 2550,
+      "height": 1700,
+      "aspectRatio": 1.5
     },
     {
       "name": "Summer Soiree 37.jpg",
@@ -108,9 +126,9 @@
       "size": 1998588,
       "outputThumb": "image-011-thumb.webp",
       "outputLarge": "image-011-large.webp",
-      "width": 2800,
-      "height": 1866,
-      "aspectRatio": 1.5005
+      "width": 2550,
+      "height": 1700,
+      "aspectRatio": 1.5
     },
     {
       "name": "Summer Soiree 48.jpg",
@@ -118,9 +136,9 @@
       "size": 956543,
       "outputThumb": "image-012-thumb.webp",
       "outputLarge": "image-012-large.webp",
-      "width": 2800,
-      "height": 1866,
-      "aspectRatio": 1.5005
+      "width": 2550,
+      "height": 1700,
+      "aspectRatio": 1.5
     },
     {
       "name": "Summer Soiree 56.jpg",
@@ -128,9 +146,9 @@
       "size": 2215433,
       "outputThumb": "image-013-thumb.webp",
       "outputLarge": "image-013-large.webp",
-      "width": 2800,
-      "height": 1866,
-      "aspectRatio": 1.5005
+      "width": 2550,
+      "height": 1700,
+      "aspectRatio": 1.5
     },
     {
       "name": "Summer Soiree 63.jpg",
@@ -138,9 +156,9 @@
       "size": 1920148,
       "outputThumb": "image-014-thumb.webp",
       "outputLarge": "image-014-large.webp",
-      "width": 2800,
-      "height": 1866,
-      "aspectRatio": 1.5005
+      "width": 2550,
+      "height": 1700,
+      "aspectRatio": 1.5
     },
     {
       "name": "Summer Soiree 73.jpg",
@@ -148,9 +166,9 @@
       "size": 1970811,
       "outputThumb": "image-015-thumb.webp",
       "outputLarge": "image-015-large.webp",
-      "width": 2800,
-      "height": 1866,
-      "aspectRatio": 1.5005
+      "width": 2550,
+      "height": 1700,
+      "aspectRatio": 1.5
     },
     {
       "name": "Summer Soiree 85.jpg",
@@ -158,9 +176,9 @@
       "size": 2523373,
       "outputThumb": "image-016-thumb.webp",
       "outputLarge": "image-016-large.webp",
-      "width": 2800,
-      "height": 1866,
-      "aspectRatio": 1.5005
+      "width": 2550,
+      "height": 1700,
+      "aspectRatio": 1.5
     },
     {
       "name": "Summer Soiree 94.jpg",
@@ -168,9 +186,9 @@
       "size": 1903733,
       "outputThumb": "image-017-thumb.webp",
       "outputLarge": "image-017-large.webp",
-      "width": 2800,
-      "height": 1866,
-      "aspectRatio": 1.5005
+      "width": 2550,
+      "height": 1700,
+      "aspectRatio": 1.5
     },
     {
       "name": "Summer Soiree 113.jpg",
@@ -178,9 +196,9 @@
       "size": 428071,
       "outputThumb": "image-018-thumb.webp",
       "outputLarge": "image-018-large.webp",
-      "width": 2800,
-      "height": 1883,
-      "aspectRatio": 1.487
+      "width": 2550,
+      "height": 1714,
+      "aspectRatio": 1.4877
     },
     {
       "name": "Summer Soiree 116.jpg",
@@ -188,8 +206,8 @@
       "size": 1928122,
       "outputThumb": "image-019-thumb.webp",
       "outputLarge": "image-019-large.webp",
-      "width": 2800,
-      "height": 1893,
+      "width": 2550,
+      "height": 1724,
       "aspectRatio": 1.4791
     },
     {
@@ -198,9 +216,9 @@
       "size": 794327,
       "outputThumb": "image-020-thumb.webp",
       "outputLarge": "image-020-large.webp",
-      "width": 2800,
-      "height": 1866,
-      "aspectRatio": 1.5005
+      "width": 2550,
+      "height": 1700,
+      "aspectRatio": 1.5
     },
     {
       "name": "Summer Soiree 132.jpg",
@@ -208,9 +226,9 @@
       "size": 1069872,
       "outputThumb": "image-021-thumb.webp",
       "outputLarge": "image-021-large.webp",
-      "width": 1866,
-      "height": 2800,
-      "aspectRatio": 0.6664
+      "width": 1700,
+      "height": 2550,
+      "aspectRatio": 0.6667
     },
     {
       "name": "Summer Soiree 135.jpg",
@@ -218,9 +236,9 @@
       "size": 2685691,
       "outputThumb": "image-022-thumb.webp",
       "outputLarge": "image-022-large.webp",
-      "width": 1866,
-      "height": 2800,
-      "aspectRatio": 0.6664
+      "width": 1700,
+      "height": 2550,
+      "aspectRatio": 0.6667
     },
     {
       "name": "Summer Soiree 150.jpg",
@@ -228,9 +246,9 @@
       "size": 1604187,
       "outputThumb": "image-023-thumb.webp",
       "outputLarge": "image-023-large.webp",
-      "width": 2800,
-      "height": 1846,
-      "aspectRatio": 1.5168
+      "width": 2550,
+      "height": 1681,
+      "aspectRatio": 1.517
     },
     {
       "name": "Summer Soiree 179.jpg",
@@ -238,9 +256,9 @@
       "size": 816212,
       "outputThumb": "image-024-thumb.webp",
       "outputLarge": "image-024-large.webp",
-      "width": 2800,
-      "height": 1830,
-      "aspectRatio": 1.5301
+      "width": 2550,
+      "height": 1667,
+      "aspectRatio": 1.5297
     },
     {
       "name": "Summer Soiree 194.jpg",
@@ -248,9 +266,9 @@
       "size": 841940,
       "outputThumb": "image-025-thumb.webp",
       "outputLarge": "image-025-large.webp",
-      "width": 2800,
-      "height": 1944,
-      "aspectRatio": 1.4403
+      "width": 2550,
+      "height": 1771,
+      "aspectRatio": 1.4399
     },
     {
       "name": "Summer Soiree 198.jpg",
@@ -258,9 +276,9 @@
       "size": 2037755,
       "outputThumb": "image-026-thumb.webp",
       "outputLarge": "image-026-large.webp",
-      "width": 2800,
-      "height": 1866,
-      "aspectRatio": 1.5005
+      "width": 2550,
+      "height": 1700,
+      "aspectRatio": 1.5
     },
     {
       "name": "Summer Soiree 200.jpg",
@@ -268,9 +286,9 @@
       "size": 1780626,
       "outputThumb": "image-027-thumb.webp",
       "outputLarge": "image-027-large.webp",
-      "width": 2800,
-      "height": 1866,
-      "aspectRatio": 1.5005
+      "width": 2550,
+      "height": 1700,
+      "aspectRatio": 1.5
     }
   ]
 }

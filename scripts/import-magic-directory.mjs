@@ -22,13 +22,13 @@ const outputRoot = path.join(root, "public", "images", "galleries");
 const supportedExtensions = new Set([".jpg", ".jpeg", ".png", ".webp"]);
 let promptInterface;
 
-const thumbLongEdge = 480;
-const mediumLongEdge = 1152;
-const largeLongEdge = 2550;
-const largeQuality = 75;
-const thumbMaxBytes = 600 * 1024;
-const largeMaxBytes = 550 * 1024;
-const mediumMaxBytes = 130 * 1024;
+// Recorded in each manifest. Changing a value re-encodes that derivative on
+// the next import instead of reusing outputs made with the old settings.
+const encoding = {
+  thumb: { longEdge: 480, quality: 65, maxBytes: 600 * 1024 },
+  large: { longEdge: 2550, quality: 75, maxBytes: 550 * 1024 },
+  medium: { longEdge: 1152, quality: 80, maxBytes: 130 * 1024, effort: 6 }
+};
 const minQuality = 40;
 const qualityStep = 5;
 
@@ -258,7 +258,7 @@ async function readManifest(manifestPath) {
 }
 
 async function encodeWebp(inputPath, longEdge, quality, forThumb = false, options = {}) {
-  const maxBytes = options.maxBytes ?? thumbMaxBytes;
+  const maxBytes = options.maxBytes ?? encoding.thumb.maxBytes;
   const effort = options.effort ?? 4;
   let pipeline = sharp(inputPath).rotate().toColorspace("srgb");
 
@@ -315,8 +315,10 @@ async function processGallery({ folderName, folderPath }) {
   const oldByName = new Map((oldManifest.sourceFiles || []).map((file) => [file.name, file]));
   const newManifest = {
     generatedAt: new Date().toISOString(),
+    encoding,
     sourceFiles: []
   };
+  const sameEncoding = (kind) => JSON.stringify(oldManifest.encoding?.[kind]) === JSON.stringify(encoding[kind]);
 
   await mkdir(outputDir, { recursive: true });
 
@@ -349,6 +351,8 @@ async function processGallery({ folderName, folderPath }) {
     const aspectRatio = existing?.aspectRatio;
     const canReuse =
       existing &&
+      sameEncoding("thumb") &&
+      sameEncoding("large") &&
       existing.size === sourceStat.size &&
       existing.mtimeMs === sourceStat.mtimeMs &&
       existing.outputThumb === outputThumb &&
@@ -360,6 +364,7 @@ async function processGallery({ folderName, folderPath }) {
     const canReuseMedium =
       Boolean(outputMedium) &&
       canReuse &&
+      sameEncoding("medium") &&
       existing?.outputMedium === outputMedium &&
       (await exists(mediumPath));
 
@@ -370,9 +375,9 @@ async function processGallery({ folderName, folderPath }) {
   // then larges, then mediums, each phase as one Promise.all —
   // UV_THREADPOOL_SIZE (cpuCount) already bounds how many run natively at once.
   const needsEncode = records.filter((record) => !record.canReuse);
-  await Promise.all(needsEncode.map((record) => writeWebp(record.sourcePath, record.thumbPath, thumbLongEdge, 65, true)));
+  await Promise.all(needsEncode.map((record) => writeWebp(record.sourcePath, record.thumbPath, encoding.thumb.longEdge, encoding.thumb.quality, true)));
   const largeResults = await Promise.all(needsEncode.map((record) =>
-    writeWebp(record.sourcePath, record.largePath, largeLongEdge, largeQuality, false, { maxBytes: largeMaxBytes })
+    writeWebp(record.sourcePath, record.largePath, encoding.large.longEdge, encoding.large.quality, false, encoding.large)
   ));
   needsEncode.forEach((record, index) => {
     const large = largeResults[index];
@@ -382,7 +387,7 @@ async function processGallery({ folderName, folderPath }) {
   });
   const needsMediumEncode = records.filter((record) => record.outputMedium && !record.canReuseMedium);
   await Promise.all(needsMediumEncode.map((record) =>
-    writeWebp(record.sourcePath, record.mediumPath, mediumLongEdge, 80, false, { maxBytes: mediumMaxBytes, effort: 6 })
+    writeWebp(record.sourcePath, record.mediumPath, encoding.medium.longEdge, encoding.medium.quality, false, encoding.medium)
   ));
 
   for (const record of records) {
