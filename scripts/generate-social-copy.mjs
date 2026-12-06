@@ -170,8 +170,8 @@ async function generateCopy(data, kind) {
   const incompleteRetryInstruction = [
     "",
     "The previous attempt was incomplete or too short.",
-    "Now return exactly two complete sentences.",
-    "Use 26 to 48 words total.",
+    kind === "photography" ? "Now return exactly two complete sentences." : "Now return complete sentences only, keeping any closing first-person role sentence.",
+    kind === "photography" ? "Use 26 to 48 words total." : "Use 30 to 60 words total.",
     "Make the copy sound like polished portfolio writing, not a literal description.",
     "Lead with the impact on the audience, brand, or client.",
     "Do not use the structure 'By doing X, it achieved Y' or any close variation.",
@@ -288,6 +288,18 @@ function buildPrompt(data, metrics, platformContext, kind) {
         metrics ? `Metrics to mention naturally: ${metrics}` : ""
       ];
 
+  const voiceRules = kind === "photography"
+    ? [
+        "Write in third person, the way a portfolio site describes its own work, not like ad copy and not like a first-person diary entry.",
+        "Do not use first-person pronouns such as I, me, my, we, us, or our. Never refer to the photographer as a person in the sentence."
+      ]
+    : [
+        "Write the sentences about the work in third person, the way a portfolio site describes its own work, not like ad copy and not like a first-person diary entry.",
+        "Do not use first-person pronouns anywhere except the closing role sentence described next. Never use we, us, or our.",
+        "If guidedContext says what the portfolio owner did on the project (for example planned, filmed, edited, or captioned it), finish with one short first-person sentence that states only those roles, such as 'I planned, filmed, edited and captioned the video.' Do not add roles that guidedContext does not state, and do not add adjectives or praise to that sentence.",
+        "If guidedContext states no role for the owner, leave that sentence out and stay entirely in third person."
+      ];
+
   const photographyExample =
     kind === "photography"
       ? [
@@ -306,15 +318,16 @@ function buildPrompt(data, metrics, platformContext, kind) {
 
   return [
     taskLine,
-    "Write in third person, the way a portfolio site describes its own work, not like ad copy and not like a first-person diary entry.",
-    "Do not use first-person pronouns such as I, me, my, we, us, or our. Never refer to the photographer as a person in the sentence.",
+    ...voiceRules,
     ...guidedContextInstruction,
     ...photographyExample,
     "Name the client plainly by name when it is known from the context. Do not hide behind a generic role or industry description instead.",
     "Ground sentence 1 in the real purpose or theme of the event from guidedContext, not a generic activity category like 'networking' or 'coverage'.",
     "Do not invent facts that are not in the context, such as named animals, exact quotes, or precise headcounts not mentioned in guidedContext.",
-    "Write 2 to 3 short sentences, most under 18 words each.",
-    "Write 30 to 55 words total.",
+    kind === "photography"
+      ? "Write 2 to 3 short sentences, most under 18 words each."
+      : "Write 2 to 3 short sentences about the work, most under 18 words each, plus the closing role sentence when it applies.",
+    kind === "photography" ? "Write 30 to 55 words total." : "Write 30 to 60 words total, including the role sentence.",
     "Return complete sentences only.",
     "Vary sentence structure across outputs so the copy does not feel templated.",
     "Avoid formulaic cause-and-effect phrasing such as 'By doing X, it achieved Y', 'By pairing X with Y', or 'This helped X feel Y'.",

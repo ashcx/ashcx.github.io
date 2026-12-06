@@ -118,6 +118,9 @@ captions, metrics, and existing text) as context.
 For photography it writes 2–3 sentences (30–55 words) to frontmatter `summary`.
 For social embed entries it writes the same style of portfolio copy between
 `{/* ai-summary:start */}` and `{/* ai-summary:end */}` in the MDX body.
+Social copy is third person, except that when `guidedContext` states what the
+owner did (planned, filmed, edited, captioned), it ends with one first-person
+sentence such as "I planned, filmed, edited and captioned the video."
 It retries rejected/too-short/too-verbatim output up to three times and avoids
 unsupported facts. Without `--regenerate`, it fills missing summaries only;
 with it, it refreshes generated summaries and generated titles (but not human
