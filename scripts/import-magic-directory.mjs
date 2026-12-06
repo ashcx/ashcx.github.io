@@ -472,7 +472,7 @@ async function writeGalleryContent({ folderPath, slug, manifest }) {
   const body = parsed.content.trim() || existing.content.trim();
   await writeFile(
     contentPath,
-    `---\n# photographyType choices: corporate-private-events | stage-work | photoshoot | wedding-rom\n# hidden: true keeps this gallery out of home/photography listings unless ?hidden=1 is in the URL\n# coverImageIndex: N picks the Nth image (1-based); negative values count from the end as the cover instead of the first\n${yaml}\n---\n\n${body}\n`
+    `---\n${yaml}\n---\n\n${body}\n`
   );
 }
 
