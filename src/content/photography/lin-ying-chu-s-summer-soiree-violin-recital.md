@@ -1,7 +1,4 @@
 ---
-# photographyType choices: corporate-private-events | stage-work | photoshoot | wedding-rom
-# hidden: true keeps this gallery out of home/photography listings unless ?hidden=1 is in the URL
-# coverImageIndex: N picks the Nth image (1-based); negative values count from the end as the cover instead of the first
 title: Lin Ying Chu's Summer Soiree Violin Recital
 date: 2026-07-31
 photographyType: corporate-private-events
@@ -27,7 +24,6 @@ guidedContext: "Client and event: Lin Ying Chu, a violin teacher, held a summer
   the students and the studio, then connect it to how the images serve families
   and the teacher. Do not just describe the performances."
 googlePhotosUrl: https://photos.app.goo.gl/ehcdsAqE36nPjfbg8
-coverImage: /images/galleries/lin-ying-chu-s-summer-soiree-violin-recital/image-001-large.webp
 ---
 
 

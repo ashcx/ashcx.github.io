@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { access, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,8 +10,7 @@ const contentDir = path.join(root, "src", "content");
 const errors = [];
 const warnings = [];
 const allowedPhotographyTypes = ["corporate-private-events", "stage-work", "photoshoot", "wedding-rom"];
-const allowedContentTypes = ["embed", "case-study"];
-const allowedContentPlatforms = ["instagram", "tiktok", "linkedin"];
+const allowedContentPlatforms = ["instagram", "tiktok"];
 const allowedSocialCategories = ["corporate", "lifestyle", "real-estate"];
 
 function fail(message) {
@@ -50,18 +49,6 @@ async function readContentFiles(collection, extensions) {
   );
 }
 
-function imageCandidates(gallery) {
-  const frontmatterImages = Array.isArray(gallery.data.images)
-    ? gallery.data.images.filter((image) => image && typeof image === "object" && (image.thumb || image.large))
-    : [];
-  if (frontmatterImages.length > 0) return frontmatterImages;
-
-  const manifestImages = imageCandidatesFromManifest(gallery.slugFromFile);
-  if (manifestImages.length > 0) return manifestImages;
-
-  return imageCandidatesFromFolder(gallery.slugFromFile);
-}
-
 function imageCandidatesFromManifest(slug) {
   try {
     const manifestPath = path.join(publicDir, "images", "galleries", slug, "manifest.json");
@@ -76,20 +63,6 @@ function imageCandidatesFromManifest(slug) {
     return [];
   }
 }
-
-function imageCandidatesFromFolder(slug) {
-  try {
-    const galleryDir = path.join(publicDir, "images", "galleries", slug);
-    const files = readdirSync(galleryDir).filter((file) => file.endsWith(".webp")).sort();
-    return files.map((file) => ({
-      thumb: `/images/galleries/${slug}/${file}`,
-      large: `/images/galleries/${slug}/${file}`
-    }));
-  } catch {
-    return [];
-  }
-}
-
 
 async function validatePhotography() {
   const galleries = await readContentFiles("photography", [".md", ".mdx"]);
@@ -119,9 +92,9 @@ async function validatePhotography() {
       warn(`Photography gallery "${gallery.file}" has no valid categoryRank; rank 10 fallback will be used.`);
     }
 
-    const images = imageCandidates(gallery);
+    const images = imageCandidatesFromManifest(gallery.slugFromFile);
     if (images.length === 0) {
-      fail(`Photography gallery "${gallery.file}" has no usable images. Add at least one image with thumb or large.`);
+      fail(`Photography gallery "${gallery.file}" has no usable images in its manifest.json. Run npm run import:magic.`);
       continue;
     }
 
@@ -177,16 +150,6 @@ const cardSummaryStopWords = new Set([
   "a", "an", "and", "at", "by", "for", "from", "in", "of", "on", "or", "the", "to", "with"
 ]);
 
-async function validateDataProjects() {
-  const projects = await readContentFiles("data-projects", [".md", ".mdx"]);
-  for (const project of projects) {
-    if (!project.data.title) warn(`Data project "${project.file}" has no title; filename fallback will be used.`);
-    if (project.data.coverImage && !(await existsPublic(project.data.coverImage))) {
-      warn(`Data project "${project.file}" coverImage was not found: ${project.data.coverImage}`);
-    }
-  }
-}
-
 async function validateContentWork() {
   const items = await readContentFiles("content-work", [".md", ".mdx"]);
   const seenRanks = new Map();
@@ -204,9 +167,6 @@ async function validateContentWork() {
     if (item.data.publishStatus && !["draft", "published", "archived"].includes(String(item.data.publishStatus))) {
       warn(`Content item "${item.file}" has invalid publishStatus; it will render as published.`);
     }
-    if (item.data.contentType && !allowedContentTypes.includes(String(item.data.contentType))) {
-      warn(`Content item "${item.file}" has invalid contentType; embed fallback will be used.`);
-    }
     if (item.data.platform && !allowedContentPlatforms.includes(String(item.data.platform))) {
       warn(`Content item "${item.file}" has invalid platform; instagram fallback will be used.`);
     }
@@ -221,6 +181,9 @@ async function validateContentWork() {
         fail(`Content item "${item.file}" needs an existing coverImage for local playback.`);
       }
       if (!item.data.externalUrl) fail(`Content item "${item.file}" needs an externalUrl to its original post.`);
+    }
+    if (item.data.playback !== "local" && !item.data.embedHtml) {
+      fail(`Content item "${item.file}" needs embedHtml or playback: local; the player has nothing else to show.`);
     }
     const socialCategory = String(item.data.socialCategory || "");
     if (socialCategory === "adult-education") {
@@ -251,7 +214,6 @@ async function validateYouTubeEmbeds() {
 
 await validateYouTubeEmbeds();
 await validatePhotography();
-await validateDataProjects();
 await validateContentWork();
 
 for (const warning of warnings) console.warn(`Warning: ${warning}`);

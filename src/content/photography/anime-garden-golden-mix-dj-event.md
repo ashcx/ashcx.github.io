@@ -1,7 +1,4 @@
 ---
-# photographyType choices: corporate-private-events | stage-work | photoshoot | wedding-rom
-# hidden: true keeps this gallery out of home/photography listings unless ?hidden=1 is in the URL
-# coverImageIndex: N picks the Nth image (1-based); negative values count from the end as the cover instead of the first
 title: Anime Garden - Golden Mix DJ Event
 date: 2026-07-31
 photographyType: stage-work
@@ -28,7 +25,6 @@ guidedContext: "Client and event: Anime Garden, an anime and pop-culture
   images help the organizers grow it. Do not just describe the DJs or the
   lighting."
 googlePhotosUrl: https://photos.app.goo.gl/aaxtVuGrVcqiniLk9
-coverImage: /images/galleries/anime-garden-golden-mix-dj-event/image-001-large.webp
 ---
 
 

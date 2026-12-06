@@ -1,7 +1,4 @@
 ---
-# photographyType choices: corporate-private-events | stage-work | photoshoot | wedding-rom
-# hidden: true keeps this gallery out of home/photography listings unless ?hidden=1 is in the URL
-# coverImageIndex: N picks the Nth image (1-based); negative values count from the end as the cover instead of the first
 title: H+AI - AI Festival Empowering Women in Tech
 date: 2026-07-31
 photographyType: corporate-private-events
@@ -27,7 +24,6 @@ guidedContext: "Client and event: H+AI, a festival focused on empowering women
   description with the mission and the room's energy, then connect it to how the
   images help H+AI build on it. Do not just list panels and audience shots."
 googlePhotosUrl: https://photos.app.goo.gl/2aSNqtGu3Ygmu8Ts8
-coverImage: /images/galleries/h-ai-ai-festival-empowering-women-in-tech/image-001-large.webp
 ---
 
 

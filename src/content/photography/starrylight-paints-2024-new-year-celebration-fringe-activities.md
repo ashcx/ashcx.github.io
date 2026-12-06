@@ -1,7 +1,4 @@
 ---
-# photographyType choices: corporate-private-events | stage-work | photoshoot | wedding-rom
-# hidden: true keeps this gallery out of home/photography listings unless ?hidden=1 is in the URL
-# coverImageIndex: N picks the Nth image (1-based); negative values count from the end as the cover instead of the first
 title: Starrylight Paints 2024 New Year Celebration & Fringe Activities
 date: 2026-07-31
 photographyType: corporate-private-events
@@ -29,7 +26,6 @@ guidedContext: "Client and event: Starrylight Paints, a face and body painting
   connect it to how the images help them get booked again. Do not just list the
   face-paint designs."
 googlePhotosUrl: https://photos.app.goo.gl/MPdY83JkybrUsQiB9
-coverImage: /images/galleries/starrylight-paints-2024-new-year-celebration-fringe-activities/image-001-large.webp
 ---
 
 

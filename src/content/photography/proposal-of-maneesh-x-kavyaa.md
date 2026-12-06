@@ -1,7 +1,4 @@
 ---
-# photographyType choices: corporate-private-events | stage-work | photoshoot | wedding-rom
-# hidden: true keeps this gallery out of home/photography listings unless ?hidden=1 is in the URL
-# coverImageIndex: N picks the Nth image (1-based); negative values count from the end as the cover instead of the first
 title: Maneesh & Kavyaa - The Proposal
 date: 2026-09-01
 photographyType: wedding-rom
@@ -24,7 +21,6 @@ guidedContext: "Client and couple: Maneesh and Kavyaa. This proposal session
   significance of the moment, and the contrast between lush garden surroundings
   and Singapore’s illuminated skyline. Do not invent the garden’s name, proposal
   date, or any details that are not visible in the images."
-coverImage: /images/galleries/proposal-of-maneesh-x-kavyaa/image-010-large.webp
 ---
 
 

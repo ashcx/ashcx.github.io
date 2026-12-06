@@ -437,13 +437,11 @@ async function writeGalleryContent({ folderPath, slug, manifest }) {
   const existingDate = existing.data.date instanceof Date
     ? existing.data.date.toISOString().slice(0, 10)
     : existing.data.date;
-  const first = manifest.sourceFiles[0];
   const coverImageIndex = Number(data.coverImageIndex ?? existing.data.coverImageIndex);
   const coverBySelectedIndex =
     Number.isInteger(coverImageIndex) && coverImageIndex !== 0 && Math.abs(coverImageIndex) <= manifest.sourceFiles.length
       ? manifest.sourceFiles[coverImageIndex < 0 ? manifest.sourceFiles.length + coverImageIndex : coverImageIndex - 1]
       : undefined;
-  const cover = coverBySelectedIndex || first;
 
   const frontmatter = cleanFrontmatter({
     title: data.title || undefined,
@@ -453,19 +451,13 @@ async function writeGalleryContent({ folderPath, slug, manifest }) {
     client: data.client || undefined,
     featuredRank: hasRank(data.featuredRank) ? Number(data.featuredRank) : 10,
     categoryRank: hasRank(data.categoryRank) ? Number(data.categoryRank) : 10,
-    hidden: data.hidden === true || data.hidden === "true" ? true : undefined,
     publishStatus: data.publishStatus || "published",
     coverImageIndex: coverBySelectedIndex ? coverImageIndex : undefined,
     summary: data.summary || existing.data.summary || undefined,
     cardSummary: data.cardSummary || existing.data.cardSummary || undefined,
-    description: data.description || undefined,
     guidedContext: data.guidedContext || undefined,
-    platformCaption: data.platformCaption || undefined,
     autoSummary: data.autoSummary === false || data.autoSummary === "false" ? false : undefined,
-    services: Array.isArray(data.services) ? data.services : undefined,
-    tags: Array.isArray(data.tags) ? data.tags : undefined,
-    googlePhotosUrl: data.googlePhotosUrl || undefined,
-    coverImage: data.coverImage || (cover ? `/images/galleries/${slug}/${cover.outputLarge}` : undefined)
+    googlePhotosUrl: data.googlePhotosUrl || undefined
   });
 
   await mkdir(contentRoot, { recursive: true });
@@ -473,7 +465,7 @@ async function writeGalleryContent({ folderPath, slug, manifest }) {
   const body = parsed.content.trim() || existing.content.trim();
   await writeFile(
     contentPath,
-    `---\n# photographyType choices: corporate-private-events | stage-work | photoshoot | wedding-rom\n# hidden: true keeps this gallery out of home/photography listings unless ?hidden=1 is in the URL\n# coverImageIndex: N picks the Nth image (1-based); negative values count from the end as the cover instead of the first\n${yaml}\n---\n\n${body}\n`
+    `---\n${yaml}\n---\n\n${body}\n`
   );
 }
 

@@ -1,7 +1,6 @@
 import type { CollectionEntry } from "astro:content";
 
 export type PhotographyEntry = CollectionEntry<"photography">;
-export type DataProjectEntry = CollectionEntry<"data-projects">;
 export type ContentWorkEntry = CollectionEntry<"content-work">;
 type PhotographyType = PhotographyEntry["data"]["photographyType"];
 
@@ -16,15 +15,6 @@ export function rankContentWork(items: ContentWorkEntry[]) {
 
 function isPublished<T extends { data: { publishStatus?: string } }>(items: T[]) {
   return items.filter((item) => item.data.publishStatus !== "draft" && item.data.publishStatus !== "archived");
-}
-
-// Keeps a visible-count guarantee for capped lists: takes `limit` non-hidden items,
-// then appends any hidden ones after so they still render (revealed client-side via ?hidden=1)
-// instead of silently eating into the visible slice.
-export function splitHidden<T extends { data: { hidden?: boolean } }>(items: T[], limit: number) {
-  const visible = items.filter((item) => !item.data.hidden);
-  const hidden = items.filter((item) => item.data.hidden);
-  return [...visible.slice(0, limit), ...hidden];
 }
 
 export function rankPhotographyForAll(items: PhotographyEntry[]) {
@@ -54,11 +44,7 @@ export function photographyTypeName(type: PhotographyType) {
   return labels[type] || "Photography";
 }
 
-export function projectUrl(item: DataProjectEntry) {
-  return `/data/project/${entrySlug(item)}/`;
-}
-
-export function entrySlug(item: PhotographyEntry | DataProjectEntry | ContentWorkEntry) {
+export function entrySlug(item: PhotographyEntry | ContentWorkEntry) {
   return item.id.replace(/\.(md|mdx)$/, "");
 }
 

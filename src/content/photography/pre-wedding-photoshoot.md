@@ -1,7 +1,4 @@
 ---
-# photographyType choices: corporate-private-events | stage-work | photoshoot | wedding-rom
-# hidden: true keeps this gallery out of home/photography listings unless ?hidden=1 is in the URL
-# coverImageIndex: N picks the Nth image (1-based); negative values count from the end as the cover instead of the first
 title: Alex & ML Pre-Wedding Photoshoot
 date: 2026-07-31
 photographyType: wedding-rom
@@ -29,7 +26,6 @@ guidedContext: "Client and shoot: a couple, Alex and ML, photographed together
   shoot from June 2024, so treat it as a lower-priority archive gallery rather
   than a recent highlight."
 googlePhotosUrl: https://photos.app.goo.gl/Ddw4rX8Jygp7vBBv7
-coverImage: /images/galleries/pre-wedding-photoshoot/image-001-large.webp
 ---
 
 

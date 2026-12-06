@@ -1,6 +1,6 @@
 # Portfolio Site
 
-A static portfolio site for photography, social-content work, and data projects.
+A static portfolio site for photography, social-content work.
 It is built with [Astro](https://astro.build), stores content in Markdown/MDX,
 and deploys to GitHub Pages.
 
@@ -57,7 +57,7 @@ copy, validates the content, and creates the production site in `dist/`.
 
    Supported photography types are `corporate-private-events`, `stage-work`,
    `photoshoot`, and `wedding-rom`. Lower rank numbers appear first. Optional
-   fields include `client`, `date`, `googlePhotosUrl`, `services`, and `tags`.
+   fields include `client`, `date`, and `googlePhotosUrl`.
 
 3. Run the importer or the full build:
 
@@ -79,12 +79,10 @@ To edit an existing gallery, update its file in
 
 Create a new `.mdx` file in `src/content/content-work/`, using an existing entry
 as a template. Update the frontmatter and publish status. Supported platforms
-are `instagram`, `tiktok`, and `linkedin`; entries can use an embed or a cover
-image with an external URL.
+are `instagram` and `tiktok`; entries use an embed or local playback.
 
 ## Add other content
 
-- Data projects live in `src/content/data-projects/`.
 - Testimonials live in `src/content/testimonials/`.
 - Site-wide settings, pricing, contact details, and section visibility live in
   `src/lib/site.ts`.
@@ -110,7 +108,6 @@ Add `-- --regenerate` only when existing generated copy should be refreshed.
 
 Both generators skip drafts and entries with `autoSummary: false`.
 `social-copy` can still update archived entries; `card-summaries` skips them.
-Social case studies are processed only when `autoSummary: true`.
 Never commit `.env` or API keys.
 
 ## Deployment
@@ -125,7 +122,7 @@ needed by the build. Local-only files such as `inbox/`, `.env`, `node_modules/`,
 ### Social video playback
 
 Social cards on the homepage and `/content/` share `SocialMediaPlayer.astro`.
-Choose the original network with `platform: instagram`, `tiktok`, or `linkedin`.
+Choose the original network with `platform: instagram` or `tiktok`.
 Choose playback independently:
 
 - `playback: embed` (default): use the network's `embedHtml`; `externalUrl` links to the original post. Existing entries need no changes.
@@ -143,8 +140,7 @@ Place a web-ready H.264/AAC MP4 and its poster together in
 `public/media/social/<slug>/`, named `video.mp4` and `poster.webp`. Local clips
 intentionally use a uniform 4:5 frame with
 `object-fit: contain`, preserving the full video with letterboxing as needed.
-The optional `videoAspectRatio` field is currently unused by the player and
-does not change this frame. Local clips use `preload="none"`, inline playback, and
+Local clips use `preload="none"`, inline playback, and
 one accessible play/pause button. Native controls, fullscreen, picture-in-picture,
 and remote playback are not exposed by the player. The original-post link remains
 available for viewing on the social platform. Browsers or operating systems may
@@ -159,7 +155,6 @@ still offer their own media actions outside the page UI.
 | `public/media/social/<slug>/` | Each social clip's `video.mp4` and `poster.webp` |
 | `public/media/films/<slug>/` | Film posters, including the shared Airwallex poster |
 | `src/styles/global.css` | Global stylesheet imported by `BaseLayout.astro` |
-| `docs/assets/service-images.md` | Service image credits, known export settings, and source locations |
 | `inbox/galleries/` | Ignored gallery originals and importer inputs |
 | `inbox/services/` | Ignored service image originals |
 | `output/comparisons/services/` | Ignored previous service exports |
@@ -180,9 +175,7 @@ Run `npm run assets:check` to detect `.DS_Store` and `Thumbs.db` anywhere under
 importing galleries. The check reports unwanted paths and exits with an error.
 It does not delete files.
 
-The [service image provenance record](docs/assets/service-images.md) identifies
-the two local Pexels originals and the missing owner-supplied social image
-original. `inbox/` and `output/` are local storage, so keep a separate backup of
+`inbox/` and `output/` are local storage, so keep a separate backup of
 sources that cannot be recovered from Git or their original provider.
 
 Run `npm run test:assets` to check accepted media paths, missing files, rejected remote videos, and the public-file guard. These checks use temporary fixtures and also run in CI.

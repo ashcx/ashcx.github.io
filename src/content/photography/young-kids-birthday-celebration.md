@@ -1,7 +1,4 @@
 ---
-# photographyType choices: corporate-private-events | stage-work | photoshoot | wedding-rom
-# hidden: true keeps this gallery out of home/photography listings unless ?hidden=1 is in the URL
-# coverImageIndex: N picks the Nth image (1-based); negative values count from the end as the cover instead of the first
 title: Young Kids' Birthday Celebration
 date: 2026-07-31
 photographyType: photoshoot
@@ -27,7 +24,6 @@ guidedContext: "Client and event: a family celebrating their young children's
   memories the gallery preserves. Do not describe it like a commercial event or
   list the decorations."
 googlePhotosUrl: https://photos.app.goo.gl/EgpP94suQp9aBaRd6
-coverImage: /images/galleries/young-kids-birthday-celebration/image-001-large.webp
 ---
 
 

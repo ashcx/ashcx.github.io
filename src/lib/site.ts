@@ -48,16 +48,13 @@ export const pricing = {
 export const sections = {
   photography: true,
   video: true,
-  content: true, // Social media page
-  caseStudy: false, // Featured case-study block inside /content/ — no content written yet, kept as a reserved toggle
-  data: false
+  content: true // Social media page
 } satisfies Record<string, boolean>;
 
 const allNavItems = [
   { id: "photography", href: "/photography/", label: "Photography" },
   { id: "video", href: "/videography/", label: "Event video" },
   { id: "content", href: "/content/", label: "Social media" },
-  { id: "data", href: "/data/", label: "Data" },
   { id: "contact", href: "/contact/", label: "Contact" }
 ] as const;
 

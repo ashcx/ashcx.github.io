@@ -1,17 +1,15 @@
 import { getCollection } from "astro:content";
 import type { APIRoute } from "astro";
-import { galleryUrl, projectUrl, published } from "@lib/content";
+import { galleryUrl, published } from "@lib/content";
 import { sections } from "@lib/site";
 
 export const GET: APIRoute = async ({ site }) => {
   const photos = published(await getCollection("photography"));
-  const projects = published(await getCollection("data-projects"));
   const routes = [
     "/",
     ...(sections.photography ? ["/photography/", ...photos.map(galleryUrl)] : []),
     ...(sections.video ? ["/videography/"] : []),
     ...(sections.content ? ["/content/"] : []),
-    ...(sections.data ? ["/data/", ...projects.map(projectUrl)] : []),
     "/contact/"
   ];
 

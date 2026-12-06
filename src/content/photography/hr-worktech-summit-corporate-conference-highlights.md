@@ -1,7 +1,4 @@
 ---
-# photographyType choices: corporate-private-events | stage-work | photoshoot | wedding-rom
-# hidden: true keeps this gallery out of home/photography listings unless ?hidden=1 is in the URL
-# coverImageIndex: N picks the Nth image (1-based); negative values count from the end as the cover instead of the first
 title: HR WorkTech Summit — Corporate Conference Highlights
 date: 2026-07-31
 photographyType: corporate-private-events
@@ -26,7 +23,6 @@ guidedContext: "Client and event: the HR WorkTech Summit, a business conference
   connect it to how the images help the organizers grow it. Do not just list
   panels and portraits."
 googlePhotosUrl: https://photos.app.goo.gl/ZWjVLU2VVXfLSomF6
-coverImage: /images/galleries/hr-worktech-summit-corporate-conference-highlights/image-001-large.webp
 ---
 
 

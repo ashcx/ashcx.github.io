@@ -1,7 +1,4 @@
 ---
-# photographyType choices: corporate-private-events | stage-work | photoshoot | wedding-rom
-# hidden: true keeps this gallery out of home/photography listings unless ?hidden=1 is in the URL
-# coverImageIndex: N picks the Nth image (1-based); negative values count from the end as the cover instead of the first
 title: Cheryl's Anime Festival Asia (AFA) Cosplay Photoshoot
 date: 2026-07-31
 photographyType: photoshoot
@@ -28,7 +25,6 @@ guidedContext: "Client and shoot: Cheryl, a cosplayer, photographed in full
   means for a cosplayer's presence, then connect it to these portraits. Do not
   just describe the costume."
 googlePhotosUrl: https://photos.app.goo.gl/VdB9a6cpCb6U4n2X8
-coverImage: /images/galleries/cheryl-s-anime-festival-asia-afa-cosplay-photoshoot/image-001-large.webp
 ---
 
 

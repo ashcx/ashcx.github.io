@@ -83,12 +83,8 @@ function buildPrompt(data) {
     `Title: ${cleanString(data.title) || cleanString(data.generatedTitle) || "Untitled"}`,
     data.photographyType ? `Photography type: ${data.photographyType}` : "",
     data.client ? `Client: ${data.client}` : "",
-    data.venue ? `Venue: ${data.venue}` : "",
-    Array.isArray(data.services) && data.services.length > 0 ? `Services: ${data.services.join(", ")}` : "",
-    Array.isArray(data.tags) && data.tags.length > 0 ? `Tags: ${data.tags.join(", ")}` : "",
     data.guidedContext ? `guidedContext, primary source of facts: ${data.guidedContext}` : "",
-    data.summary ? `Existing full description, secondary context only: ${data.summary}` : "",
-    data.description ? `Existing description, secondary context only: ${data.description}` : ""
+    data.summary ? `Existing full description, secondary context only: ${data.summary}` : ""
   ].filter(Boolean);
 
   return [

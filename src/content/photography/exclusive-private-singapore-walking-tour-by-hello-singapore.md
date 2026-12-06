@@ -1,7 +1,4 @@
 ---
-# photographyType choices: corporate-private-events | stage-work | photoshoot | wedding-rom
-# hidden: true keeps this gallery out of home/photography listings unless ?hidden=1 is in the URL
-# coverImageIndex: N picks the Nth image (1-based); negative values count from the end as the cover instead of the first
 title: Exclusive Private Singapore Walking Tour by Hello Singapore
 date: 2026-07-31
 photographyType: corporate-private-events
@@ -30,7 +27,6 @@ guidedContext: "Client and tour: Hello Singapore, a tour operator, runs this as
   private experience worth it, then connect it to how the images help sell that
   tier. Do not just list the landmarks."
 googlePhotosUrl: https://photos.app.goo.gl/2SJhcWccFcmcAbbS7
-coverImage: /images/galleries/exclusive-private-singapore-walking-tour-by-hello-singapore/image-001-large.webp
 ---
 
 

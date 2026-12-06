@@ -45,7 +45,6 @@ for (const collection of collections) {
     const data = parsed.data || {};
 
     if (isExplicitlyDisabled(data.autoSummary) || data.publishStatus === "draft") continue;
-    if (collection.kind === "social" && data.contentType !== "embed" && data.autoSummary !== true && data.autoSummary !== "true") continue;
 
     const needsTitle = needsGeneratedTitle(data);
     const needsSummary = regenerate || (collection.kind === "photography" ? !cleanString(data.summary) : !hasGeneratedBlock(parsed.content));
@@ -222,11 +221,7 @@ function buildTitlePrompt(data, metrics, platformContext, kind) {
   const contextLines = kind === "photography"
     ? [
         `Photography type: ${data.photographyType || ""}`,
-        data.venue ? `Venue: ${data.venue}` : "",
-        data.client ? `Client: ${data.client}` : "",
-        Array.isArray(data.services) && data.services.length > 0 ? `Services: ${data.services.join(", ")}` : "",
-        Array.isArray(data.tags) && data.tags.length > 0 ? `Tags: ${data.tags.join(", ")}` : "",
-        data.description ? `Existing description: ${data.description}` : ""
+        data.client ? `Client: ${data.client}` : ""
       ]
     : [
         `Category: ${data.socialCategory || ""}`,
@@ -274,11 +269,7 @@ function buildPrompt(data, metrics, platformContext, kind) {
   const contextLines = kind === "photography"
     ? [
         `Photography type: ${data.photographyType || ""}`,
-        data.venue ? `Venue: ${data.venue}` : "",
-        data.client ? `Client: ${data.client}` : "",
-        Array.isArray(data.services) && data.services.length > 0 ? `Services: ${data.services.join(", ")}` : "",
-        Array.isArray(data.tags) && data.tags.length > 0 ? `Tags: ${data.tags.join(", ")}` : "",
-        data.description ? `Existing description: ${data.description}` : ""
+        data.client ? `Client: ${data.client}` : ""
       ]
     : [
         `Category: ${data.socialCategory || ""}`,

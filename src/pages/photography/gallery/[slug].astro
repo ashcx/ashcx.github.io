@@ -4,7 +4,7 @@ import BaseLayout from "@layouts/BaseLayout.astro";
 import BookingPrompt from "@components/BookingPrompt.astro";
 import JustifiedGallery from "@components/JustifiedGallery.astro";
 import WorkGrid from "@components/WorkGrid.astro";
-import { displayTitle, entrySlug, published, rankPhotographyForCategory, rankPhotographyForAll, splitHidden } from "@lib/content";
+import { displayTitle, entrySlug, published, rankPhotographyForCategory, rankPhotographyForAll } from "@lib/content";
 import { getGalleryCover, getGalleryImages } from "@lib/gallery-images";
 
 export async function getStaticPaths() {
@@ -17,15 +17,15 @@ const photos = published(await getCollection("photography"));
 const others = photos.filter((photo) => entrySlug(photo) !== entrySlug(item));
 const sameType = rankPhotographyForCategory(others.filter((photo) => photo.data.photographyType === item.data.photographyType));
 const otherTypes = rankPhotographyForAll(others.filter((photo) => photo.data.photographyType !== item.data.photographyType));
-const related = splitHidden([...sameType, ...otherTypes], 2);
+const related = [...sameType, ...otherTypes].slice(0, 2);
 const slug = entrySlug(item);
 const title = displayTitle(item);
-const galleryImages = getGalleryImages(slug, item.data.images);
-const coverImage = getGalleryCover(slug, item.data.coverImage, item.data.images, item.data.coverImageIndex);
-const heroCover = getGalleryCover(slug, item.data.coverImage, item.data.images, item.data.coverImageIndex, "medium");
+const galleryImages = getGalleryImages(slug);
+const coverImage = getGalleryCover(slug, item.data.coverImageIndex);
+const heroCover = getGalleryCover(slug, item.data.coverImageIndex, "medium");
 ---
 
-<BaseLayout title={`${title} / Photography`} description={item.data.summary || item.data.description || "A photography gallery from Ash Chong."} active="photography" image={coverImage}>
+<BaseLayout title={`${title} / Photography`} description={item.data.summary || "A photography gallery from Ash Chong."} active="photography" image={coverImage}>
   <section class="page-hero photography-page-hero gallery-hero" aria-labelledby="gallery-title">
     {
       coverImage && (
@@ -36,21 +36,13 @@ const heroCover = getGalleryCover(slug, item.data.coverImage, item.data.images, 
     }
     <div class="gallery-hero-copy">
       <h1 id="gallery-title">{title}</h1>
-      <p>{item.data.description || item.data.summary || "A set of highlights from this event."}</p>
+      <p>{item.data.summary || "A set of highlights from this event."}</p>
     </div>
   </section>
 
   <section class="gallery-section">
     {galleryImages.length > 0 ? <JustifiedGallery title={title} images={galleryImages} /> : <p class="empty-gallery-note">No images found for this gallery yet.</p>}
     <div class="detail-body">
-      {
-        item.data.services.length > 0 && (
-          <>
-            <h2>What I delivered</h2>
-            <ul>{item.data.services.map((service) => <li>{service}</li>)}</ul>
-          </>
-        )
-      }
       {item.data.googlePhotosUrl && <a class="button button-dark" href={item.data.googlePhotosUrl}>View full gallery</a>}
     </div>
   </section>

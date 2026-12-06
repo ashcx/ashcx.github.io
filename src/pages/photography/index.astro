@@ -25,9 +25,9 @@ const photographyRows = [
 
 const photos = published(await getCollection("photography"));
 const allPhotos = rankPhotographyForAll(photos);
-const visibleCoverPhoto = allPhotos.find((photo) => !photo.data.hidden);
-const pageCover = visibleCoverPhoto
-  ? getGalleryCover(entrySlug(visibleCoverPhoto), visibleCoverPhoto.data.coverImage, visibleCoverPhoto.data.images, visibleCoverPhoto.data.coverImageIndex, "medium")
+const coverPhoto = allPhotos[0];
+const pageCover = coverPhoto
+  ? getGalleryCover(entrySlug(coverPhoto), coverPhoto.data.coverImageIndex, "medium")
   : "";
 const defaultPhotographyType = "all";
 const photographySections = [
@@ -68,7 +68,6 @@ const photographySections = [
   </section>
 
   <section class="gallery-index-section photography-browser" aria-label="Photography galleries">
-    <div class="curation-view-label" aria-hidden="true">Curation view</div>
     <div class="photography-tabs" role="tablist" aria-label="Photography categories">
       {
         photographySections.map((section) => (

@@ -145,24 +145,12 @@ const { html, platform, variant = "content" } = Astro.props;
     visibilityObserver.observe(root, { attributes: true, attributeFilter: ["hidden"], subtree: true })
   );
 
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) void activate(entry.target as HTMLElement);
-      });
-    }, { rootMargin: "800px 0px" });
-    roots.forEach((root) => observer.observe(root));
-  } else {
-    // Older browsers still get embeds; hidden cards wait until revealed.
-    const reveal = () => roots.forEach((root) => {
-      if (root.getClientRects().length) void activate(root);
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) void activate(entry.target as HTMLElement);
     });
-    requestAnimationFrame(reveal);
-    const observer = new MutationObserver(reveal);
-    document.querySelectorAll("[data-progressive-list]").forEach((root) =>
-      observer.observe(root, { attributes: true, attributeFilter: ["hidden"], subtree: true })
-    );
-  }
+  }, { rootMargin: "800px 0px" });
+  roots.forEach((root) => observer.observe(root));
 </script>
 
 <style>

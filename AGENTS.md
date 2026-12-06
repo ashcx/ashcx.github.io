@@ -2,9 +2,8 @@
 
 ## Overview
 
-This is an Astro 5 static portfolio site for photography, social-content work,
-and data projects. It uses MDX and deploys to GitHub Pages; there is no backend
-or database. Content, images, and generated gallery metadata are file-based.
+This is an Astro 5 static portfolio site for photography and social-content work.
+It uses MDX and deploys to GitHub Pages; there is no backend or database. Content, images, and generated gallery metadata are file-based.
 
 ## Where changes belong
 
@@ -15,14 +14,13 @@ or database. Content, images, and generated gallery metadata are file-based.
   and section visibility in `src/lib/site.ts`.
 - `src/content.config.ts` — Astro content collection schemas and allowed values.
 - `src/content/photography/` — gallery metadata; filename determines its slug.
-- `src/content/content-work/`, `data-projects/`, `testimonials/` — MD/MDX content
+- `src/content/content-work/`, `testimonials/` — MD/MDX content
   for the corresponding sections.
 - `scripts/` — gallery import, AI copy generation, and content validation.
 - `public/images/` — served image assets. Gallery derivatives live in
   `public/images/galleries/<slug>/`.
 - `public/media/` — service images, grouped social clips and posters, and film posters.
 - `src/styles/global.css` — the shared stylesheet imported by the base layout.
-- `docs/assets/` — asset provenance and export instructions.
 - `inbox/galleries/` — local source photos and `gallery.md` input for the gallery
   importer; it is intentionally untracked.
 
@@ -51,7 +49,7 @@ script is configured.
   archived entries are excluded from published lists.
 - Photography uses `corporate-private-events`, `stage-work`, `photoshoot`, or
   `wedding-rom`. `featuredRank` and `categoryRank` must be positive; lower
-  values appear first. `hidden: true` keeps a gallery out of normal listings.
+  values appear first.
 - File names determine content slugs and routes. Do not rely on a frontmatter
   `slug` override.
 - Published galleries are sorted by `featuredRank` in the **All** tab and by
@@ -61,8 +59,7 @@ script is configured.
   order). There is no date sorting. The category filters only hide/show that same
   order. The homepage Social media section shows the entry named in
   `leadSlug` first, then a Corporate and a Lifestyle entry: the one named by
-  that category's `slug` in the component, else the top-liked. Use
-  `featured: true` only for the optional content case-study block.
+  that category's `slug` in the component, else the top-liked.
 - Use existing helpers (`published`, ranking functions, gallery-image helpers)
   instead of duplicating filtering, sorting, or manifest parsing in pages.
 - Keep client JavaScript minimal and scoped; most rendering is static Astro.
@@ -86,7 +83,7 @@ galleries, and the interactive prompt lets the user select another source
 photo. Existing values are preserved. If an existing file has no selection,
 the importer reuses the current generated gallery value when available and
 otherwise adds `1`. Other optional metadata includes `title`,
-`photographyType`, `publishStatus`, `hidden`, `client`, and `googlePhotosUrl`.
+`photographyType`, `publishStatus`, `client`, and `googlePhotosUrl`.
 
 The importer generates 480px thumbnails and large images up to 2550px on the
 long edge, names them by their natural-sort source order, and records source
@@ -111,11 +108,10 @@ use `OPENAI_MODEL` (default `gpt-6.1-terra`) and
 `OPENAI_REASONING_EFFORT` (default `low`); never commit these values or the key.
 
 `npm run social-copy` scans photography and social-content Markdown/MDX files.
-It skips `autoSummary: false` and drafts; social case studies run only when
-`autoSummary: true` (embed entries run by default). It does not separately skip
+It skips `autoSummary: false` and drafts. It does not separately skip
 archived entries. It generates a title only when there is no non-placeholder
 human `title`; a human title is never replaced. It uses `guidedContext` as the
-primary source, with relevant frontmatter (client, type/platform, services/tags,
+primary source, with relevant frontmatter (client, type/platform, services,
 captions, metrics, and existing text) as context.
 For photography it writes 2–3 sentences (30–55 words) to frontmatter `summary`.
 For social embed entries it writes the same style of portfolio copy between

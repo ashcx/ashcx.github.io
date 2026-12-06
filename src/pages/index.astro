@@ -6,7 +6,7 @@ import HomeServiceLinks from "@components/HomeServiceLinks.astro";
 import HomeSocialHighlights from "@components/HomeSocialHighlights.astro";
 import TestimonialsSection from "@components/TestimonialsSection.astro";
 import WorkGrid from "@components/WorkGrid.astro";
-import { entrySlug, published, rankContentWork, rankPhotographyForAll, splitHidden } from "@lib/content";
+import { entrySlug, published, rankContentWork, rankPhotographyForAll } from "@lib/content";
 import type { PhotographyEntry } from "@lib/content";
 import { getGalleryCover, getGalleryImages, getHomePortraitCover, getMediumPortraitImages } from "@lib/gallery-images";
 import type { GalleryImage } from "@lib/gallery-images";
@@ -14,13 +14,12 @@ import EventFilmFeature from "@components/EventFilmFeature.astro";
 import { featuredEventFilm, sections } from "@lib/site";
 
 const photos = published(await getCollection("photography"));
-const contentItems = rankContentWork(await getCollection("content-work"));
+const socialHighlights = rankContentWork(await getCollection("content-work"));
 const allRankedPhotos = rankPhotographyForAll(photos);
-const homepageWorkItems = splitHidden(allRankedPhotos, 2);
-const socialHighlights = contentItems.filter((item) => item.data.contentType === "embed");
+const homepageWorkItems = allRankedPhotos.slice(0, 2);
 
 const corporateCoverUrl = (photo: PhotographyEntry) =>
-  getGalleryCover(entrySlug(photo), photo.data.coverImage, photo.data.images, photo.data.coverImageIndex, "medium");
+  getGalleryCover(entrySlug(photo), photo.data.coverImageIndex, "medium");
 
 // Carousel landscape sources: cover images in a curated order (up to 5).
 const landscapeCoverSlugs = [
@@ -50,7 +49,7 @@ const walkingTourEntry = photos.find((candidate) => entrySlug(candidate) === wal
 const portraitsBySource = new Map<string, GalleryImage[]>();
 for (const slug of portraitSourceSlugs) {
   const entry = photos.find((candidate) => entrySlug(candidate) === slug);
-  portraitsBySource.set(slug, entry ? getMediumPortraitImages(slug, entry.data.images, 5) : []);
+  portraitsBySource.set(slug, entry ? getMediumPortraitImages(slug, 5) : []);
 }
 const portraitImages: GalleryImage[] = [];
 const portraitTarget = walkingTourEntry ? 4 : 5;
@@ -64,7 +63,7 @@ for (let index = 0; index < portraitRounds && portraitImages.length < portraitTa
 }
 
 if (walkingTourEntry) {
-  const walkingTourImages = getGalleryImages(walkingTourSlug, walkingTourEntry.data.images);
+  const walkingTourImages = getGalleryImages(walkingTourSlug);
   const secondLast = walkingTourImages[walkingTourImages.length - 2];
   if (secondLast) portraitImages.push(secondLast);
 }
@@ -75,9 +74,9 @@ const carouselSlides = portraitImages.slice(0, 5).map((image, index) => ({
   alt: "Featured portfolio image"
 }));
 
-const visibleCoverPhoto = allRankedPhotos.find((photo) => !photo.data.hidden);
-const pageCover = visibleCoverPhoto
-  ? getHomePortraitCover(entrySlug(visibleCoverPhoto), visibleCoverPhoto.data.images)
+const coverPhoto = allRankedPhotos[0];
+const pageCover = coverPhoto
+  ? getHomePortraitCover(entrySlug(coverPhoto))
   : "";
 const ogImage = carouselSlides[0]?.portrait || pageCover;
 ---
@@ -188,7 +187,7 @@ const ogImage = carouselSlides[0]?.portrait || pageCover;
 
   {sections.video && (
     <section id="event-video" class="home-section home-event-film" aria-labelledby="home-event-film-title">
-      <EventFilmFeature {...featuredEventFilm} id="home-event-film-title" loading="lazy" exploreUrl="/videography/" />
+      <EventFilmFeature {...featuredEventFilm} id="home-event-film-title" exploreUrl="/videography/" />
     </section>
   )}
 

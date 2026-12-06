@@ -10,7 +10,6 @@ interface Props {
   titleLineTwo: string;
   description: string;
   id?: string;
-  loading?: "eager" | "lazy";
   exploreUrl?: string;
 }
 
@@ -23,7 +22,6 @@ const {
   titleLineTwo,
   description,
   id = "event-film-title",
-  loading = "lazy",
   exploreUrl
 } = Astro.props;
 
@@ -41,7 +39,7 @@ const embedUrl = youtubeEmbedUrl(videoId);
   </div>
 
   <div class="event-film-media">
-    <img src={posterUrl} alt={`${title} ${titleLineTwo} event film still`} loading={loading} />
+    <img src={posterUrl} alt={`${title} ${titleLineTwo} event film still`} loading="lazy" />
     <button class="event-film-trigger" type="button" data-event-film-trigger aria-label={`Play ${title} ${titleLineTwo} event film`}>
       <span class="event-film-play" aria-hidden="true"><span></span></span>
     </button>

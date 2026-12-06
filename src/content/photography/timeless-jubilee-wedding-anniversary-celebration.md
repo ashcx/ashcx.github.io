@@ -1,7 +1,4 @@
 ---
-# photographyType choices: corporate-private-events | stage-work | photoshoot | wedding-rom
-# hidden: true keeps this gallery out of home/photography listings unless ?hidden=1 is in the URL
-# coverImageIndex: N picks the Nth image (1-based); negative values count from the end as the cover instead of the first
 title: Timeless Jubilee Wedding Anniversary Celebration
 date: 2026-07-31
 photographyType: wedding-rom
@@ -27,7 +24,6 @@ guidedContext: "Client and shoot: a married couple celebrating a major milestone
   with what the milestone means to this family, then connect it to the keepsake
   the gallery becomes. Do not describe it like a commercial event."
 googlePhotosUrl: https://photos.app.goo.gl/q7aUF1i7qua4iqVw9
-coverImage: /images/galleries/timeless-jubilee-wedding-anniversary-celebration/image-001-large.webp
 ---
 
 
