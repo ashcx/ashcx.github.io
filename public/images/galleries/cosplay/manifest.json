@@ -1,5 +1,23 @@
 {
-  "generatedAt": "2026-11-01T14:58:20.095Z",
+  "generatedAt": "2026-12-06T07:19:13.516Z",
+  "encoding": {
+    "thumb": {
+      "longEdge": 480,
+      "quality": 65,
+      "maxBytes": 614400
+    },
+    "large": {
+      "longEdge": 2550,
+      "quality": 75,
+      "maxBytes": 563200
+    },
+    "medium": {
+      "longEdge": 1152,
+      "quality": 80,
+      "maxBytes": 133120,
+      "effort": 6
+    }
+  },
   "sourceFiles": [
     {
       "name": "2023-08-21_12-33-05_UTC.jpg",
