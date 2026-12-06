@@ -10,14 +10,14 @@ import { photographyTypeLabels, photographyTypes } from "@lib/content-values.mjs
 import { getFirstCover } from "@lib/gallery-images";
 import { rankPhotographyForAll, rankPhotographyForCategory } from "@lib/content";
 import { getBriefUrl } from "@lib/enquiries";
-import { pricing } from "@lib/site";
+import { pricing, terms } from "@lib/site";
 
 const photographyRows = [
   { label: "Half-day coverage", value: `From $${pricing.photography.halfDay.toLocaleString("en-SG")}.` },
   { label: "Full-day coverage", value: `From $${pricing.photography.fullDay.toLocaleString("en-SG")}.` },
   { label: "Your quote", value: "Pricing depends on the coverage duration and requirements. We’ll agree the hours and deliverables before booking." },
   { label: "Photographs", value: "The number of edited photographs varies with the length and programme of the event. We’ll discuss the expected delivery when agreeing your coverage." },
-  { label: "Turnaround", value: "Event galleries are delivered within 3–5 business days. Delivery within 1 business day or on the same day may be available by arrangement. Let’s discuss what you need before booking." },
+  { label: "Turnaround", value: `${terms.turnaround.photography} ${terms.rushDelivery}` },
   { label: "Booking ahead", value: "If you can, enquire at least 2 weeks ahead, especially for weekends and peak-season dates." },
   { label: "Usage", value: "Images are yours to use for marketing, recaps, and future promotion." }
 ];

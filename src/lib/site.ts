@@ -55,6 +55,15 @@ export const pricing = {
   }
 };
 
+export const terms = {
+  turnaround: {
+    photography: "Event galleries are delivered within 3 business days.",
+    video: "Event video is delivered within 3 business days.",
+    content: "A single video is delivered within 3 business days of filming."
+  },
+  rushDelivery: "Delivery within 1 business day or on the same day may be available by arrangement. Let’s discuss what you need before booking."
+};
+
 // Master switch: flip a section to `false` to hide it from the navbar, footer
 // sitemap, home page, and sitemap.xml. The page itself still resolves if
 // visited directly (soft-hide), so no routing changes are needed.
