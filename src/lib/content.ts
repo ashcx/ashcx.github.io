@@ -6,9 +6,16 @@ export type ContentWorkEntry = CollectionEntry<"content-work">;
 type PhotographyType = PhotographyEntry["data"]["photographyType"];
 
 export function published<T extends { data: { publishStatus?: string; date?: Date } }>(items: T[]) {
-  return items
-    .filter((item) => item.data.publishStatus !== "draft" && item.data.publishStatus !== "archived")
-    .sort((a, b) => safeDate(b.data.date).getTime() - safeDate(a.data.date).getTime());
+  return isPublished(items).sort((a, b) => safeDate(b.data.date).getTime() - safeDate(a.data.date).getTime());
+}
+
+// Social content is ordered by its `rank` (lower first), like the photography galleries.
+export function rankContentWork(items: ContentWorkEntry[]) {
+  return sortByRank(isPublished(items), "rank");
+}
+
+function isPublished<T extends { data: { publishStatus?: string } }>(items: T[]) {
+  return items.filter((item) => item.data.publishStatus !== "draft" && item.data.publishStatus !== "archived");
 }
 
 // Keeps a visible-count guarantee for capped lists: takes `limit` non-hidden items,
@@ -69,7 +76,7 @@ function cleanTitle(value: unknown) {
   return typeof value === "string" && value.trim() ? value.trim() : "";
 }
 
-function sortByRank(items: PhotographyEntry[], rankKey: "featuredRank" | "categoryRank") {
+function sortByRank<K extends string, T extends { data: Record<K, number> }>(items: T[], rankKey: K) {
   return items
     .map((item, originalIndex) => ({ item, originalIndex }))
     .sort((a, b) => {

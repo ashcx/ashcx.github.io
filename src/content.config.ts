@@ -48,6 +48,11 @@ const rankNumber = z.preprocess((value) => {
   const number = Number(value);
   return Number.isFinite(number) && number > 0 ? number : 10;
 }, z.number().positive().default(10));
+// Social-content order: lower numbers appear first; unranked entries sort last.
+const socialRank = z.preprocess((value) => {
+  const number = Number(value);
+  return Number.isFinite(number) && number > 0 ? number : 1000;
+}, z.number().positive().default(1000));
 
 const imageSchema = z.object({
   thumb: stringOrDefault(""),
@@ -118,7 +123,7 @@ const contentWork = defineCollection({
   schema: z.object({
     title: optionalString,
     generatedTitle: optionalString,
-    date: looseDate.default(new Date(0)),
+    rank: socialRank,
     contentType,
     platform: contentPlatform,
     socialCategory,

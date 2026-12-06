@@ -189,7 +189,15 @@ async function validateDataProjects() {
 
 async function validateContentWork() {
   const items = await readContentFiles("content-work", [".md", ".mdx"]);
+  const seenRanks = new Map();
   for (const item of items) {
+    if (!hasPositiveNumber(item.data.rank)) {
+      warn(`Content item "${item.file}" has no valid rank; it will be listed after ranked items.`);
+    } else if (seenRanks.has(Number(item.data.rank))) {
+      warn(`Content items "${seenRanks.get(Number(item.data.rank))}" and "${item.file}" share rank ${item.data.rank}; ties keep collection order.`);
+    } else {
+      seenRanks.set(Number(item.data.rank), item.file);
+    }
     if (!item.data.title && !item.data.generatedTitle && !item.data.guidedContext) {
       warn(`Content item "${item.file}" has no title, generatedTitle, or guidedContext; filename fallback will be used.`);
     }
