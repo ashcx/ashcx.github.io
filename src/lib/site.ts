@@ -1,19 +1,9 @@
-const whatsappMessage = `Hi Ash, I’d like to enquire about a project.
-
-Service needed:
-Date or timeframe:
-Location:
-Requirements:
-
-Could you let me know your availability?`;
-
 export const site = {
   name: "Ash Chong",
   title: "Event Photography & Social Content | Ash Chong",
   description:
     "Corporate event photography and social media content for businesses and brands in Singapore, from large conferences to small studio launches.",
-  whatsapp: "+65 8927 1158",
-  whatsappUrl: `https://api.whatsapp.com/send/?phone=6589271158&text=${encodeURIComponent(whatsappMessage)}&type=phone_number&app_absent=0`
+  whatsapp: "+65 8927 1158"
 };
 
 export const featuredEventFilm = {
