@@ -21,18 +21,18 @@ import { getWhatsAppUrl } from "@lib/enquiries";
       </figure>
     </header>
   </section>
+
+  <script>
+    const whatsappLink = document.querySelector<HTMLAnchorElement>("[data-contact-whatsapp]");
+    const requestedService = new URLSearchParams(window.location.search).get("service");
+
+    if (whatsappLink && requestedService === "photography" && whatsappLink.dataset.photographyHref) {
+      whatsappLink.href = whatsappLink.dataset.photographyHref;
+    } else if (whatsappLink && requestedService === "video" && whatsappLink.dataset.videoHref) {
+      whatsappLink.href = whatsappLink.dataset.videoHref;
+    }
+  </script>
 </BaseLayout>
-
-<script>
-  const whatsappLink = document.querySelector<HTMLAnchorElement>("[data-contact-whatsapp]");
-  const requestedService = new URLSearchParams(window.location.search).get("service");
-
-  if (whatsappLink && requestedService === "photography" && whatsappLink.dataset.photographyHref) {
-    whatsappLink.href = whatsappLink.dataset.photographyHref;
-  } else if (whatsappLink && requestedService === "video" && whatsappLink.dataset.videoHref) {
-    whatsappLink.href = whatsappLink.dataset.videoHref;
-  }
-</script>
 
 <style>
   .contact-page { max-width: 1040px; padding: clamp(74px, 11vw, 140px) 0 96px; text-align: left; }

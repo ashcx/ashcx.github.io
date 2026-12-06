@@ -111,30 +111,30 @@ const eventFilms = [
 
   <BookingProcess />
   <BookingPrompt variant="video" />
+
+  <script>
+    import { playYouTubeFrame } from "@lib/youtube-player";
+
+    document.querySelectorAll("[data-video-player]").forEach((player) => {
+      const button = player.querySelector("[data-video-play]");
+      const embedUrl = player.getAttribute("data-embed-url");
+
+      if (!button || !embedUrl) return;
+
+      button.addEventListener("click", () => {
+        const frame = document.createElement("iframe");
+        frame.title = button.getAttribute("aria-label")?.replace(/^Play /, "") || "Event film";
+        frame.loading = "lazy";
+        frame.allow = "autoplay; encrypted-media; picture-in-picture";
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = "strict-origin-when-cross-origin";
+        player.replaceChildren(frame);
+        player.setAttribute("data-loaded", "true");
+        playYouTubeFrame(frame, embedUrl);
+      }, { once: true });
+    });
+  </script>
 </BaseLayout>
-
-<script>
-  import { playYouTubeFrame } from "@lib/youtube-player";
-
-  document.querySelectorAll("[data-video-player]").forEach((player) => {
-    const button = player.querySelector("[data-video-play]");
-    const embedUrl = player.getAttribute("data-embed-url");
-
-    if (!button || !embedUrl) return;
-
-    button.addEventListener("click", () => {
-      const frame = document.createElement("iframe");
-      frame.title = button.getAttribute("aria-label")?.replace(/^Play /, "") || "Event film";
-      frame.loading = "lazy";
-      frame.allow = "autoplay; encrypted-media; picture-in-picture";
-      frame.allowFullscreen = true;
-      frame.referrerPolicy = "strict-origin-when-cross-origin";
-      player.replaceChildren(frame);
-      player.setAttribute("data-loaded", "true");
-      playYouTubeFrame(frame, embedUrl);
-    }, { once: true });
-  });
-</script>
 
 <style>
   .video-page-hero.page-hero {
