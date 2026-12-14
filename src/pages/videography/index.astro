@@ -10,22 +10,22 @@ import { youtubeEmbedUrl } from "@lib/youtube";
 ---
 
 <BaseLayout
-  title="Event Videography Singapore | Ash Chong"
-  description="Highlight films, interviews, and full speech recordings for conferences, company gatherings, and private celebrations in Singapore."
+  title="Videography Singapore | Ash Chong"
+  description="Professional videography in Singapore — highlight films, interviews, and full-length recordings for conferences, corporate events, and private celebrations."
   active="video"
   fullTitle
   image={featuredEventFilm.posterUrl}
 >
-  <PageHero id="video-page-title" class="video-page-hero" eyebrow="Event video" title="Highlight films, interviews, and speeches">
-    <p>Video coverage for conferences, company gatherings, and private celebrations in Singapore.</p>
+  <PageHero id="video-page-title" class="video-page-hero" eyebrow="Videography" title="Professional videography for events and brand stories">
+    <p>Highlight films, interviews, and full-length recordings for conferences, company gatherings, and private celebrations in Singapore.</p>
   </PageHero>
 
-  <section class="video-work" aria-label="Featured event film">
+  <section class="video-work" aria-label="Featured film">
     <div class="video-work-inner">
       <EventFilmFeature {...featuredEventFilm} id="ecom-north-film-title" />
 
       <div class="video-film-context">
-        <h2>My role</h2>
+        <h2>Role and approach</h2>
         <p>I planned the coverage around the summit programme, then filmed the speakers, conversations, and atmosphere on the day. In the edit, I selected the moments that connected the sessions with the people in the room, shaping them into the finished highlight film. I handled the production from planning through to delivery.</p>
       </div>
     </div>
@@ -33,7 +33,7 @@ import { youtubeEmbedUrl } from "@lib/youtube";
 
   <section class="video-other-work" aria-labelledby="video-other-work-title">
     <div class="video-other-work-inner">
-      <h2 id="video-other-work-title">More event films</h2>
+      <h2 id="video-other-work-title">More films</h2>
       <ProgressiveList id="event-film-list" initialCount={4}>
       <div class="video-film-grid">
         {eventFilms.map((film) => (
@@ -62,7 +62,7 @@ import { youtubeEmbedUrl } from "@lib/youtube";
 
   <section class="video-scope" aria-labelledby="video-scope-title">
     <div class="video-scope-inner">
-      <h2 id="video-scope-title">What would you like to capture?</h2>
+      <h2 id="video-scope-title">Videography services</h2>
       <div class="video-service-grid">
         <article>
           <h3>Highlight films</h3>
@@ -73,7 +73,7 @@ import { youtubeEmbedUrl } from "@lib/youtube";
           <p>Conversations with speakers, guests, or your team.</p>
         </article>
         <article>
-          <h3>Full speech recordings</h3>
+          <h3>Full-length recordings</h3>
           <p>A complete recording of a presentation or speech for later viewing.</p>
         </article>
       </div>
@@ -98,7 +98,7 @@ import { youtubeEmbedUrl } from "@lib/youtube";
 
       button.addEventListener("click", () => {
         const frame = document.createElement("iframe");
-        frame.title = button.getAttribute("aria-label")?.replace(/^Play /, "") || "Event film";
+        frame.title = button.getAttribute("aria-label")?.replace(/^Play /, "") || "Film";
         frame.loading = "lazy";
         frame.allow = "autoplay; encrypted-media; picture-in-picture";
         frame.allowFullscreen = true;

@@ -10,7 +10,7 @@ export const featuredEventFilm = {
   videoId: "BefG_TBCul0",
   posterUrl: "/media/films/airwallex-ecom-north/poster.webp",
   linkedinUrl: "https://www.linkedin.com/feed/update/urn:li:activity:7493109029649645568/",
-  label: "Featured event film",
+  label: "Featured film",
   title: "Airwallex x Ecom North.",
   titleLineTwo: "Built to Scale.",
   description:
@@ -82,7 +82,7 @@ export const pricing = {
 export const terms = {
   turnaround: {
     photography: "Event galleries are delivered within 3 business days.",
-    video: "Event video is delivered within 3 business days.",
+    video: "Films are delivered within 3 business days.",
     content: "A single video is delivered within 3 business days of filming."
   },
   rushDelivery: "Delivery within 1 business day or on the same day may be available by arrangement. Let’s discuss what you need before booking."
@@ -99,7 +99,7 @@ export const sections = {
 
 export const allNavItems = [
   { id: "photography", href: "/photography/", label: "Photography" },
-  { id: "video", href: "/videography/", label: "Event video" },
+  { id: "video", href: "/videography/", label: "Videography" },
   { id: "content", href: "/content/", label: "Social media" },
   { id: "contact", href: "/contact/", label: "Contact" }
 ] as const;

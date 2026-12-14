@@ -13,7 +13,7 @@ Could you let me know your availability?`;
 
 const serviceMessages: Record<EnquiryService, string> = {
   photography: `Hi Ash, I’d like to check your availability for photography.\n\nDate:\nVenue:\nEvent or shoot type:\nCoverage hours:\nRequirements:`,
-  video: `Hi Ash, I’d like to check your availability for event video coverage.\n\nDate:\nVenue:\nCoverage hours:\nIntended use:\nVideo requirements:`
+  video: `Hi Ash, I’d like to check your availability for videography coverage.\n\nDate:\nVenue:\nCoverage hours:\nIntended use:\nVideo requirements:`
 };
 
 export const getWhatsAppUrl = (service?: EnquiryService): string => {

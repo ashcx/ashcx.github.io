@@ -39,12 +39,12 @@ const embedUrl = youtubeEmbedUrl(videoId);
   </div>
 
   <div class="event-film-media">
-    <img src={posterUrl} alt={`${title} ${titleLineTwo} event film still`} loading="lazy" />
-    <button class="event-film-trigger" type="button" data-event-film-trigger aria-label={`Play ${title} ${titleLineTwo} event film`}>
+    <img src={posterUrl} alt={`${title} ${titleLineTwo} film still`} loading="lazy" />
+    <button class="event-film-trigger" type="button" data-event-film-trigger aria-label={`Play ${title} ${titleLineTwo} film`}>
       <span class="event-film-play" aria-hidden="true"><span></span></span>
     </button>
     <iframe
-      title={`${title} ${titleLineTwo} event film`}
+      title={`${title} ${titleLineTwo} film`}
       data-event-film-frame
       data-embed-url={embedUrl}
       loading="lazy"
@@ -56,7 +56,7 @@ const embedUrl = youtubeEmbedUrl(videoId);
 
   <div class="event-film-footer">
     {exploreUrl ? (
-      <a class="button event-film-link" href={exploreUrl}>Explore event video</a>
+      <a class="button event-film-link" href={exploreUrl}>Explore videography</a>
     ) : (
       <a class="button event-film-link" href={linkedinUrl} target="_blank" rel="noreferrer">
         View LinkedIn post
