@@ -1,5 +1,5 @@
 ---
-title: Cheryl's Anime Festival Asia (AFA) Cosplay Photoshoot
+title: Cheryl’s Anime Festival Asia (AFA) Cosplay Photoshoot
 date: 2026-07-31
 photographyType: photoshoot
 featuredRank: 13
@@ -9,9 +9,9 @@ coverImageIndex: 1
 summary: For a cosplayer, a strong portfolio set defines how the character is
   seen online. Cheryl’s AFA portraits give her clean, editorial images that hold
   up beyond the convention floor. She now has character-accurate photos ready to
-  lead her socials and cosplay portfolio.
-cardSummary: Polished character portraits for Cheryl's cosplay portfolio and
-  social media presence
+  lead her social media and cosplay portfolio.
+cardSummary: Polished character portraits for Cheryl’s cosplay portfolio and
+  social media presence.
 guidedContext: "Client and shoot: Cheryl, a cosplayer, photographed in full
   character costume during Anime Festival Asia (AFA), the region's biggest anime
   convention. The set is clean editorial portraits shot around the convention

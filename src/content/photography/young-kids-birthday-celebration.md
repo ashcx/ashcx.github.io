@@ -1,5 +1,5 @@
 ---
-title: Young Kids' Birthday Celebration
+title: Young Kids’ Birthday Celebration
 date: 2026-07-31
 photographyType: photoshoot
 featuredRank: 16
@@ -10,7 +10,7 @@ summary: The family marked a young child’s birthday with an ocean-themed
   celebration meant to hold onto how quickly early childhood passes. The gallery
   preserves the unposed moments, the gathered family, and the memories they will
   want to keep and share.
-cardSummary: Unposed family memories from an ocean themed birthday celebration
+cardSummary: Unposed family moments from an ocean-themed birthday celebration.
 guidedContext: "Client and event: a family celebrating their young children's
   birthday at an ocean-themed party. The gallery captures the kids in the moment
   (a toddler exploring the soft-play area, a child lost in a stream of bubbles)

@@ -1,5 +1,5 @@
 ---
-title: Lin Ying Chu's Summer Soiree Violin Recital
+title: Lin Ying Chu’s Summer Soiree Violin Recital
 date: 2026-07-31
 photographyType: corporate-private-events
 featuredRank: 8
@@ -7,10 +7,9 @@ categoryRank: 8
 publishStatus: published
 coverImageIndex: 1
 summary: Lin Ying Chu’s summer recital marked the term’s big milestone for her
-  young students and their families. The gallery holds that proud step on stage,
-  along with the celebrations after. It gives families keepsakes and gives her
-  studio a warm, credible preview for prospective parents.
-cardSummary: Young violinists performing, awaiting their turn, and celebrating with bouquets
+  young students and their families. The gallery captures that proud step on
+  stage, along with the bouquets and celebrations after.
+cardSummary: Young violinists performing, awaiting their turn, and celebrating with bouquets.
 guidedContext: "Client and event: Lin Ying Chu, a violin teacher, held a summer
   recital for her young students. The gallery shows the children performing and
   waiting their turn, a girl in a formal gown holding her violin, and the

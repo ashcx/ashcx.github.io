@@ -8,9 +8,9 @@ publishStatus: published
 coverImageIndex: 1
 summary: This photoshoot leans into the bond fans follow between Gojo and Geto
   from the fan-favourite anime Jujutsu Kaisen. Shot from golden hour into night,
-  it gives the pair a cinematic character set for socials that feels rooted in
-  the fandom.
-cardSummary: A cinematic character set exploring Gojo and Geto's bond from
+  it gives the pair a cinematic character set for social media that feels rooted
+  in the fandom.
+cardSummary: A cinematic character set exploring Gojo and Geto’s bond from
   golden hour into night.
 guidedContext: 'Client and shoot: two cosplayers portraying the "Satosugu"
   pairing (Satoru Gojo and Suguru Geto from Jujutsu Kaisen), shot on location at

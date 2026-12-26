@@ -1,8 +1,8 @@
 export const site = {
   name: "Ash Chong",
-  title: "Event Photography & Social Content | Ash Chong",
+  title: "Event Photography & Video | Ash Chong",
   description:
-    "Corporate event photography and social media content for businesses and brands in Singapore, from large conferences to small studio launches.",
+    "Corporate event photography and short-form video for businesses and brands in Singapore, from large conferences to small studio launches.",
   whatsapp: "+65 8927 1158"
 };
 
@@ -11,7 +11,7 @@ export const featuredEventFilm = {
   posterUrl: "/media/films/airwallex-ecom-north/poster.webp",
   linkedinUrl: "https://www.linkedin.com/feed/update/urn:li:activity:7493109029649645568/",
   label: "Featured film",
-  title: "Airwallex x Ecom North.",
+  title: "Airwallex × Ecom North.",
   titleLineTwo: "Built to Scale.",
   description:
     "A highlight film from the Airwallex × Ecom North Singapore Summit, bringing together speaker sessions, conversations, and moments from the event."
@@ -21,23 +21,23 @@ export const eventFilms: { id: string; title: string; description: string; capti
   {
     id: "lsoooJVGEOg",
     title: "From Vision to Operations",
-    description: "A recap of Resorts World Sentosa and Honeywell Technologies' media showcase on using big data, AI, and intelligent systems to optimize building energy and cooling.",
+    description: "A recap of Resorts World Sentosa and Honeywell Technologies’ media showcase on using big data, AI, and intelligent systems to optimise building energy and cooling.",
     captions: true
   },
   {
     id: "LffdpeBkFVk",
     title: "Beyond Borders",
-    description: "An event recap featuring voices from Airwallex, SleekFlow, and ReturnHelper, alongside conversations from the e-commerce community."
+    description: "An event recap with speakers from Airwallex, SleekFlow, and ReturnHelper, plus conversations from the e-commerce community."
   },
   {
     id: "BEXo0-zZhT4",
     title: "7 Years Young: A Birthday Highlight Film",
-    description: "A same-day edit of a KPop Demon Hunters themed birthday party for a 7-year-old, filmed and edited on the day of the celebration. A fast-turnaround example for families and hosts who want the film while the party is still fresh."
+    description: "A K-pop Demon Hunters–themed birthday party for a 7-year-old, filmed and edited on the day. A fast-turnaround example for families and hosts who want the film while the party is still fresh."
   },
   {
     id: "SHuhZGxQrjg",
     title: "The Retail Growth Playbook",
-    description: "A recap of the Airwallex and Singapore Retailers Association session on retail growth beyond Singapore, combining speaker perspectives with footage from the event."
+    description: "A recap of the Airwallex and Singapore Retailers Association session on retail growth beyond Singapore, blending speaker insights with event footage."
   }
 ];
 
@@ -81,11 +81,11 @@ export const pricing = {
 
 export const terms = {
   turnaround: {
-    photography: "Event galleries are delivered within 3 business days.",
-    video: "Films are delivered within 3 business days.",
+    photography: "Event galleries are delivered within 3 business days of the event.",
+    video: "Films are delivered within 3 business days of filming.",
     content: "A single video is delivered within 3 business days of filming."
   },
-  rushDelivery: "Delivery within 1 business day or on the same day may be available by arrangement. Let’s discuss what you need before booking."
+  rushDelivery: "Delivery within 1 business day or on the same day may be available by arrangement."
 };
 
 // Master switch: flip a section to `false` to hide it from the navbar, footer

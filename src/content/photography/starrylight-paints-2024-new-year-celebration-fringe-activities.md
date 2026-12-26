@@ -7,11 +7,10 @@ categoryRank: 5
 publishStatus: published
 coverImageIndex: 1
 summary: Starrylight Atelier turned a public New Year celebration into a live
-  showcase for its face and body art. The gallery captures the skill, speed, and
-  delight that organizers want from a crowd-facing activation. It gives
-  Starrylight Atelier real event proof to share when the next booking comes up.
-cardSummary: Live face painting and UV art activation, building portfolio proof
-  for future event bookings.
+  showcase for its face and body art. The gallery captures the artists at work,
+  the glow of the UV art, and the crowd’s reactions.
+cardSummary: Live face painting and UV art activation, photographed for the
+  artist’s portfolio and bookings.
 guidedContext: "Client and event: Starrylight Paints, a face and body painting
   business, ran activity booths as part of a public New Year celebration. The
   gallery shows their artists at work: face-painting and gem art on children,

@@ -8,10 +8,9 @@ publishStatus: published
 coverImageIndex: 1
 summary: H+AI’s AI Festival was built to make women in tech feel seen and
   connected. The gallery captures a room that was genuinely engaged, from
-  registration through the speaker sessions. It gives H+AI clear proof to share
-  with sponsors and invite the next round of speakers and attendees.
-cardSummary: Engaged women exploring AI and tech through discussions and speaker
-  sessions in a coworking space.
+  registration through the speaker sessions and discussions in between.
+cardSummary: Women exploring AI through discussions and speaker sessions in a
+  coworking space.
 guidedContext: "Client and event: H+AI, a festival focused on empowering women
   in technology, held in a modern co-working space. The day ran across a
   welcoming registration desk, small-group discussions over lunch, and speaker

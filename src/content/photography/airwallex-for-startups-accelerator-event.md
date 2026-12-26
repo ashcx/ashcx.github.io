@@ -7,11 +7,10 @@ categoryRank: 3
 publishStatus: published
 coverImageIndex: -11
 summary: Airwallex’s Startups Accelerator brought founders and international VC
-  leaders together to examine how agentic AI is reshaping finance. The gallery
-  gives Airwallex a clear record of the conversations behind its startup
-  community and future partnerships.
-cardSummary: Founders and international VC leaders discussing agentic AI in
-  finance at Airwallex HQ.
+  leaders together to examine how AI is reshaping finance. The gallery captures
+  the conversations and connections behind its startup community.
+cardSummary: Founders and international VC leaders discussing AI in finance at
+  Airwallex HQ.
 guidedContext: Airwallex for Startups Accelerator Event. a private event where
   business builders, prominent VC members from different countries, and startup
   founders come together to talk business and the impact of agentic AI on

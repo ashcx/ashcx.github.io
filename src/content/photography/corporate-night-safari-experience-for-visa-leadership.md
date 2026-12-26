@@ -8,12 +8,10 @@ categoryRank: 3
 publishStatus: published
 coverImageIndex: 1
 summary: Visa brought its leadership team and guests together for a private
-  night safari, choosing shared experience over a boardroom setting. The evening
-  gave senior relationships a memorable way to connect in person. The gallery
-  gives Visa a discreet record for recaps, thank-you notes, and future
-  invitations.
-cardSummary: Visa leadership building relationships through shared experiences,
-  with images for recaps and future invitations.
+  Night Safari instead of a boardroom session. The gallery captures the
+  evening’s quieter moments and the group sharing the experience together.
+cardSummary: Visa leadership and guests on a private Night Safari, photographed
+  for recaps and invitations.
 guidedContext: "Client and event: Visa hosted its leadership team and guests at
   a private after-dark night safari, an experiential evening built to thank and
   connect with people in person rather than in a boardroom. The evening moved

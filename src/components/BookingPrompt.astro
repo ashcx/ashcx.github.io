@@ -7,7 +7,7 @@ const { variant } = Astro.props;
 const copy = variant === "photoshoot"
   ? {
       heading: "Planning a photoshoot?",
-      paragraph: "Tell me what you have in mind and when you'd like to shoot."
+      paragraph: "Tell me what you have in mind and when you’d like to shoot."
     }
   : variant === "photography"
   ? {
@@ -15,8 +15,8 @@ const copy = variant === "photoshoot"
       paragraph: "Tell me your date, venue, and coverage requirements."
     }
   : {
-      heading: "Planning a videography project?",
-      paragraph: "Tell me your date, venue, and what you want the finished video to cover."
+      heading: "Planning a video for an event or brand?",
+      paragraph: "Tell me your date, venue, and what you need the finished video to cover."
     };
 const contactUrl = `/contact/?service=${variant === "video" ? "video" : "photography"}`;
 ---

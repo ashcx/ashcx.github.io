@@ -4,11 +4,11 @@ import WhatsAppIcon from "@components/WhatsAppIcon.astro";
 import { getWhatsAppUrl } from "@lib/enquiries";
 ---
 
-<BaseLayout title="Contact" description="Contact Ash for event photography, videography, and social media content enquiries in Singapore." active="contact">
+<BaseLayout title="Contact | Ash Chong" fullTitle description="Contact Ash for event photography, videography, and short-form video enquiries in Singapore." active="contact">
   <section class="contact-page" aria-labelledby="contact-title">
     <header class="contact-intro">
       <h1 id="contact-title">Let’s work together</h1>
-      <p class="contact-lede">Message me about photography, video, or social media content.</p>
+      <p class="contact-lede">Message me about photography, videography, or social media videos.</p>
       <div class="contact-whatsapp">
         <a class="button whatsapp-cta" href={getWhatsAppUrl()} data-contact-whatsapp data-photography-href={getWhatsAppUrl("photography")} data-video-href={getWhatsAppUrl("video")} target="_blank" rel="noreferrer">
           <WhatsAppIcon />
