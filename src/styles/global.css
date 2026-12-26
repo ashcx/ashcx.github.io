@@ -727,28 +727,6 @@ p {
   text-align: left;
 }
 
-.home-social-copy .home-social-metrics {
-  justify-content: center;
-  min-height: 52px;
-  margin: 0 0 12px;
-}
-
-.home-social-copy .home-social-metrics span {
-  align-items: center;
-  min-height: 48px;
-  padding-top: 0;
-  padding-bottom: 0;
-  line-height: 1;
-}
-
-.home-social-copy .home-social-metrics strong {
-  line-height: 1;
-}
-
-.home-social-copy .home-social-metrics.is-empty {
-  visibility: hidden;
-}
-
 .home-social-more {
   position: relative;
   z-index: 4;
@@ -1847,18 +1825,6 @@ html:has(.lightbox[open]) {
   .home-social-copy p {
     min-height: 0;
     margin-bottom: 24px;
-  }
-
-  .home-social-copy .home-social-metrics {
-    min-height: 0;
-    margin: 0 0 24px;
-    visibility: visible;
-  }
-
-  .home-social-copy .home-social-metrics span {
-    min-height: 0;
-    padding-top: 8px;
-    padding-bottom: 8px;
   }
 
   .content-embed-card:nth-child(even) .content-embed-window,

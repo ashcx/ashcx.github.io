@@ -127,18 +127,6 @@ function extractAiSummary(body: string) {
                 <div class="home-social-copy">
                   <h3>{title}</h3>
                   {description && <p>{description}</p>}
-                  <div
-                    class:list={["content-metrics", "home-social-metrics", { "is-empty": item.data.metrics.length === 0 }]}
-                    aria-label={`${title} metrics`}
-                    aria-hidden={item.data.metrics.length === 0 ? "true" : "false"}
-                  >
-                    {item.data.metrics.map((metric: ContentWorkEntry["data"]["metrics"][number]) => (
-                      <span>
-                        <strong>{metric.value}</strong>
-                        {metric.label}
-                      </span>
-                    ))}
-                  </div>
                   <a class="home-social-more" href={url}>
                     <span aria-hidden="true">+</span>
                     {category.moreLabel}
