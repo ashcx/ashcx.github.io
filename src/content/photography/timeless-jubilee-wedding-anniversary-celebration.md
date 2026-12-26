@@ -10,7 +10,7 @@ summary: A rare anniversary milestone brought this family together in Singapore.
   Tender portraits around the city landmarks honour the couple’s years side by
   side. The gallery leaves them and their daughters with heirloom images to keep
   and share for years.
-cardSummary: A family milestone, preserved in heirloom portraits with their grown daughters
+cardSummary: A family anniversary milestone, preserved in portraits with the couple and their grown daughters.
 guidedContext: "Client and shoot: a married couple celebrating a major milestone
   anniversary, photographed around Singapore landmarks (the Singapore Flyer, the
   Gardens by the Bay Supertrees). The gallery mixes tender portraits of the two

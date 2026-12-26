@@ -24,7 +24,7 @@ const coverImage = getGalleryCover(item);
 const heroCover = getGalleryCover(item, "medium");
 ---
 
-<BaseLayout title={`${title} / Photography`} description={item.data.summary || "A photography gallery from Ash Chong."} active="photography" image={coverImage}>
+<BaseLayout title={`${title} | Photography | Ash Chong`} fullTitle description={item.data.summary || "A photography gallery from Ash Chong."} active="photography" image={coverImage}>
   <section class="page-hero photography-page-hero gallery-hero" aria-labelledby="gallery-title">
     {
       coverImage && (

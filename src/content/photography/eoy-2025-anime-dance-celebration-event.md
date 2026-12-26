@@ -8,10 +8,10 @@ publishStatus: published
 coverImageIndex: 1
 summary: The anime and pop-culture community closed the year with a stage built
   for its performers. Coordinated dance groups and idol-style singers gave the
-  scene a proper send-off. The gallery gives performers sharp images for
-  portfolios and socials, and organizers proof of a full showcase for next year.
-cardSummary: Year end send off with dance groups and idol singers, images for
-  portfolios and socials.
+  scene a proper send-off. The gallery captures the stage lighting, coordinated
+  sets, and performers in costume.
+cardSummary: Year-end send-off with dance groups and idol singers, photographed
+  for portfolios and social media.
 guidedContext: "Event: an end-of-year celebration for an anime and pop-culture
   community, built around live stage performances. The line-up included
   coordinated dance-cover groups, idol-style singers performing with mics in

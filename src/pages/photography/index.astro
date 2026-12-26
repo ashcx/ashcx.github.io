@@ -17,10 +17,10 @@ const photographyRows = [
   { label: "Half-day coverage", value: `From $${pricing.photography.halfDay.toLocaleString("en-SG")}.` },
   { label: "Full-day coverage", value: `From $${pricing.photography.fullDay.toLocaleString("en-SG")}.` },
   { label: "Your quote", value: "Pricing depends on the coverage duration and requirements. We’ll agree the hours and deliverables before booking." },
-  { label: "Photographs", value: "The number of edited photographs varies with the length and programme of the event. We’ll discuss the expected delivery when agreeing your coverage." },
+  { label: "Photographs", value: "The number of edited photos depends on the event’s length and programme. We’ll confirm the expected number when we agree coverage." },
   { label: "Turnaround", value: `${terms.turnaround.photography} ${terms.rushDelivery}` },
   { label: "Booking ahead", value: "If you can, enquire at least 2 weeks ahead, especially for weekends and peak-season dates." },
-  { label: "Usage", value: "Images are yours to use for marketing, recaps, and future promotion." }
+  { label: "Usage", value: "Photos are yours to use for marketing, recaps, and promotion." }
 ];
 
 const photos = await getPublishedPhotos();
@@ -43,8 +43,7 @@ const photographySections = [
 
 <BaseLayout title="Event Photographer Singapore | Ash Chong" description="Corporate and private event photography in Singapore, from conferences and networking events to celebrations. View galleries and discuss coverage with Ash Chong." active="photography" image={pageCover} fullTitle>
   <PageHero id="photography-title" class="photography-page-hero" eyebrow="Photography" title="Events, celebrations, and portraits">
-    <p>I photograph conferences, company gatherings, weddings, and private celebrations in Singapore.</p>
-    <p>You’ll also find portraits and creative shoots in the galleries below.</p>
+    <p>I photograph conferences, company gatherings, weddings, private celebrations, and portraits in Singapore.</p>
   </PageHero>
 
   <section class="gallery-index-section photography-browser" aria-label="Photography galleries">
@@ -101,8 +100,8 @@ const photographySections = [
   </script>
 
   <section class="page-cta" aria-labelledby="photo-contact-title">
-    <h2 id="photo-contact-title">Got an event worth capturing well?</h2>
-    <p>Conferences, workshops, networking sessions, or a milestone that matters to you. I'd love to help you cover it.</p>
-    <a class="button button-dark" href={getBriefUrl("photography")}>Let's talk</a>
+    <h2 id="photo-contact-title">Have an event coming up?</h2>
+    <p>Conferences, workshops, networking sessions, or a milestone that matters to you. I’d love to help you cover it.</p>
+    <a class="button button-dark" href={getBriefUrl("photography")}>Let’s talk</a>
   </section>
 </BaseLayout>

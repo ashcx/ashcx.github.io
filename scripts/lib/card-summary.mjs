@@ -25,8 +25,8 @@ export function validateCardSummary(value, title) {
 
   if (/www\./i.test(summary)) return { valid: false, reason: "it contained a URL" };
 
-  if (/[^\p{L}\p{N}\s,'’".]/u.test(summary) || /[\p{Extended_Pictographic}]/u.test(summary)) {
-    return { valid: false, reason: "it contained punctuation outside the allowed comma, apostrophe, quotation mark, and period set" };
+  if (/[^\p{L}\p{N}\s,'’".-]/u.test(summary) || /[\p{Extended_Pictographic}]/u.test(summary)) {
+    return { valid: false, reason: "it contained punctuation outside the allowed comma, apostrophe, quotation mark, hyphen, and period set" };
   }
 
   if (/\b(?:captured|documented|showcasing|featuring|highlighting)\s+(?:for|the|a|an)\b/i.test(summary)) {

@@ -8,10 +8,9 @@ publishStatus: published
 coverImageIndex: 1
 summary: Maleva Ristanada’s Summer Serenades recital marked a term of progress
   for her piano students. Families left with proud portraits of a milestone
-  worth keeping. The gallery also gives her studio a warm showcase for
-  prospective parents.
+  worth keeping, alongside the on-stage certificate presentations.
 cardSummary: Young pianists receiving achievement certificates as families
-  celebrate their progress on stage
+  celebrate their progress on stage.
 guidedContext: "Client and event: Maleva Ristanada, a piano teacher, hosted the
   \"Summer Serenades\" recital for her students. The gallery shows young
   pianists performing solos and duets on a grand piano, and families posing

@@ -6,12 +6,10 @@ featuredRank: 10
 categoryRank: 1
 publishStatus: published
 coverImageIndex: 1
-summary: Anime Garden’s Golden Mix DJ event turned an online fandom into a live,
-  local scene. Daylight sets and the later indoor crowd gave the brand a clear
-  sense of momentum. The gallery gives Anime Garden proof to court sponsors,
-  book talent, and sell the next edition.
-cardSummary: Anime Garden bringing online fandom into a live community scene,
-  building future event momentum
+summary: Anime Garden’s Golden Mix DJ event brought an online fandom together
+  for a day of live sets. The gallery captures the daylight crowd, the later
+  indoor sets, and the community behind the event.
+cardSummary: Anime Garden turning an online fandom into a live DJ event.
 guidedContext: "Client and event: Anime Garden, an anime and pop-culture
   community brand, ran its Golden Mix DJ event across an outdoor daytime stage
   and a darker indoor set later on. DJs performed in anime graphic tees on

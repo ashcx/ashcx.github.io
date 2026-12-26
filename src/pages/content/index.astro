@@ -13,12 +13,12 @@ const contentRows = [
   {
     label: "Pricing",
     value: [
-      `Single pieces: From $${pricing.content.single}.`,
-      `Campaign packages: From $${pricing.content.campaign} for multiple pieces for a launch or promotion.`,
+      `Single video: From $${pricing.content.single}.`,
+      `Campaign package: From $${pricing.content.campaign} for multiple videos around a launch or promotion.`,
       `Ongoing partnerships: From $${pricing.content.retainer.toLocaleString("en-SG")} per month.`
     ]
   },
-  { label: "Monthly scope", value: "A typical monthly scope covers up to 4 pieces across Instagram, TikTok, or LinkedIn, with 1 round of revisions per piece." },
+  { label: "Monthly scope", value: "A typical monthly scope covers up to 4 videos across Instagram, TikTok, or LinkedIn, with 1 round of revisions per video." },
   { label: "Turnaround", value: [terms.turnaround.content, terms.rushDelivery] },
   { label: "Commitment", value: "Ongoing partnerships run month-to-month, with no lock-in contract." }
 ];
@@ -27,9 +27,15 @@ const contentItems = rankContentWork(await getCollection("content-work"));
 const pageCover = contentItems.find((item) => item.data.coverImage)?.data.coverImage;
 ---
 
-<BaseLayout title="Social media" description="Instagram and TikTok-ready social media content for brands, small businesses, and the events that matter to them." active="content" image={pageCover}>
-  <PageHero id="content-title" eyebrow="Social media" title="Reels for businesses and creators">
-    <p>Selected videos for Instagram and TikTok, including education, lifestyle, and property content.</p>
+<BaseLayout
+  title="Social Media Videos Singapore | Ash Chong"
+  fullTitle
+  description="Short-form video for Instagram, TikTok, and LinkedIn — corporate campaigns, event recaps, lifestyle, and real estate for Singapore brands and creators."
+  active="content"
+  image={pageCover}
+>
+  <PageHero id="content-title" eyebrow="Social media" title="Short-form video for brands and creators">
+    <p>Selected videos for Instagram, TikTok, and LinkedIn across corporate campaigns, lifestyle, and real estate.</p>
   </PageHero>
 
   <ContentEmbedGrid items={contentItems} />
@@ -39,7 +45,7 @@ const pageCover = contentItems.find((item) => item.data.coverImage)?.data.coverI
     id="what-to-expect"
     rows={contentRows}
     heading="Packages and turnaround"
-    intro="Start with one video, plan a campaign, or arrange regular content shoots."
+    intro="Start with one video, plan a campaign, or book regular video shoots."
   />
 
   <ContactSection />

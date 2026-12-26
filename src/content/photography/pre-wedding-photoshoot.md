@@ -7,11 +7,10 @@ categoryRank: 10
 publishStatus: published
 coverImageIndex: 1
 summary: Alex and ML’s pre-wedding session gave them quiet time together before
-  the wedding-day rush. Shot in natural outdoor light, the gallery holds relaxed
-  portraits and close, candid moments. It leaves them with a set of couple
-  images to keep and share on their own.
+  the wedding-day rush. Shot in natural outdoor light, the gallery includes
+  relaxed portraits and close, candid moments.
 cardSummary: Unhurried time together, with relaxed outdoor portraits before
-  their wedding day
+  their wedding day.
 guidedContext: "Client and shoot: a couple, Alex and ML, photographed together
   ahead of their wedding day for a set of relaxed pre-wedding portraits in
   natural outdoor light. The gallery holds posed couple portraits and close,

@@ -7,12 +7,11 @@ categoryRank: 6
 publishStatus: published
 coverImageIndex: 1
 summary: Hello Singapore’s private Singapore walking tour is built around
-  personal attention and unhurried access. The gallery keeps that intimacy front
-  and center as a small group moves through heritage districts and guide-led
-  stops. It gives Hello Singapore clear proof to sell the premium tier to
-  discerning travellers.
-cardSummary: Small group exploring Singapore heritage districts with a guide led
-  temple visit
+  personal attention and unhurried access. The gallery follows the small group
+  through heritage districts and guide-led stops, keeping that intimacy front
+  and centre.
+cardSummary: Small group exploring Singapore’s heritage districts, including a
+  guide-led temple visit.
 guidedContext: "Client and tour: Hello Singapore, a tour operator, runs this as
   its premium private offering. The gallery follows a small group (a guide and
   just a couple of travellers) through Singapore's heritage districts, with

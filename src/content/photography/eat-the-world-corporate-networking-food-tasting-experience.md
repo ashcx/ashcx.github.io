@@ -9,9 +9,9 @@ coverImageIndex: 1
 summary: Eat The World’s corporate networking format turns food tasting into a
   warmer way to build business relationships. Live cooking and a steady emcee
   kept the evening moving without losing its professional feel. The gallery
-  gives the brand proof to share with corporate clients and F&B partners.
+  captures live cooking, tasting plates, and the conversations in between.
 cardSummary: Warm corporate networking through live cooking, tasting plates, and
-  guided conversation
+  guided conversation.
 guidedContext: "Client and event: the Eat The World brand ran a corporate
   networking session built around live cooking and food tasting. Guests in
   business attire mingled over tasting plates while a chef cooked and plated at
